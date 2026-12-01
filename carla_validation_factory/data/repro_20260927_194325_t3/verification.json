@@ -1,0 +1,21 @@
+{
+  "candidate_run": "repro_20260927_194325_t3",
+  "metrics": {
+    "final_pos_err_m": 0.0,
+    "frac_ticks_within_tol": 1.0,
+    "max_pos_err_m": 0.0,
+    "max_speed_err_mps": 0.0,
+    "max_yaw_err_deg": 0.0,
+    "mean_pos_err_m": 0.0,
+    "n_compared": 300,
+    "ticks_within_tol": 300
+  },
+  "reference_run": "repro_20260927_194325_ref",
+  "tolerances": {
+    "final_pos_tol_m": 1.0,
+    "pos_tol_m": 0.5,
+    "speed_tol_mps": 0.5,
+    "yaw_tol_deg": 5.0
+  },
+  "verdict": "PASS"
+}

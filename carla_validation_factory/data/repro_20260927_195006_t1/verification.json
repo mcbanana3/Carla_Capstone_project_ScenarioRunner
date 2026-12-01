@@ -1,0 +1,21 @@
+{
+  "candidate_run": "repro_20260927_195006_t1",
+  "metrics": {
+    "final_pos_err_m": 0.0054,
+    "frac_ticks_within_tol": 0.8,
+    "max_pos_err_m": 0.8794,
+    "max_speed_err_mps": 6.0421,
+    "max_yaw_err_deg": 0.3539,
+    "mean_pos_err_m": 0.264,
+    "n_compared": 300,
+    "ticks_within_tol": 240
+  },
+  "reference_run": "repro_20260927_195006_ref",
+  "tolerances": {
+    "final_pos_tol_m": 1.0,
+    "pos_tol_m": 0.5,
+    "speed_tol_mps": 0.5,
+    "yaw_tol_deg": 5.0
+  },
+  "verdict": "FAIL"
+}

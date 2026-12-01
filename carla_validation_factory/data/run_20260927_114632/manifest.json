@@ -1,0 +1,81 @@
+{
+  "config": {
+    "carla": {
+      "host": "127.0.0.1",
+      "port": 2000,
+      "timeout_s": 60.0,
+      "town": "Town01"
+    },
+    "ego": {
+      "blueprint": "vehicle.lincoln.mkz_2017",
+      "brake": 0.0,
+      "steer": 0.0,
+      "throttle": 0.5
+    },
+    "output": {
+      "data_dir": "data"
+    },
+    "recording": {
+      "enabled": true,
+      "filename": "recording.log"
+    },
+    "sim": {
+      "duration_seconds": 15.0,
+      "fixed_delta_seconds": 0.05,
+      "seed": 42
+    }
+  },
+  "created_utc": "2026-09-27T11:46:42.214553+00:00",
+  "determinism": {
+    "duration_seconds": 15.0,
+    "ego_control": {
+      "brake": 0.0,
+      "steer": 0.0,
+      "throttle": 0.5
+    },
+    "fixed_delta_seconds": 0.05,
+    "seed": 42,
+    "spawn_strategy": "first_spawn_point_index_0",
+    "town": "Town01"
+  },
+  "environment": {
+    "cpu": "Intel64 Family 6 Model 191 Stepping 2, GenuineIntel",
+    "gpu": "NVIDIA GeForce RTX 4060 Laptop GPU",
+    "hostname": "Chaitanya",
+    "machine": "AMD64",
+    "os": "Windows-10-10.0.26200-SP0",
+    "python_version": "3.10.1"
+  },
+  "evidence": {
+    "meta.json": {
+      "bytes": 683,
+      "sha256": "e2034d278183840d6e242e98c1f4a3be17ebc6dc1e141f1c6dbfe7229177c384"
+    },
+    "recording.log": {
+      "bytes": 1195502,
+      "sha256": "7de2be87fb24dbbad66833cff008935af27c930771af36e268c3c7ac58398bd4"
+    },
+    "telemetry.csv": {
+      "bytes": 18854,
+      "sha256": "5c483edb5be1ac32abc1221594251c0fe32bff281ae33dd34f72934878ecc66e"
+    }
+  },
+  "extra": {
+    "n_ticks": 300
+  },
+  "manifest_sha256": "258ca6b4187051a30f49b1486e2e0a448214511e6979466b2beabe044253f756",
+  "run_id": "run_20260927_114632",
+  "schema": "carla_validation_factory/provenance/v1",
+  "versions": {
+    "carla_client": "0.9.16",
+    "carla_package": "0.9.16",
+    "carla_server": "0.9.16",
+    "packages": {
+      "numpy": "1.24.4",
+      "pyyaml": "6.0.3"
+    },
+    "repo_git_commit": null,
+    "repo_git_dirty": null,
+    "scenario_runner_git_commit": "94ff3b8af752bad2b9d464ad5105868906aa34c0"
+  }
+}

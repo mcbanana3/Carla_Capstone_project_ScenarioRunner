@@ -1,0 +1,14 @@
+{
+  "meta.json": {
+    "bytes": 683,
+    "sha256": "e2034d278183840d6e242e98c1f4a3be17ebc6dc1e141f1c6dbfe7229177c384"
+  },
+  "recording.log": {
+    "bytes": 1195502,
+    "sha256": "7de2be87fb24dbbad66833cff008935af27c930771af36e268c3c7ac58398bd4"
+  },
+  "telemetry.csv": {
+    "bytes": 18854,
+    "sha256": "5c483edb5be1ac32abc1221594251c0fe32bff281ae33dd34f72934878ecc66e"
+  }
+}

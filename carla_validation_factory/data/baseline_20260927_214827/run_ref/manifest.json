@@ -1,0 +1,105 @@
+{
+  "config": {
+    "baseline": {
+      "reproducibility_replicas": 3
+    },
+    "carla": {
+      "host": "127.0.0.1",
+      "port": 2000,
+      "timeout_s": 60.0,
+      "town": "Town01"
+    },
+    "ego": {
+      "blueprint": "vehicle.lincoln.mkz_2017",
+      "brake": 0.0,
+      "steer": 0.0,
+      "throttle": 0.35
+    },
+    "oracle": {
+      "nearmiss_dist_m": 2.0,
+      "offroad_tol_m": 2.0,
+      "stuck_after_tick": 40,
+      "stuck_speed_mps": 0.1,
+      "stuck_window_ticks": 100
+    },
+    "output": {
+      "data_dir": "data"
+    },
+    "recording": {
+      "enabled": true,
+      "filename": "recording.log"
+    },
+    "sim": {
+      "duration_seconds": 6.0,
+      "fixed_delta_seconds": 0.05,
+      "seed": 42
+    },
+    "verification": {
+      "final_pos_tol_m": 1.0,
+      "pos_tol_m": 0.5,
+      "speed_tol_mps": 0.5,
+      "tolerance_sweep_m": [
+        0.25,
+        0.5,
+        0.75,
+        1.0,
+        1.5
+      ],
+      "warmup_ticks": 20,
+      "yaw_tol_deg": 5.0
+    }
+  },
+  "created_utc": "2026-09-27T16:18:38.017374+00:00",
+  "determinism": {
+    "duration_seconds": 6.0,
+    "ego_control": {
+      "brake": 0.0,
+      "steer": 0.0,
+      "throttle": 0.35
+    },
+    "fixed_delta_seconds": 0.05,
+    "seed": 42,
+    "spawn_strategy": "first_spawn_point_index_0",
+    "town": "Town01"
+  },
+  "environment": {
+    "cpu": "Intel64 Family 6 Model 191 Stepping 2, GenuineIntel",
+    "gpu": "NVIDIA GeForce RTX 4060 Laptop GPU",
+    "hostname": "Chaitanya",
+    "machine": "AMD64",
+    "os": "Windows-10-10.0.26200-SP0",
+    "python_version": "3.10.1"
+  },
+  "evidence": {
+    "meta.json": {
+      "bytes": 1183,
+      "sha256": "ea1d92bad3691c3239197167f242b09c97b9ff85f5910a47d6bd5301af87eeab"
+    },
+    "recording.log": {
+      "bytes": 493309,
+      "sha256": "4a5ef08038850ae36ff3b4417281360f02cdd867ca4d5a2ade42030eec76a4cf"
+    },
+    "telemetry.csv": {
+      "bytes": 7649,
+      "sha256": "fae5e94fafeb8e9ce4d5571445befbb4ea6a6091a0dc605b9bbc2fee771347bc"
+    }
+  },
+  "extra": {
+    "n_ticks": 120
+  },
+  "manifest_sha256": "e42af5182534014314fcf7b3ae3da89df631f6868f15471dcac46e7197bccece",
+  "run_id": "run_ref",
+  "schema": "carla_validation_factory/provenance/v1",
+  "versions": {
+    "carla_client": "0.9.16",
+    "carla_package": "0.9.16",
+    "carla_server": "0.9.16",
+    "packages": {
+      "numpy": "1.24.4",
+      "pyyaml": "6.0.3"
+    },
+    "repo_git_commit": null,
+    "repo_git_dirty": null,
+    "scenario_runner_git_commit": "94ff3b8af752bad2b9d464ad5105868906aa34c0"
+  }
+}

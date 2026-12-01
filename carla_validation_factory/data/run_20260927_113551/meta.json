@@ -1,0 +1,28 @@
+{
+  "run_id": "run_20260927_113551",
+  "config": {
+    "carla": {
+      "host": "127.0.0.1",
+      "port": 2000,
+      "timeout_s": 60.0,
+      "town": "Town10HD_Opt"
+    },
+    "sim": {
+      "fixed_delta_seconds": 0.05,
+      "duration_seconds": 15.0,
+      "seed": 42
+    },
+    "ego": {
+      "blueprint": "vehicle.lincoln.mkz_2017",
+      "throttle": 0.5,
+      "steer": 0.0,
+      "brake": 0.0
+    },
+    "output": {
+      "data_dir": "data"
+    }
+  },
+  "server_version": "0.9.16",
+  "client_version": "0.9.16",
+  "n_ticks": 300
+}

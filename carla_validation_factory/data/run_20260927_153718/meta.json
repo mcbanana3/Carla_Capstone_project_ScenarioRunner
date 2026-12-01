@@ -1,0 +1,39 @@
+{
+  "run_id": "run_20260927_153718",
+  "config": {
+    "carla": {
+      "host": "127.0.0.1",
+      "port": 2000,
+      "timeout_s": 60.0,
+      "town": "Town01"
+    },
+    "sim": {
+      "fixed_delta_seconds": 0.05,
+      "duration_seconds": 60.0,
+      "seed": 42
+    },
+    "ego": {
+      "blueprint": "vehicle.lincoln.mkz_2017",
+      "throttle": 0.45,
+      "steer": 0.0,
+      "brake": 0.0
+    },
+    "recording": {
+      "enabled": true,
+      "filename": "recording.log"
+    },
+    "output": {
+      "data_dir": "data"
+    },
+    "oracle": {
+      "offroad_tol_m": 2.0,
+      "nearmiss_dist_m": 2.0,
+      "stuck_speed_mps": 0.1,
+      "stuck_window_ticks": 100,
+      "stuck_after_tick": 40
+    }
+  },
+  "server_version": "0.9.16",
+  "client_version": "0.9.16",
+  "n_ticks": 1200
+}

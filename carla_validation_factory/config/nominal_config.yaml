@@ -1,0 +1,30 @@
+carla:
+  host: "127.0.0.1"
+  port: 2000
+  timeout_s: 60.0
+  town: "Town01"
+
+sim:
+  fixed_delta_seconds: 0.05
+  duration_seconds: 6.0      # short: stop well before any obstacle
+  seed: 42
+
+ego:
+  blueprint: "vehicle.lincoln.mkz_2017"
+  throttle: 0.35             # gentle
+  steer: 0.0
+  brake: 0.0
+
+recording:
+  enabled: true
+  filename: "recording.log"
+
+oracle:
+  offroad_tol_m: 2.0
+  nearmiss_dist_m: 2.0
+  stuck_speed_mps: 0.1
+  stuck_window_ticks: 100
+  stuck_after_tick: 40
+
+output:
+  data_dir: "data"

@@ -1,0 +1,310 @@
+{
+  "category": "collision",
+  "collision": {
+    "collision": true,
+    "count": 47,
+    "events": [
+      {
+        "frame": 9173,
+        "impulse": 13428.7149,
+        "other_actor_id": 0,
+        "other_type": "static.guardrail"
+      },
+      {
+        "frame": 9176,
+        "impulse": 1671.7065,
+        "other_actor_id": 0,
+        "other_type": "static.guardrail"
+      },
+      {
+        "frame": 9177,
+        "impulse": 289.9649,
+        "other_actor_id": 0,
+        "other_type": "static.guardrail"
+      },
+      {
+        "frame": 9178,
+        "impulse": 235.8616,
+        "other_actor_id": 0,
+        "other_type": "static.guardrail"
+      },
+      {
+        "frame": 9179,
+        "impulse": 221.5105,
+        "other_actor_id": 0,
+        "other_type": "static.guardrail"
+      },
+      {
+        "frame": 9180,
+        "impulse": 154.0816,
+        "other_actor_id": 0,
+        "other_type": "static.guardrail"
+      },
+      {
+        "frame": 9181,
+        "impulse": 147.0943,
+        "other_actor_id": 0,
+        "other_type": "static.guardrail"
+      },
+      {
+        "frame": 9182,
+        "impulse": 142.9663,
+        "other_actor_id": 0,
+        "other_type": "static.guardrail"
+      },
+      {
+        "frame": 9183,
+        "impulse": 134.9949,
+        "other_actor_id": 0,
+        "other_type": "static.guardrail"
+      },
+      {
+        "frame": 9184,
+        "impulse": 29.8792,
+        "other_actor_id": 0,
+        "other_type": "static.guardrail"
+      },
+      {
+        "frame": 9185,
+        "impulse": 140.6326,
+        "other_actor_id": 0,
+        "other_type": "static.guardrail"
+      },
+      {
+        "frame": 9186,
+        "impulse": 53.2186,
+        "other_actor_id": 0,
+        "other_type": "static.guardrail"
+      },
+      {
+        "frame": 9187,
+        "impulse": 48.1892,
+        "other_actor_id": 0,
+        "other_type": "static.guardrail"
+      },
+      {
+        "frame": 9188,
+        "impulse": 59.2335,
+        "other_actor_id": 0,
+        "other_type": "static.guardrail"
+      },
+      {
+        "frame": 9189,
+        "impulse": 13.2901,
+        "other_actor_id": 0,
+        "other_type": "static.guardrail"
+      },
+      {
+        "frame": 9190,
+        "impulse": 27.7643,
+        "other_actor_id": 0,
+        "other_type": "static.guardrail"
+      },
+      {
+        "frame": 9191,
+        "impulse": 78.3976,
+        "other_actor_id": 0,
+        "other_type": "static.guardrail"
+      },
+      {
+        "frame": 9192,
+        "impulse": 58.3202,
+        "other_actor_id": 0,
+        "other_type": "static.guardrail"
+      },
+      {
+        "frame": 9193,
+        "impulse": 6.6278,
+        "other_actor_id": 0,
+        "other_type": "static.guardrail"
+      },
+      {
+        "frame": 9194,
+        "impulse": 51.1408,
+        "other_actor_id": 0,
+        "other_type": "static.guardrail"
+      },
+      {
+        "frame": 9195,
+        "impulse": 70.9679,
+        "other_actor_id": 0,
+        "other_type": "static.guardrail"
+      },
+      {
+        "frame": 9196,
+        "impulse": 61.4016,
+        "other_actor_id": 0,
+        "other_type": "static.guardrail"
+      },
+      {
+        "frame": 9197,
+        "impulse": 49.8396,
+        "other_actor_id": 0,
+        "other_type": "static.guardrail"
+      },
+      {
+        "frame": 9198,
+        "impulse": 57.1748,
+        "other_actor_id": 0,
+        "other_type": "static.guardrail"
+      },
+      {
+        "frame": 9199,
+        "impulse": 68.0382,
+        "other_actor_id": 0,
+        "other_type": "static.guardrail"
+      },
+      {
+        "frame": 9200,
+        "impulse": 47.312,
+        "other_actor_id": 0,
+        "other_type": "static.guardrail"
+      },
+      {
+        "frame": 9201,
+        "impulse": 41.8048,
+        "other_actor_id": 0,
+        "other_type": "static.guardrail"
+      },
+      {
+        "frame": 9202,
+        "impulse": 0.5623,
+        "other_actor_id": 0,
+        "other_type": "static.guardrail"
+      },
+      {
+        "frame": 9203,
+        "impulse": 56.1452,
+        "other_actor_id": 0,
+        "other_type": "static.guardrail"
+      },
+      {
+        "frame": 9204,
+        "impulse": 54.3252,
+        "other_actor_id": 0,
+        "other_type": "static.guardrail"
+      },
+      {
+        "frame": 9205,
+        "impulse": 76.6322,
+        "other_actor_id": 0,
+        "other_type": "static.guardrail"
+      },
+      {
+        "frame": 9206,
+        "impulse": 89.9637,
+        "other_actor_id": 0,
+        "other_type": "static.guardrail"
+      },
+      {
+        "frame": 9207,
+        "impulse": 50.0451,
+        "other_actor_id": 0,
+        "other_type": "static.guardrail"
+      },
+      {
+        "frame": 9208,
+        "impulse": 129.1706,
+        "other_actor_id": 0,
+        "other_type": "static.guardrail"
+      },
+      {
+        "frame": 9209,
+        "impulse": 48.3793,
+        "other_actor_id": 0,
+        "other_type": "static.guardrail"
+      },
+      {
+        "frame": 9210,
+        "impulse": 54.8356,
+        "other_actor_id": 0,
+        "other_type": "static.guardrail"
+      },
+      {
+        "frame": 9211,
+        "impulse": 74.3747,
+        "other_actor_id": 0,
+        "other_type": "static.guardrail"
+      },
+      {
+        "frame": 9212,
+        "impulse": 67.7282,
+        "other_actor_id": 0,
+        "other_type": "static.guardrail"
+      },
+      {
+        "frame": 9213,
+        "impulse": 68.76,
+        "other_actor_id": 0,
+        "other_type": "static.guardrail"
+      },
+      {
+        "frame": 9214,
+        "impulse": 77.3519,
+        "other_actor_id": 0,
+        "other_type": "static.guardrail"
+      },
+      {
+        "frame": 9215,
+        "impulse": 83.9229,
+        "other_actor_id": 0,
+        "other_type": "static.guardrail"
+      },
+      {
+        "frame": 9216,
+        "impulse": 132.934,
+        "other_actor_id": 0,
+        "other_type": "static.guardrail"
+      },
+      {
+        "frame": 9217,
+        "impulse": 54.7878,
+        "other_actor_id": 0,
+        "other_type": "static.guardrail"
+      },
+      {
+        "frame": 9218,
+        "impulse": 38.5473,
+        "other_actor_id": 0,
+        "other_type": "static.guardrail"
+      },
+      {
+        "frame": 9219,
+        "impulse": 30.0882,
+        "other_actor_id": 0,
+        "other_type": "static.guardrail"
+      },
+      {
+        "frame": 9220,
+        "impulse": 80.9157,
+        "other_actor_id": 0,
+        "other_type": "static.guardrail"
+      },
+      {
+        "frame": 9221,
+        "impulse": 53.535,
+        "other_actor_id": 0,
+        "other_type": "static.guardrail"
+      }
+    ],
+    "first_frame": 9173,
+    "max_impulse": 13428.7149
+  },
+  "critical": true,
+  "n_ticks": 300,
+  "near_miss": {
+    "evaluated": false,
+    "near_miss": false
+  },
+  "offroad": {
+    "evaluated": true,
+    "first_offroad_tick": null,
+    "max_dist_from_road_m": 1.1683,
+    "offroad": false,
+    "offroad_ticks": 0
+  },
+  "stuck": {
+    "stuck": false
+  },
+  "verdict": "FAIL"
+}

@@ -1,0 +1,129 @@
+{
+  "baseline_id": "baseline_20260927_214646",
+  "baseline_sha256": "49d31639dfded036e787e945c056aa980e58f94480f63082775121765f167d7c",
+  "config": {
+    "baseline": {
+      "reproducibility_replicas": 3
+    },
+    "carla": {
+      "host": "127.0.0.1",
+      "port": 2000,
+      "timeout_s": 60.0,
+      "town": "Town01"
+    },
+    "ego": {
+      "blueprint": "vehicle.lincoln.mkz_2017",
+      "brake": 0.0,
+      "steer": 0.0,
+      "throttle": 0.35
+    },
+    "oracle": {
+      "nearmiss_dist_m": 2.0,
+      "offroad_tol_m": 2.0,
+      "stuck_after_tick": 40,
+      "stuck_speed_mps": 0.1,
+      "stuck_window_ticks": 100
+    },
+    "output": {
+      "data_dir": "data"
+    },
+    "recording": {
+      "enabled": true,
+      "filename": "recording.log"
+    },
+    "sim": {
+      "duration_seconds": 6.0,
+      "fixed_delta_seconds": 0.05,
+      "seed": 42
+    },
+    "verification": {
+      "final_pos_tol_m": 1.0,
+      "pos_tol_m": 0.5,
+      "speed_tol_mps": 0.5,
+      "tolerance_sweep_m": [
+        0.25,
+        0.5,
+        0.75,
+        1.0,
+        1.5
+      ],
+      "warmup_ticks": 20,
+      "yaw_tol_deg": 5.0
+    }
+  },
+  "cp1_summary": {
+    "execution": true,
+    "failure_oracle": true,
+    "provenance": true,
+    "recording": true,
+    "replay_verification": true,
+    "telemetry": true
+  },
+  "created_utc": "2026-09-27T16:17:13.360562+00:00",
+  "oracle": {
+    "category": "nominal",
+    "collision_count": 0,
+    "critical": false,
+    "verdict": "PASS"
+  },
+  "reference_run": {
+    "environment": {
+      "cpu": "Intel64 Family 6 Model 191 Stepping 2, GenuineIntel",
+      "gpu": "NVIDIA GeForce RTX 4060 Laptop GPU",
+      "hostname": "Chaitanya",
+      "machine": "AMD64",
+      "os": "Windows-10-10.0.26200-SP0",
+      "python_version": "3.10.1"
+    },
+    "evidence": {
+      "meta.json": {
+        "bytes": 1183,
+        "sha256": "7e398a970b52c81da8f6208b10d88748ddafc57e536911c553a800be23ac0927"
+      },
+      "recording.log": {
+        "bytes": 493309,
+        "sha256": "71069f11efaba9aafca48c5cdb6043d47a6e6d530e5a572f20082222d31a5361"
+      },
+      "telemetry.csv": {
+        "bytes": 7649,
+        "sha256": "6cc6086708a7a042110b0455ac515ce7066e2fcebbdeae29dcaaa5b58efa48c1"
+      }
+    },
+    "manifest_sha256": "f5e17ec8e17f8a9cb618eae0d4228eff535acb5ea5b53a2989a14edfe39f8647",
+    "run_id": "run_ref",
+    "versions": {
+      "carla_client": "0.9.16",
+      "carla_package": "0.9.16",
+      "carla_server": "0.9.16",
+      "packages": {
+        "numpy": "1.24.4",
+        "pyyaml": "6.0.3"
+      },
+      "repo_git_commit": null,
+      "repo_git_dirty": null,
+      "scenario_runner_git_commit": "94ff3b8af752bad2b9d464ad5105868906aa34c0"
+    }
+  },
+  "reproducibility": {
+    "evaluated": true,
+    "pass": 3,
+    "replicas": 3,
+    "tolerances": {
+      "final_pos_tol_m": 1.0,
+      "pos_tol_m": 0.5,
+      "speed_tol_mps": 0.5,
+      "tolerance_sweep_m": [
+        0.25,
+        0.5,
+        0.75,
+        1.0,
+        1.5
+      ],
+      "warmup_ticks": 20,
+      "yaw_tol_deg": 5.0
+    },
+    "warmup_ticks": 20,
+    "worst_max_pos_err_m": 0.0
+  },
+  "schema": "carla_validation_factory/baseline/v1"
+}

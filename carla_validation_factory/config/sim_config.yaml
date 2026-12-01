@@ -1,0 +1,41 @@
+carla:
+  host: "127.0.0.1"
+  port: 2000
+  timeout_s: 60.0
+  town: "Town01"
+
+sim:
+  fixed_delta_seconds: 0.05
+  duration_seconds: 15.0
+  seed: 42
+
+ego:
+  blueprint: "vehicle.lincoln.mkz_2017"
+  throttle: 0.5
+  steer: 0.0
+  brake: 0.0
+
+recording:
+  enabled: true
+  filename: "recording.log"     # written inside data/<run_id>/
+
+output:
+  data_dir: "data"
+
+verification:
+  pos_tol_m: 0.50
+  yaw_tol_deg: 5.0
+  speed_tol_mps: 0.50
+  final_pos_tol_m: 1.0
+  warmup_ticks: 20          # NEW: skip first 20 ticks (~1 s) physics settling
+  tolerance_sweep_m: [0.25, 0.5, 0.75, 1.0, 1.5]   # NEW: for the sweep report
+
+reproduce:
+  trials: 20              # how many re-executions to compare against the reference
+
+oracle:
+  offroad_tol_m: 2.0        # distance from nearest driving waypoint => off-road
+  nearmiss_dist_m: 2.0      # min distance to another actor => near-miss (no contact)
+  stuck_speed_mps: 0.1      # below this speed...
+  stuck_window_ticks: 100   # ...for this many consecutive ticks => stuck
+  stuck_after_tick: 40      # ignore initial spawn/settling ticks

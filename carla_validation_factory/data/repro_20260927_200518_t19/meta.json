@@ -1,0 +1,49 @@
+{
+  "run_id": "repro_20260927_200518_t19",
+  "config": {
+    "carla": {
+      "host": "127.0.0.1",
+      "port": 2000,
+      "timeout_s": 60.0,
+      "town": "Town01"
+    },
+    "sim": {
+      "fixed_delta_seconds": 0.05,
+      "duration_seconds": 15.0,
+      "seed": 42
+    },
+    "ego": {
+      "blueprint": "vehicle.lincoln.mkz_2017",
+      "throttle": 0.5,
+      "steer": 0.0,
+      "brake": 0.0
+    },
+    "recording": {
+      "enabled": true,
+      "filename": "recording.log"
+    },
+    "output": {
+      "data_dir": "data"
+    },
+    "verification": {
+      "pos_tol_m": 0.5,
+      "yaw_tol_deg": 5.0,
+      "speed_tol_mps": 0.5,
+      "final_pos_tol_m": 1.0,
+      "warmup_ticks": 20,
+      "tolerance_sweep_m": [
+        0.25,
+        0.5,
+        0.75,
+        1.0,
+        1.5
+      ]
+    },
+    "reproduce": {
+      "trials": 20
+    }
+  },
+  "server_version": "0.9.16",
+  "client_version": "0.9.16",
+  "n_ticks": 300
+}
