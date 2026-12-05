@@ -1,0 +1,14 @@
+{
+  "variant": "nominal",
+  "status": "FAIL",
+  "repository_commit": "b1f9ecb6e0b8009b4194cf5195e13b3c037cf1e33f497fa218d564c299c6cded",
+  "route_sha256": "270cdbda80c93cc8c1756f9069c3bd49542c0de4c9b82e07ce4a00ebbdd3c676",
+  "observations": {
+    "evidence_status": "INVALID",
+    "reason": "missing or nonconsecutive world frames"
+  },
+  "snapshot_count": 0,
+  "trigger": null,
+  "traceback": "Traceback (most recent call last):\n  File \"C:\\Project\\Carla_Capstone_project_ScenarioRunner\\carla_validation_factory\\scripts\\run_cp2_lead_brake.py\", line 233, in main\n    raise RuntimeError(\"lead-braking fixture did not satisfy the engineering checks\")\nRuntimeError: lead-braking fixture did not satisfy the engineering checks\n",
+  "evidence_sha256": "d7fbeeb95a440cfed10700b283abfea560cd8798839cb63ab77bc65579561898"
+}

@@ -84,7 +84,7 @@ def test_lead_fixture_ticks_real_behavior_tree(monkeypatch):
             self.tree = scenario.scenario_tree
 
         def run_scenario(self):
-            for _ in range(161):
+            for _ in range(162):
                 self.tree.tick_once()
             assert self.tree.status == py_trees.common.Status.SUCCESS
 
@@ -96,9 +96,11 @@ def test_lead_fixture_ticks_real_behavior_tree(monkeypatch):
     monkeypatch.setattr(sensor_module, "CollisionSensor", lambda *_: SimpleNamespace(
         events=[], start=lambda: None, stop=lambda: None))
     monkeypatch.setattr(runner, "build_agent", lambda *_: SimpleNamespace(run_step=carla.VehicleControl))
+    missing = iter((["lead_0"],))
     monkeypatch.setattr(runner, "ActorRegistry", lambda _: SimpleNamespace(
         capture=lambda _, tick, **opts: {
-            "relative_tick": tick, "world_frame": 100 + tick, "missing_required_roles": [],
+            "relative_tick": tick, "world_frame": 100 + tick,
+            "missing_required_roles": next(missing, []),
             "actors": {"ego": {"box_vertices_m": box()}, "lead_0": {"box_vertices_m": box(x=24)}},
         }))
     ids = iter((1, 2))
@@ -116,5 +118,6 @@ def test_lead_fixture_ticks_real_behavior_tree(monkeypatch):
     bundle = {"frames": [], "raw_collision_callbacks": []}
     runner.run_fixture(None, world, [start, SimpleNamespace(s=100)], runner.fixture_spec("nominal"), bundle)
     assert len(bundle["frames"]) == 121
+    assert bundle["spawn_readiness"]["waited_frames"] == 1
     assert bundle["trigger"]["world_frame"] == 140
     assert bundle["termination"]["status"] == RunStatus.COMPLETED_HORIZON

@@ -86,13 +86,25 @@ def run_fixture(client, world, route, spec, bundle):
                 super().__init__("Town01 lead braking")
                 self.relative_tick = -config["settling_ticks"]
                 self.controls = {}
+                self.waited_for_spawn_frames = 0
+                self.spawn_ready = False
 
             def update(self):
                 nonlocal status, reason
                 frame = registry.capture(world.get_snapshot(), self.relative_tick, applied_controls=self.controls)
                 if frame["missing_required_roles"]:
+                    if not self.spawn_ready and self.waited_for_spawn_frames < 10:
+                        self.waited_for_spawn_frames += 1
+                        return py_trees.common.Status.RUNNING
+                    bundle["missing_actor_frame"] = frame
                     status, reason = RunStatus.SENSOR_ERROR, "required actor missing from snapshot"
                     return py_trees.common.Status.FAILURE
+                if not self.spawn_ready:
+                    self.spawn_ready = True
+                    bundle["spawn_readiness"] = {
+                        "world_frame": frame["world_frame"],
+                        "waited_frames": self.waited_for_spawn_frames,
+                    }
                 if self.relative_tick == -config["settling_ticks"]:
                     states = frame["actors"]
                     opening_gap = surface_gap_m(states["ego"]["box_vertices_m"],
@@ -230,7 +242,11 @@ def main():
                 or report["trigger"] is None or bundle["cleanup_errors"]
                 or actual_ticks != list(expected_ticks)
                 or observations["evidence_status"] == "INVALID"):
-            raise RuntimeError("lead-braking fixture did not satisfy the engineering checks")
+            terminal = bundle["termination"]
+            raise RuntimeError(
+                f"lead-braking checks failed ({terminal['status']}: {terminal['reason']}; "
+                f"snapshots={len(actual_ticks)}; evidence={observations['evidence_status']})"
+            )
         report["status"] = "ENGINEERING_RUN_COMPLETE"
     except (Exception, KeyboardInterrupt):
         report["traceback"] = traceback.format_exc()

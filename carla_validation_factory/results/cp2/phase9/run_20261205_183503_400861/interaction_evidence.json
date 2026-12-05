@@ -1,0 +1,71 @@
+{
+  "schema": "carla_validation_factory/interaction_evidence/v2",
+  "scenario": {
+    "schema": "carla_validation_factory/scenario/v2",
+    "family": "lead_brake",
+    "domain_version": "pilot-v1",
+    "map": "Town01",
+    "route_key": "town01_road1_lane-1_s0-100",
+    "ego": {
+      "role": "ego",
+      "blueprint": "vehicle.lincoln.mkz_2017",
+      "controller": "basic_agent_0_9_16_frozen_v1",
+      "target_speed_mps": 9.0
+    },
+    "actors": [
+      {
+        "role": "lead_0",
+        "required": true,
+        "target_speed_mps": 7.0,
+        "initial_bumper_gap_m": 20.0
+      }
+    ],
+    "events": [
+      {
+        "event_id": "lead_brake_0",
+        "actor_role": "lead_0",
+        "trigger_tick": 40,
+        "brake": 0.5
+      }
+    ],
+    "simulation": {
+      "fixed_delta_seconds": 0.05,
+      "horizon_ticks": 120,
+      "settling_ticks": 40
+    },
+    "execution_seed": 42,
+    "termination_policy": "fixed_horizon_v1"
+  },
+  "scenario_id": "a0ba9d1ecb59d0b5f554eaaee6fd5dca608448e9f615b125a0c04873094953ec",
+  "fixed_delta_seconds": 0.05,
+  "frames": [],
+  "collision_callbacks": [],
+  "raw_collision_callbacks": [],
+  "sensor_completion_note": "Sparse sensor callback completeness is pending live validation",
+  "setup": {
+    "map": "Carla/Maps/Town01",
+    "opendrive_sha256": "97a7f6ac67812567e5c8ee0599cd823b23f80f30f3f97c502212e38b72e2b709",
+    "fixed_delta_seconds": 0.05,
+    "max_substep_delta_time": 0.01,
+    "max_substeps": 10,
+    "traffic_manager_port": null,
+    "traffic_manager_hybrid_physics_requested": null,
+    "execution_seed": 42,
+    "seeds": {
+      "python": 237995139,
+      "numpy": 3360453121,
+      "scenario": 4267153239,
+      "controller": 917758790,
+      "traffic_manager": 2477534963
+    }
+  },
+  "cleanup_errors": [],
+  "termination": {
+    "status": "SENSOR_ERROR",
+    "planned_ticks": 120,
+    "terminal_tick": null,
+    "reason": "required actor missing from snapshot",
+    "scenario_status": "FAILURE",
+    "sensors_complete": false
+  }
+}

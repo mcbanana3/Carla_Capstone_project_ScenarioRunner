@@ -1,0 +1,30 @@
+{
+  "variant": "stress",
+  "status": "ENGINEERING_RUN_COMPLETE",
+  "repository_commit": "b1f9ecb6e0b8009b4194cf5195e13b3c037cf1e33f497fa218d564c299c6cded",
+  "route_sha256": "270cdbda80c93cc8c1756f9069c3bd49542c0de4c9b82e07ce4a00ebbdd3c676",
+  "observations": {
+    "evidence_status": "INCONCLUSIVE",
+    "collision_episodes": [],
+    "minimum_pair_gaps": [
+      {
+        "actor_pair": [
+          "ego",
+          "lead_0"
+        ],
+        "minimum_gap_m": 2.5827330880392263,
+        "world_frame": 390776
+      }
+    ]
+  },
+  "snapshot_count": 121,
+  "trigger": {
+    "event_id": "lead_brake_0",
+    "actor_role": "lead_0",
+    "trigger_tick": 40,
+    "brake": 1.0,
+    "world_frame": 390696,
+    "application": "control advances this frame to the next"
+  },
+  "evidence_sha256": "a50784eae7bae96ec4f98f6e2b52a4865b96db680e81df20aa7a9a3e7962a3d0"
+}
