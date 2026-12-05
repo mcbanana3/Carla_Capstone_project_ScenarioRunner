@@ -1,5 +1,7 @@
 # CP2 Phase 10 · Coverage and demonstration video pilot
 
+**Status as of 6 December 2026 (IST).** The lead-braking coverage pilot, case catalog, live crossing geometry survey, and annotated live-run demonstration are complete. Full Phase 10 acceptance is pending live evidence validation and both-family coverage.
+
 Phase 10 measures which combinations of inputs and observed behaviors the test campaign exercises. This pilot uses the existing Town01 lead-braking runs. It records pairwise input bins for ego target speed, lead target speed, initial gap, trigger time, and brake command. It also records observed behavior cells based on the minimum gap, peak post-trigger closing speed, and whether the ego braked after the trigger.
 
 The input catalog has 144 declared pairwise combinations before geometric feasibility filtering. Each lead-braking case contributes ten candidate pairs. Coverage changes carry the versioned definition hash and identify which cells are new. Inconclusive runs retain their preview observations and receive zero accepted coverage credit.
@@ -16,7 +18,7 @@ The behavioral cell combines the minimum footprint gap, peak positive post-trigg
 
 | Reading | Result |
 |---|---:|
-| Live lead-braking attempts reviewed | 4 |
+| Live lead-braking attempts in the pilot corpus | 4 |
 | Distinct pilot cases | 2 |
 | Candidate input pairs across both cases | 19 of 144 declared |
 | Candidate behavior cells | 2 |
@@ -29,19 +31,34 @@ Nominal and stress each contributed ten candidate pairs, with one pair in common
 
 The live survey searches Town01 junctions for two distinct directed lane paths that cross at an interior point, rejects shallow crossings and vertically separated paths, and includes sampled approaches and exits. The report records the junction, route coordinates, crossing angle, conflict point and map fingerprint. Survey candidates still need traffic-control review, a live spawn check, and a crossing fixture run before they can support a feasible coverage denominator.
 
+The live survey found **36 candidate route pairs**. The first candidate's conflict point was at **(336.769, 1.995) m** with a **50.99°** crossing angle. These counts describe map geometry. The survey did not execute vehicle interactions.
+
+## Annotated coverage demonstration
+
+The [combined Phase 10 video](coverage_live_demo/phase10_coverage_demo.mp4) uses the new live nominal run and the previously recorded live stress run. The output has **322 frames**, and each clip matches **121 measurement frames** to its source run. The overlay identifies the ego and lead, describes ScenarioRunner's role, and displays the live measurements, braking trigger, and cumulative coverage preview.
+
+| Clip | Live source run | New candidate pairs | Cumulative candidate pairs | Cumulative behavior cells | Accepted input pairs |
+|---|---|---:|---:|---:|---:|
+| Nominal | `run_20261205_190357_148300` | 10 | 10 | 1 | 0 |
+| Stress | `run_20261205_184039_631698` | 9 | 19 | 2 | 0 |
+
 The demonstration videos display boxed labels for world frame, simulation time, ego and lead speed, surface gap, closing speed, brake commands, trigger, and the run summary. Each overlay uses the exact frame IDs from the video and the measurement bundle. Setup frames display their measurement status. The original videos remain the source footage.
+
+For a new lead-braking run, use `run_cp2_lead_brake.py --record-video` with the route and CARLA installation arguments. After the live run, the same results folder contains `chase.mp4` and `chase_metrics.mp4`. The run report includes the source and annotated checksums and the number of camera frames matched to measurement snapshots. The map-only crossing survey does not capture video. The crossing fixture will need its own run and annotations once it drives both routes.
 
 ## Remaining work before the main campaign
 
 1. Validate collision sensor completeness and integrate the crossing-traffic fixture.
 2. Survey feasible cells and freeze coverage definitions for both scenario families.
-3. Add a persistent corpus with case identity, evidence links, novelty, and parentage.
+3. Extend the saved pilot corpus to both families and verify case identity, evidence links, novelty, and parentage under the frozen definitions.
 4. Use the same coverage and video-label rules for the random and guided methods. Keep comparable live campaigns on the same recording policy and render annotated demonstration clips from selected saved runs.
 
 ## Evidence
 
 - [Coverage preview with all four attempts](lead_brake_corpus/coverage_preview.json)
 - [Hash-bound pilot corpus](lead_brake_corpus/pilot_corpus.json)
+- [Live crossing survey](run_20261205_185953_739191/crossing_survey.json)
+- [Combined video coverage report and checksum](coverage_live_demo/coverage_preview.json)
 - [Nominal overlay](lead_brake_preview/nominal_run_20261205_184025_900551_metrics.mp4)
 - [Stress overlay](lead_brake_preview/stress_run_20261205_184039_631698_metrics.mp4)
 - [Offline test results](offline_tests.txt)

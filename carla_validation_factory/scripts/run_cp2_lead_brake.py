@@ -10,6 +10,7 @@ from types import SimpleNamespace
 
 from run_cp2_phase7 import FACTORY, REPO, RPC_TIMEOUT_SECONDS, git
 from run_cp2_phase8_nominal import write_json
+from build_cp2_coverage_demo import annotate_run
 from src.controllers.basic_agent import build_agent
 from src.execution.lifecycle import RunStatus, Termination
 from src.execution.scenario_adapter import prepared_world
@@ -208,7 +209,7 @@ def main():
     parser.add_argument("--route", type=Path, required=True, help="Verified Phase 8 route.json")
     parser.add_argument("--variant", choices=("nominal", "stress"), default="nominal")
     parser.add_argument("--record-video", action="store_true",
-                        help="Follow the ego in CARLA and save an RGB chase MP4")
+                        help="Follow the ego and save raw and metric-overlay chase MP4s")
     args = parser.parse_args()
     sys.path[:0] = [str(REPO / "scenario_runner"),
                    str(args.carla_root.resolve() / "PythonAPI" / "carla")]
@@ -270,6 +271,18 @@ def main():
                 f"snapshots={len(actual_ticks)}; evidence={observations['evidence_status']})"
             )
         report["status"] = "ENGINEERING_RUN_COMPLETE"
+        if args.record_video:
+            if "video" not in bundle:
+                raise RuntimeError("metric video requested but the camera produced no footage")
+            try:
+                overlay_path = directory / "chase_metrics.mp4"
+                report["overlay"] = annotate_run(
+                    directory, overlay_path, bundle["video"], bundle, observations, args.variant,
+                )
+            except Exception as exc:
+                report["overlay_error"] = f"{type(exc).__name__}: {exc}"
+                raise
+            print(f"Annotated live-run video: {overlay_path}")
     except (Exception, KeyboardInterrupt):
         report["traceback"] = traceback.format_exc()
         raise
