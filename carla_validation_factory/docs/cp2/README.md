@@ -2,7 +2,20 @@
 
 CP2 turns the CP1 evidence pipeline into a scenario exploration system. It must generate valid interacting traffic scenarios, measure what has been exercised, compare coverage-guided search with random search under the same budget, reproduce its findings, and simplify selected failures without changing what failed.
 
-This is a proposed implementation and evaluation plan dated 1 December 2026. The CP2 modules, commands, example schemas and experiment results described here are future work unless explicitly identified as existing CP1 functionality. The original paper commits to parameterization, coverage-guided generation, a random baseline, multi-actor discovery, minimization and experiments E2-E6; it does not define a detailed E2-E6 protocol. The experiment assignments in this plan are proposed definitions, not previously completed studies.
+The implementation and evaluation plan was drafted on 1 December 2026. The reports below record the measured engineering milestones through Phase 11. The E2–E6 protocol describes the remaining research evaluation.
+
+## Measured phase results
+
+| Phase | Verified engineering result |
+| --- | --- |
+| 1–6 · CP1 | Archived E1 passed 18 of 20 trials. The fresh live baseline passed all three replicas with a worst maximum position error of 0.0779 m. [CP1 phase results](../CP1_STATUS.md) |
+| 7 · Execution foundation | Two actor-free Town01 smoke runs used a 0.05 s step and restored the original world settings. [Phase 7 report](../../results/cp2/phase7/Phase_07_Report.md) |
+| 8 · Route execution | Both solo runs reached the route arrival condition at 12.05 s. Later engineering runs exercised lead braking and crossing traffic. [Phase 8 report](../../results/cp2/phase8/Phase_08_Report.md) |
+| 9 · Multi-actor evidence | Five live lead-braking runs completed. Their measured minimum gaps ranged from 2.583 to 3.314 m. [Phase 9 report](../../results/cp2/phase9/Phase_09_Report.md) |
+| 10 · Coverage pilot | The lead-braking preview observed 19 of 144 declared input pairs and two behavior cells. The crossing variants measured +4.40 s and +1.55 s arrival offsets. [Phase 10 report](../../results/cp2/phase10/Phase_10_Pilot.md) |
+| 11 · Search and campaign management | Ten live campaign runs completed with zero retries. All six labeled collision controls passed. [Phase 11 report](PHASE11.md) |
+
+Formal E2 acceptance remains open. The campaign runs earned zero accepted coverage. First- and last-tick callback validation in the campaign runners, the feasible two-family coverage and signature freeze, and the 300-proposal paired pilot remain pending.
 
 ## Planning documents
 
@@ -38,7 +51,7 @@ Use the term critical scenario for a valid execution containing a failure or nea
 | Vendored ScenarioRunner | Scenario classes, behavior trees and manager | A thin project-owned adapter with observation and controller integration |
 | Existing CP1 data | Historical reference | Keep immutable; generate new CP2 data under a separate namespace |
 
-`src/generation/` and `src/minimization/` are empty implementation placeholders. There is no current coverage engine, search corpus, multi-actor scenario specification, budgeted campaign manager or minimizer.
+The current engineering implementation includes multi-actor fixtures, versioned coverage extraction, seeded random and guided search, and a budgeted SQLite campaign ledger. The evidence above covers the engineering smoke campaign. Confirmation and minimization are later research milestones.
 
 The archived CP1 audit reports 55 passing tests, nine valid hash inventories, six manifests and two baseline reports. E1 has 18/20 PASS at its combined tolerances. Two candidates have peak position error 0.8794 m after warm-up, and peak speed error 6.0421 m/s. These observations motivate confirmation of CP2 findings rather than assuming one discovery run is reproducible. See [CP1 status](../CP1_STATUS.md) and [closure evidence](../../results/cp1/closure_report.json).
 

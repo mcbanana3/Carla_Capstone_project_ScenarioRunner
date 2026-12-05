@@ -42,7 +42,7 @@ The Town01 engineering campaign used CARLA 0.9.16, random search, master seed 42
 | 0009 | Lead braking | 578899405 | 2.57 | — |
 | 0010 | Tight crossing | 1579963764 | 3.09 | +1.75 |
 
-Positive crossing offsets mean the crossing vehicle entered the conflict zone after the ego vehicle. The two nominal runs measured +4.40 s, and the three tight runs measured +1.55 to +1.75 s. The reports recorded zero collision episodes across the ten calls. Collision callback completeness remains unverified, so that count describes the recorded observations.
+Positive crossing offsets mean the crossing vehicle entered the conflict zone after the ego vehicle. The two nominal runs measured +4.40 s, and the three tight runs measured +1.55 to +1.75 s. Minimum gaps ranged from 2.56 to 2.62 m for lead braking and 2.41 to 29.00 m for crossing traffic. The reports recorded zero collision episodes across the ten calls. Campaign callback completeness remains unverified, so that count describes the recorded observations.
 
 ### Evidence and annotated video
 

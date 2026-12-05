@@ -1,6 +1,6 @@
 # CP2 Phase 9 · Multi-actor evidence and lead braking
 
-**Four live lead-braking engineering runs completed on 5 December 2026.** The vehicle-gap observations were measured in CARLA. A final safety verdict is pending validation of collision-sensor completeness.
+**Five live lead-braking engineering runs completed on 5 December 2026.** Four form the original comparison below. A fifth rendered nominal run was added for the Phase 10 coverage demonstration.
 
 ## Objective and implementation
 
@@ -22,6 +22,9 @@ Each run had a **40-tick (2.00 s) settling interval**, a **120-tick (6.00 s) mea
 | [Stress](run_20261205_183644_597368/lead_brake_report.json) | 2.583 m | 5.119 / 7.529 m/s | 0.000 / 0.000 m/s | 0 | — |
 | [Nominal, rendered](run_20261205_184025_900551/lead_brake_report.json) | 3.196 m | 8.714 / 7.572 m/s | 0.651 / 0.000 m/s | 0 | [161 frames](run_20261205_184025_900551/chase.mp4) |
 | [Stress, rendered](run_20261205_184039_631698/lead_brake_report.json) | 2.951 m | 5.622 / 6.689 m/s | 0.344 / 0.000 m/s | 0 | [161 frames](run_20261205_184039_631698/chase.mp4) |
+| [Nominal, coverage demo repeat](run_20261205_190357_148300/lead_brake_report.json) | 3.314 m | 8.603 / 6.689 m/s | 0.479 / 0.000 m/s | 0 | [Annotated video](run_20261205_190357_148300/chase_metrics.mp4) |
+
+All five runs reached their smallest recorded gap at the last sample, tick 120 (6.00 s). The table reports minimum gaps within the measured window.
 
 Both videos are 960 × 540 at 20 fps, about 8.05 s each. Their capture includes setup footage as well as the measurement interval. The evidence and video checksums matched for both rendered runs. The saved unrendered observations were independently reproduced offline. **75 offline tests passed.**
 
@@ -29,7 +32,23 @@ Both videos are 960 × 540 at 20 fps, about 8.05 s each. Their capture includes 
 
 The first live attempt exposed a behavior-tree method shadowed by an integer counter. The second stopped because a newly spawned actor had not appeared in the initial world snapshot. The counter was renamed and the manager was allowed up to ten ticks to wait for both actors before settling. The two successful unrendered runs each needed one readiness frame. The failed attempts remain in the evidence history.
 
-The stress cases produced smaller measured gaps in these runs. The rendered repeats also produced different minima from the unrendered originals, so these engineering runs do not establish repeatability or a causal effect of recording. Both variants changed the initial gap, ego target and lead braking strength together. No callback was observed, and all four assessments remained **INCONCLUSIVE** because callback completeness was unverified. The remaining Phase 9 acceptance work includes first- and last-tick collision checks, encounter-level near-miss classification, context-aware progress checks, and live evidence from the crossing fixture.
+The stress cases produced smaller measured gaps in the four original runs. Their rendered and unrendered minima differed. The variants changed initial gap, ego target speed, and brake strength together, so the results do not establish a causal effect for any single input. The fifth run measured a 3.314 m minimum gap and matched 121 measurement snapshots to its annotated video. All five runs recorded zero collision episodes and retained **INCONCLUSIVE** evidence status. [Additional nominal run](run_20261205_190357_148300/lead_brake_report.json)
+
+Phase 11 extended the snapshot-backed controller to lead braking and completed five generated lead-braking runs with minimum gaps of 2.56–2.62 m. Crossing traces were also captured and rejudged offline. Three known-contact controls captured matching callbacks on both sensors at ticks 71–83, and three separation controls recorded no callbacks. First- and last-measurement-tick callback checks in the campaign runners, encounter-level near-miss classification, and context-aware progress checks remain open. [Phase 11 results](../../../docs/cp2/PHASE11.md)
+
+## Generated lead-braking measurements
+
+The later Phase 11 runs each captured 361 snapshots over 18.00 s. The table uses measured initial footprint gaps and the saved trigger tick.
+
+| Campaign call | Initial gap | Brake trigger | Minimum gap |
+|---|---:|---:|---:|
+| 0001 | 26.868 m | 4.25 s | 2.559 m |
+| 0003 | 19.300 m | 4.20 s | 2.563 m |
+| 0005 | 35.208 m | 4.95 s | 2.619 m |
+| 0007 | 26.492 m | 2.10 s | 2.567 m |
+| 0009 | 22.409 m | 3.70 s | 2.565 m |
+
+[Campaign results and evidence](../../../docs/cp2/PHASE11.md#live-smoke-test-results)
 
 ## Evidence
 

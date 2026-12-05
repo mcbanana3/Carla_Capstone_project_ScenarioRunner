@@ -25,6 +25,18 @@ The OpenDRIVE SHA-256 matched across resets. Its value was `97a7f6ac67812567e5c8
 
 The fresh CP1 prerequisite also passed. Its reference oracle reported nominal with zero observed collision callbacks, all three replicas passed within tolerance, and the worst reported maximum position error was **0.0779 m**. Both evidence verifiers returned success. Native replay was reported complete by the operator.
 
+## Recorded environment and seed data
+
+| Field | Value recorded in the passing smoke |
+|---|---|
+| Runtime and main packages | Python 3.10.1, NumPy 1.24.4, py-trees 0.8.3 |
+| Derived seeds, identical across both resets | Python 237995139, NumPy 3360453121, scenario 1586401718, controller 3673051100, Traffic Manager 2477534963 |
+| Tick ownership | ScenarioRunner advanced four consecutive measurement frames in each run |
+| Source provenance | SHA-256 repository object format, dirty worktree recorded, runner and adapter file digests retained |
+| Documented upstream ScenarioRunner commit | `94ff3b8af752bad2b9d464ad5105868906aa34c0` |
+
+The Traffic Manager seed was derived and logged. The actor-free run did not instantiate Traffic Manager.
+
 ## Exceptions and scope
 
 The first smoke timed out inside a world tick and was retained. The successful retry ran without Traffic Manager and used a watchdog deadline beyond the client RPC timeout. The underlying cause of the first stall was not isolated. The actor-free smoke verifies the reset and clock path. It provides no traffic or collision-sensor measurements and generated no chase video.
@@ -35,3 +47,7 @@ The first smoke timed out inside a world tick and was retained. The successful r
 - [Initial failed smoke](run_20261205_180005_759832/live_smoke.json)
 - [Environment checks](environment_check.txt) and [offline tests](offline_tests.txt)
 - [Fresh CP1 baseline](../../../data/baseline_20261205_174311_665407/baseline_report.json)
+
+## Downstream verification
+
+The Phase 11 smoke campaign reused the 0.05 s clock and Town01 reset path. All ten simulator calls completed their 360-tick horizons without retries. Offline rejudgment found consecutive snapshots from tick 0 through tick 360 for every call. The Phase 7 actor-free readings and 64-test count describe the original foundation milestone. [Phase 11 report](../../../docs/cp2/PHASE11.md)

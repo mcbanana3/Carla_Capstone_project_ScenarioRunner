@@ -1,10 +1,17 @@
 # CP1 completion status
 
-As of 1 December 2026, the CP1 implementation and archived-evidence audit are
-complete. The software is ready to freeze for the CP1 scope. Final live acceptance
-of the modified capture pipeline remains pending a running CARLA 0.9.16 server.
-The available machine has a working Python 3.10 environment and CARLA client,
-but no server was listening on port 2000 during verification.
+The CP1 implementation and archived-evidence audit were complete on 1 December 2026. A fresh live baseline on 5 December 2026 verified the revised capture pipeline on CARLA 0.9.16. The nominal reference recorded zero observed collision callbacks, all three replicas passed, and the worst maximum position error was 0.0779 m. Both offline evidence verifiers passed. Native recording replay was reported complete by the operator. [Fresh baseline report](../data/baseline_20261205_174311_665407/baseline_report.json) · [Phase 7 verification](../results/cp2/phase7/Phase_07_Report.md)
+
+## Phase 1–6 measurements
+
+| Phase | Recorded result |
+| --- | --- |
+| 1 · Fixed-step telemetry | 300 ticks, 73.33 m reported travel, and 6.7096 m/s final speed. [Run summary](../results/phase1/run_summary.txt) |
+| 2 · Native recording and hashes | 300 ticks, 56.49 m reported travel, 0.0066 m/s final speed, and a 1,195,502-byte native recording. [Run summary](../results/phase2/run_summary.txt) |
+| 3 · Provenance manifest | 300 ticks on CARLA client and server 0.9.16, with a verified manifest self-hash. [Run summary](../results/phase3/run_summary.txt) |
+| 4 · E1 reproducibility | 18 of 20 trials passed the combined tolerances. The divergent traces reached about 0.8794 m maximum position error. [E1 evidence](../results/phase4/verification.json) |
+| 5 · Independent oracle | The archived nominal case returned PASS and the recorded failure case returned FAIL. [Nominal result](../results/phase5/oracle_Passnominal.json) · [Failure result](../results/phase5/oracle_FAIL.json) |
+| 6 · Consolidated baseline | The original archived baseline passed 3 of 3 replicas with a reported 0.0 m worst maximum position error. The fresh December baseline above is a separate campaign. [Archived baseline summary](../results/phase6/baseline_summary.txt) |
 
 ## Completed scope
 
@@ -48,12 +55,7 @@ Original files have not been renamed or rewritten.
 
 ## Final live acceptance
 
-On a dedicated CARLA 0.9.16 server, run the README's live baseline command and
-then `verify_run.py` on its new reference folder and `verify_baseline.py` on the
-whole baseline folder. Accept the new baseline only when all commands exit zero.
-Demonstrate native recording replay separately.
-The modified pipeline is covered by offline integration tests, but that does not
-establish simulator behaviour or callback timing. No new live results are claimed.
+The live acceptance procedure uses `verify_run.py` on the fresh reference folder and `verify_baseline.py` on the complete baseline folder, followed by a separate native recording replay. The Phase 7 report records the December execution of this procedure.
 
 The original archived runs do not contain per-tick raw road distances. These
 missing data cannot be reconstructed honestly and are not backfilled. New runs

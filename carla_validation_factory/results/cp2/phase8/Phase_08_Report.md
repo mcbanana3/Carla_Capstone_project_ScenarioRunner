@@ -1,6 +1,6 @@
 # CP2 Phase 8 · Route survey and vehicle execution
 
-**The straight-route milestone passed on 5 December 2026.** A later lead-braking fixture also executed successfully and is documented in Phase 9. The full Phase 8 plan still includes a surveyed crossing-traffic fixture.
+**The straight-route milestone passed on 5 December 2026.** Later engineering runs executed both lead braking and crossing traffic. The straight-route readings below describe the original solo drives.
 
 ## Objective and implementation
 
@@ -31,11 +31,23 @@ A deterministic Town01 survey selected a single directed driving lane with no ju
 
 The script applies braking after the arrival condition is met and records through 13.05 s. The rendered run produced 13.05 s of video. Route, telemetry, collision callback, and video checksums were verified for the rendered run. **69 offline tests passed.**
 
+## Endpoint telemetry
+
+| Measurement | Solo drive | Chase-camera repeat |
+|---|---:|---:|
+| First valid sample time | 0.05 s | 0.05 s |
+| First valid pose `(x, y, z)` | (325.6311, −2.0113, 0.3353) m | (325.6311, −2.0113, 0.3353) m |
+| Final recorded time | 13.05 s | 13.05 s |
+| Final recorded pose `(x, y, z)` | (220.5218, −2.0425, 0.0366) m | (220.5323, −2.0421, 0.0366) m |
+| Brake command at final sample | 1.00 | 1.00 |
+
+Both runs used execution seed 42 on CARLA 0.9.16 and their route file SHA-256 matched. [Solo telemetry](run_20261205_181804_048091/telemetry.csv) · [Rendered telemetry](run_20261205_182416_687816/telemetry.csv)
+
 ## Data quality and scope
 
 Both telemetry files contain a frame-zero row with a zero pose even though the route starts near x = 325.63 m. The rendered run also has an out-of-range frame-zero steering value. These initial rows are unsuitable for trajectory, steering, or start-position metrics. The 262 figure counts rows, and the reported arrival and peak speeds come from the live runner. A readiness check before the initial sample is needed if this nominal capture is reused for analysis. The chase recording has one fewer frame than telemetry. Zero callbacks are an observation from the smoke, with callback completeness still unverified.
 
-The next route-execution gate is to survey a Town01 junction and run crossing vehicles with a recorded traffic-control policy. The separate lead-braking results establish a second live fixture path before that junction work.
+The later Town01 survey found 36 candidate route pairs. The selected pair for the engineering fixture is survey index 1 at junction 26. Both nominal and tight variants completed their 18.00 s horizons. The nominal release delay was 4.00 s and the tight delay was 0.00 s. The two BasicAgent controllers ignored traffic lights under the recorded fixture policy. The nominal crossing arrival offset was +4.40 s and the tight offset was +1.55 s. [Crossing engineering results](../phase10/Phase_10_Pilot.md)
 
 ## Evidence
 
