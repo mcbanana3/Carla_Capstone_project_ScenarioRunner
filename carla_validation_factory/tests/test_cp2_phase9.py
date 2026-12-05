@@ -66,3 +66,55 @@ def test_offline_interaction_assessment_distinguishes_sensor_uncertainty():
     assert assess_interactions(frames, [], uncertain, fixed_delta_seconds=0.05)["evidence_status"] == "INCONCLUSIVE"
     frames[-1]["missing_required_roles"] = ["lead_0"]
     assert assess_interactions(frames, [], end, fixed_delta_seconds=0.05)["evidence_status"] == "INVALID"
+
+
+def test_lead_fixture_ticks_real_behavior_tree(monkeypatch):
+    carla = pytest.importorskip("carla")
+    py_trees = pytest.importorskip("py_trees")
+
+    monkeypatch.syspath_prepend(str(Path(__file__).resolve().parents[1] / "scripts"))
+    import run_cp2_lead_brake as runner
+    import src.oracle.collision_sensor as sensor_module
+
+    class Manager:
+        def __init__(self, **kwargs):
+            pass
+
+        def load_scenario(self, scenario):
+            self.tree = scenario.scenario_tree
+
+        def run_scenario(self):
+            for _ in range(161):
+                self.tree.tick_once()
+            assert self.tree.status == py_trees.common.Status.SUCCESS
+
+    provider = SimpleNamespace(set_client=lambda _: None, set_world=lambda _: None)
+    monkeypatch.setitem(sys.modules, "srunner.scenariomanager.carla_data_provider",
+                        SimpleNamespace(CarlaDataProvider=provider))
+    monkeypatch.setitem(sys.modules, "srunner.scenariomanager.scenario_manager",
+                        SimpleNamespace(ScenarioManager=Manager))
+    monkeypatch.setattr(sensor_module, "CollisionSensor", lambda *_: SimpleNamespace(
+        events=[], start=lambda: None, stop=lambda: None))
+    monkeypatch.setattr(runner, "build_agent", lambda *_: SimpleNamespace(run_step=carla.VehicleControl))
+    monkeypatch.setattr(runner, "ActorRegistry", lambda _: SimpleNamespace(
+        capture=lambda _, tick, **opts: {
+            "relative_tick": tick, "world_frame": 100 + tick, "missing_required_roles": [],
+            "actors": {"ego": {"box_vertices_m": box()}, "lead_0": {"box_vertices_m": box(x=24)}},
+        }))
+    ids = iter((1, 2))
+    world = SimpleNamespace(
+        get_blueprint_library=lambda: SimpleNamespace(
+            find=lambda _: SimpleNamespace(set_attribute=lambda *_: None)),
+        spawn_actor=lambda *_: SimpleNamespace(
+            id=next(ids), bounding_box=SimpleNamespace(extent=SimpleNamespace(x=2)),
+            apply_control=lambda _: None, destroy=lambda: True),
+        get_snapshot=lambda: None,
+    )
+    start = SimpleNamespace(transform=carla.Transform(), s=0)
+    lead = SimpleNamespace(transform=carla.Transform(), s=24)
+    start.next = lambda _: [lead]
+    bundle = {"frames": [], "raw_collision_callbacks": []}
+    runner.run_fixture(None, world, [start, SimpleNamespace(s=100)], runner.fixture_spec("nominal"), bundle)
+    assert len(bundle["frames"]) == 121
+    assert bundle["trigger"]["world_frame"] == 140
+    assert bundle["termination"]["status"] == RunStatus.COMPLETED_HORIZON

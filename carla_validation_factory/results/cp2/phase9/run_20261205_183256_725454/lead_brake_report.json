@@ -1,0 +1,8 @@
+{
+  "variant": "nominal",
+  "status": "FAIL",
+  "repository_commit": "dba0d33878e6268ec59a2a69eaaf5302079eebf6a8ecd0dd9f49bb0057bf879b",
+  "route_sha256": "270cdbda80c93cc8c1756f9069c3bd49542c0de4c9b82e07ce4a00ebbdd3c676",
+  "traceback": "Traceback (most recent call last):\n  File \"C:\\Project\\Carla_Capstone_project_ScenarioRunner\\carla_validation_factory\\scripts\\run_cp2_lead_brake.py\", line 219, in main\n    run_fixture(client, world, route, spec, bundle)\n  File \"C:\\Project\\Carla_Capstone_project_ScenarioRunner\\carla_validation_factory\\scripts\\run_cp2_lead_brake.py\", line 138, in run_fixture\n    manager.run_scenario()\n  File \"C:\\Project\\Carla_Capstone_project_ScenarioRunner\\scenario_runner\\srunner\\scenariomanager\\scenario_manager.py\", line 136, in run_scenario\n    self._tick_scenario(timestamp)\n  File \"C:\\Project\\Carla_Capstone_project_ScenarioRunner\\scenario_runner\\srunner\\scenariomanager\\scenario_manager.py\", line 175, in _tick_scenario\n    self.scenario_tree.tick_once()\n  File \"C:\\Project\\Carla_Capstone_project_ScenarioRunner\\.venv-cp2\\lib\\site-packages\\py_trees\\behaviour.py\", line 158, in tick_once\n    for unused in self.tick():\nTypeError: 'int' object is not callable\n",
+  "evidence_sha256": "d3b8eb985ac033ad4904da9c39a9822f4b616339a75a82f39d6bcbd504ce2dee"
+}
