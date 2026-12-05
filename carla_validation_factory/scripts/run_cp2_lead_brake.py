@@ -16,6 +16,7 @@ from src.execution.scenario_adapter import prepared_world
 from src.oracle.geometry import surface_gap_m
 from src.oracle.multi_actor import assess_interactions
 from src.provenance.hashing import sha256_file
+from src.recording.chase_video import ChaseVideo
 from src.scenarios.spec import SCHEMA, scenario_id, validate_lead_brake
 from src.telemetry.multi_actor import ActorBinding, ActorRegistry
 from src.telemetry.writer import make_run_dir
@@ -37,7 +38,7 @@ def fixture_spec(variant):
     })
 
 
-def run_fixture(client, world, route, spec, bundle):
+def run_fixture(client, world, route, spec, bundle, *, video_path=None):
     import carla
     import py_trees
     from srunner.scenariomanager.carla_data_provider import CarlaDataProvider
@@ -52,6 +53,7 @@ def run_fixture(client, world, route, spec, bundle):
     frames = bundle["frames"]
     cars, sensors = {}, {}
     manager = None
+    video = None
     status = RunStatus.SPAWN_ERROR
     reason = "actor or sensor setup did not complete"
     tree_status = "INVALID"
@@ -80,6 +82,8 @@ def run_fixture(client, world, route, spec, bundle):
             "lead_0": build_agent(cars["lead_0"], [wp for wp in route if wp.s > lead_position[0].s],
                                   lead_spec["target_speed_mps"], dt),
         }
+        if video_path is not None:
+            video = ChaseVideo(world, cars["ego"], video_path, dt).__enter__()
 
         class Drive(py_trees.behaviour.Behaviour):
             def __init__(self):
@@ -105,6 +109,8 @@ def run_fixture(client, world, route, spec, bundle):
                         "world_frame": frame["world_frame"],
                         "waited_frames": self.waited_for_spawn_frames,
                     }
+                if video is not None:
+                    video.update()
                 if self.relative_tick == -config["settling_ticks"]:
                     states = frame["actors"]
                     opening_gap = surface_gap_m(states["ego"]["box_vertices_m"],
@@ -154,9 +160,22 @@ def run_fixture(client, world, route, spec, bundle):
             raise
         finally:
             tree_status = drive.status.name
+        if video is not None and frames:
+            video.finish(frames[-1]["world_frame"])
     finally:
         roles_by_id = {actor.id: role for role, actor in cars.items()}
         cleanup_errors = []
+        if video is not None:
+            try:
+                video.__exit__(None, None, None)
+            except Exception as exc:
+                cleanup_errors.append(f"chase camera: {exc}")
+            if video.frame_ids:
+                bundle["video"] = {
+                    "file": video_path.name, "fps": 1 / dt,
+                    "resolution": [video.width, video.height],
+                    "frame_count": len(video.frame_ids), "world_frame_ids": video.frame_ids,
+                }
         for role, sensor in sensors.items():
             try:
                 sensor.stop()
@@ -188,6 +207,8 @@ def main():
     parser.add_argument("--carla-root", type=Path, required=True)
     parser.add_argument("--route", type=Path, required=True, help="Verified Phase 8 route.json")
     parser.add_argument("--variant", choices=("nominal", "stress"), default="nominal")
+    parser.add_argument("--record-video", action="store_true",
+                        help="Follow the ego in CARLA and save an RGB chase MP4")
     args = parser.parse_args()
     sys.path[:0] = [str(REPO / "scenario_runner"),
                    str(args.carla_root.resolve() / "PythonAPI" / "carla")]
@@ -228,7 +249,8 @@ def main():
                      for point in points]
             if any(point is None or point.is_junction for point in route):
                 raise RuntimeError("could not resolve all surveyed waypoints")
-            run_fixture(client, world, route, spec, bundle)
+            run_fixture(client, world, route, spec, bundle,
+                        video_path=directory / "chase.mp4" if args.record_video else None)
         observations = assess_interactions(
             bundle["frames"], bundle["collision_callbacks"], Termination(**bundle["termination"]),
             fixed_delta_seconds=bundle["fixed_delta_seconds"],
@@ -254,6 +276,9 @@ def main():
     finally:
         write_json(evidence_path, bundle)
         report["evidence_sha256"] = sha256_file(evidence_path)
+        if "video" in bundle:
+            report["video"] = {**bundle["video"],
+                               "sha256": sha256_file(directory / bundle["video"]["file"])}
         write_json(report_path, report)
         print(f"Phase 9 engineering report: {report_path}")
 

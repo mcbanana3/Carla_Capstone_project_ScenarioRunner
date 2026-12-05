@@ -68,7 +68,8 @@ def test_offline_interaction_assessment_distinguishes_sensor_uncertainty():
     assert assess_interactions(frames, [], end, fixed_delta_seconds=0.05)["evidence_status"] == "INVALID"
 
 
-def test_lead_fixture_ticks_real_behavior_tree(monkeypatch):
+@pytest.mark.parametrize("record_video", [False, True])
+def test_lead_fixture_ticks_real_behavior_tree(monkeypatch, record_video):
     carla = pytest.importorskip("carla")
     py_trees = pytest.importorskip("py_trees")
 
@@ -96,6 +97,28 @@ def test_lead_fixture_ticks_real_behavior_tree(monkeypatch):
     monkeypatch.setattr(sensor_module, "CollisionSensor", lambda *_: SimpleNamespace(
         events=[], start=lambda: None, stop=lambda: None))
     monkeypatch.setattr(runner, "build_agent", lambda *_: SimpleNamespace(run_step=carla.VehicleControl))
+    camera_calls = []
+
+    class Camera:
+        width, height = 960, 540
+
+        def __init__(self, *_):
+            self.frame_ids = [220]
+
+        def __enter__(self):
+            return self
+
+        def update(self):
+            camera_calls.append("update")
+
+        def finish(self, final_frame):
+            assert final_frame == 220
+            camera_calls.append("finish")
+
+        def __exit__(self, *_):
+            camera_calls.append("close")
+
+    monkeypatch.setattr(runner, "ChaseVideo", Camera)
     missing = iter((["lead_0"],))
     monkeypatch.setattr(runner, "ActorRegistry", lambda _: SimpleNamespace(
         capture=lambda _, tick, **opts: {
@@ -116,8 +139,14 @@ def test_lead_fixture_ticks_real_behavior_tree(monkeypatch):
     lead = SimpleNamespace(transform=carla.Transform(), s=24)
     start.next = lambda _: [lead]
     bundle = {"frames": [], "raw_collision_callbacks": []}
-    runner.run_fixture(None, world, [start, SimpleNamespace(s=100)], runner.fixture_spec("nominal"), bundle)
+    runner.run_fixture(None, world, [start, SimpleNamespace(s=100)], runner.fixture_spec("nominal"),
+                       bundle, video_path=Path("chase.mp4") if record_video else None)
     assert len(bundle["frames"]) == 121
     assert bundle["spawn_readiness"]["waited_frames"] == 1
     assert bundle["trigger"]["world_frame"] == 140
     assert bundle["termination"]["status"] == RunStatus.COMPLETED_HORIZON
+    if record_video:
+        assert camera_calls == ["update"] * 161 + ["finish", "close"]
+        assert bundle["video"]["frame_count"] == 1
+    else:
+        assert not camera_calls and "video" not in bundle
