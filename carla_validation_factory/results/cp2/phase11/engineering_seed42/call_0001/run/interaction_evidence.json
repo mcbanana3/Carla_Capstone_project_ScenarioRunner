@@ -1,0 +1,117 @@
+{
+  "schema": "carla_validation_factory/interaction_evidence/v2",
+  "scenario": {
+    "schema": "carla_validation_factory/scenario/v2",
+    "family": "lead_brake",
+    "domain_version": "pilot-v1",
+    "map": "Town01",
+    "route_key": "town01_road1_lane-1_s0-100",
+    "ego": {
+      "role": "ego",
+      "blueprint": "vehicle.lincoln.mkz_2017",
+      "controller": "basic_agent_0_9_16_frozen_v1",
+      "target_speed_mps": 13.563017513106802
+    },
+    "actors": [
+      {
+        "role": "lead_0",
+        "required": true,
+        "target_speed_mps": 5.405468789149759,
+        "initial_bumper_gap_m": 26.868316010129547
+      }
+    ],
+    "events": [
+      {
+        "event_id": "lead_brake_0",
+        "actor_role": "lead_0",
+        "trigger_tick": 85,
+        "brake": 0.5905611486113371
+      }
+    ],
+    "simulation": {
+      "fixed_delta_seconds": 0.05,
+      "horizon_ticks": 360,
+      "settling_ticks": 40
+    },
+    "execution_seed": 2945852622,
+    "termination_policy": "fixed_horizon_v1"
+  },
+  "scenario_id": "bfdbb277d39bccf617b3d7477e297a3f767d46555f443207cd5a6e1de6046f76",
+  "fixed_delta_seconds": 0.05,
+  "frames": [],
+  "collision_callbacks": [],
+  "raw_collision_callbacks": [],
+  "sensor_completion_note": "Sparse sensor callback completeness is pending live validation",
+  "setup": {
+    "map": "Carla/Maps/Town01",
+    "opendrive_sha256": "97a7f6ac67812567e5c8ee0599cd823b23f80f30f3f97c502212e38b72e2b709",
+    "fixed_delta_seconds": 0.05,
+    "max_substep_delta_time": 0.01,
+    "max_substeps": 10,
+    "traffic_manager_port": null,
+    "traffic_manager_hybrid_physics_requested": null,
+    "execution_seed": 2945852622,
+    "seeds": {
+      "python": 725001011,
+      "numpy": 265484419,
+      "scenario": 318427633,
+      "controller": 3141043765,
+      "traffic_manager": 3971054221
+    }
+  },
+  "spawn_readiness": {
+    "world_frame": 952942,
+    "waited_frames": 1
+  },
+  "initial_surface_gap_m": 26.868320440136017,
+  "video": {
+    "file": "chase.mp4",
+    "fps": 20.0,
+    "resolution": [
+      960,
+      540
+    ],
+    "frame_count": 30,
+    "world_frame_ids": [
+      952942,
+      952943,
+      952944,
+      952945,
+      952946,
+      952947,
+      952948,
+      952949,
+      952950,
+      952951,
+      952952,
+      952953,
+      952954,
+      952955,
+      952956,
+      952957,
+      952958,
+      952959,
+      952960,
+      952961,
+      952962,
+      952963,
+      952964,
+      952965,
+      952966,
+      952967,
+      952968,
+      952969,
+      952970,
+      952971
+    ]
+  },
+  "cleanup_errors": [],
+  "termination": {
+    "status": "SERVER_ERROR",
+    "planned_ticks": 360,
+    "terminal_tick": null,
+    "reason": "scenario execution did not complete",
+    "scenario_status": "RUNNING",
+    "sensors_complete": false
+  }
+}

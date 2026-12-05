@@ -1,0 +1,21 @@
+{
+  "schema": "carla_validation_factory/crossing_engineering/v1",
+  "variant": "nominal",
+  "candidate_index": 1,
+  "junction_id": 26,
+  "survey_sha256": "e0c8c19c3d0d8aba919359b9cf1774a2166df4e6102f1698fb59a280c58497b3",
+  "conflict": {
+    "x_m": 336.81255188139176,
+    "y_m": 2.054675672489676,
+    "axis_angle_deg": 75.4781013913451,
+    "distance_into_junction_paths_m": [
+      9.21197038837193,
+      12.699949545420383
+    ],
+    "zone_radius_m": 2.0
+  },
+  "fixed_delta_seconds": 0.05,
+  "frames": [],
+  "signal_policy": "Both scripted agents ignore traffic lights for the controlled fixture",
+  "controller_vehicle_source": "Same-tick snapshots and cached bounding boxes for the closed fixture fleet"
+}

@@ -1,0 +1,89 @@
+{
+  "status": "ENGINEERING_RUN_COMPLETE",
+  "commit": "d12a3f39cf1ac83fc1f06452e810d7d3d8797b13bf7830df418291bc1ebd00a5",
+  "variant": "tight",
+  "observations": {
+    "evidence_status": "INCONCLUSIVE",
+    "collision_episodes": [],
+    "minimum_pair_gaps": [
+      {
+        "actor_pair": [
+          "crossing_0",
+          "ego"
+        ],
+        "minimum_gap_m": 3.0885540458942584,
+        "world_frame": 968421
+      }
+    ]
+  },
+  "conflict_occupancy": {
+    "ego": {
+      "first_occupancy_s": 6.1000000000000005,
+      "last_occupancy_s": 7.1000000000000005,
+      "occupied_ticks": [
+        122,
+        123,
+        124,
+        125,
+        126,
+        127,
+        128,
+        129,
+        130,
+        131,
+        132,
+        133,
+        134,
+        135,
+        136,
+        137,
+        138,
+        139,
+        140,
+        141,
+        142
+      ]
+    },
+    "crossing_0": {
+      "first_occupancy_s": 7.8500000000000005,
+      "last_occupancy_s": 9.35,
+      "occupied_ticks": [
+        157,
+        158,
+        159,
+        160,
+        161,
+        162,
+        163,
+        164,
+        165,
+        166,
+        167,
+        168,
+        169,
+        170,
+        171,
+        172,
+        173,
+        174,
+        175,
+        176,
+        177,
+        178,
+        179,
+        180,
+        181,
+        182,
+        183,
+        184,
+        185,
+        186,
+        187
+      ]
+    }
+  },
+  "both_actors_reached_conflict": true,
+  "arrival_offset_s": 1.75,
+  "overlapping_conflict_ticks": [],
+  "evidence_sha256": "a4eb22944c0f78551cd0db62e7ca8d3568a5809c09df3cd86fa57a5ab4f01af8"
+}

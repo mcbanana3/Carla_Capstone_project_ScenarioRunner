@@ -12,6 +12,7 @@ from run_cp2_phase7 import FACTORY, REPO, RPC_TIMEOUT_SECONDS, git
 from run_cp2_phase8_nominal import write_json
 from build_cp2_coverage_demo import annotate_run
 from src.controllers.basic_agent import build_agent
+from src.controllers.snapshot_vehicles import SnapshotFleet
 from src.execution.lifecycle import RunStatus, Termination
 from src.execution.scenario_adapter import prepared_world
 from src.oracle.geometry import surface_gap_m
@@ -74,13 +75,16 @@ def run_fixture(client, world, route, spec, bundle, *, video_path=None):
         if len(lead_position) != 1:
             raise RuntimeError("lead spawn is not uniquely resolved on the surveyed lane")
         spawn("lead_0", lead_position[0])
-        registry = ActorRegistry(ActorBinding(role, actor) for role, actor in cars.items())
+        fleet = SnapshotFleet(world.get_map(), cars,
+                              traffic_lights=world.get_actors().filter("*traffic_light*"))
+        registry = ActorRegistry(ActorBinding(role, actor) for role, actor in fleet.vehicles.items())
+        bundle["controller_vehicle_source"] = "Same-tick snapshots and cached bounding boxes for the fixture fleet"
         for role, actor in cars.items():
             sensors[role] = CollisionSensor(world, actor)
             sensors[role].start()
         agents = {
-            "ego": build_agent(cars["ego"], route, spec["ego"]["target_speed_mps"], dt),
-            "lead_0": build_agent(cars["lead_0"], [wp for wp in route if wp.s > lead_position[0].s],
+            "ego": build_agent(fleet.vehicles["ego"], route, spec["ego"]["target_speed_mps"], dt),
+            "lead_0": build_agent(fleet.vehicles["lead_0"], [wp for wp in route if wp.s > lead_position[0].s],
                                   lead_spec["target_speed_mps"], dt),
         }
         if video_path is not None:
@@ -96,7 +100,8 @@ def run_fixture(client, world, route, spec, bundle, *, video_path=None):
 
             def update(self):
                 nonlocal status, reason
-                frame = registry.capture(world.get_snapshot(), self.relative_tick, applied_controls=self.controls)
+                snapshot = world.get_snapshot()
+                frame = registry.capture(snapshot, self.relative_tick, applied_controls=self.controls)
                 if frame["missing_required_roles"]:
                     if not self.spawn_ready and self.waited_for_spawn_frames < 10:
                         self.waited_for_spawn_frames += 1
@@ -110,8 +115,9 @@ def run_fixture(client, world, route, spec, bundle, *, video_path=None):
                         "world_frame": frame["world_frame"],
                         "waited_frames": self.waited_for_spawn_frames,
                     }
+                fleet.set_snapshot(snapshot)
                 if video is not None:
-                    video.update()
+                    video.update(fleet.vehicles["ego"].get_transform())
                 if self.relative_tick == -config["settling_ticks"]:
                     states = frame["actors"]
                     opening_gap = surface_gap_m(states["ego"]["box_vertices_m"],
@@ -137,7 +143,7 @@ def run_fixture(client, world, route, spec, bundle, *, video_path=None):
                         control = carla.VehicleControl(brake=event["brake"])
                     else:
                         control = agent.run_step()
-                    cars[role].apply_control(control)
+                    fleet.vehicles[role].apply_control(control)
                     controls[role] = {"throttle": control.throttle, "steer": control.steer,
                                       "brake": control.brake}
                 self.controls = controls
@@ -208,23 +214,31 @@ def main():
     parser.add_argument("--carla-root", type=Path, required=True)
     parser.add_argument("--route", type=Path, required=True, help="Verified Phase 8 route.json")
     parser.add_argument("--variant", choices=("nominal", "stress"), default="nominal")
+    parser.add_argument("--scenario", type=Path, help="Validated Phase 11 scenario JSON")
+    parser.add_argument("--output-dir", type=Path, help="New directory for this run's artifacts")
     parser.add_argument("--record-video", action="store_true",
                         help="Follow the ego and save raw and metric-overlay chase MP4s")
     args = parser.parse_args()
     sys.path[:0] = [str(REPO / "scenario_runner"),
                    str(args.carla_root.resolve() / "PythonAPI" / "carla")]
-    _, output = make_run_dir(str(FACTORY / "results/cp2/phase9"))
-    directory = Path(output)
+    spec = (validate_lead_brake(json.loads(args.scenario.read_text(encoding="utf-8")))
+            if args.scenario else fixture_spec(args.variant))
+    variant = "generated" if args.scenario else args.variant
+    if args.output_dir:
+        directory = args.output_dir
+        directory.mkdir(parents=True, exist_ok=False)
+    else:
+        _, output = make_run_dir(str(FACTORY / "results/cp2/phase9"))
+        directory = Path(output)
     evidence_path = directory / "interaction_evidence.json"
     report_path = directory / "lead_brake_report.json"
-    spec = fixture_spec(args.variant)
     bundle = {
         "schema": "carla_validation_factory/interaction_evidence/v2", "scenario": spec,
         "scenario_id": scenario_id(spec), "fixed_delta_seconds": spec["simulation"]["fixed_delta_seconds"],
         "frames": [], "collision_callbacks": [], "raw_collision_callbacks": [],
         "sensor_completion_note": "Sparse sensor callback completeness is pending live validation",
     }
-    report = {"variant": args.variant, "status": "FAIL"}
+    report = {"variant": variant, "status": "FAIL"}
     try:
         import carla
 
@@ -277,7 +291,7 @@ def main():
             try:
                 overlay_path = directory / "chase_metrics.mp4"
                 report["overlay"] = annotate_run(
-                    directory, overlay_path, bundle["video"], bundle, observations, args.variant,
+                    directory, overlay_path, bundle["video"], bundle, observations, variant,
                 )
             except Exception as exc:
                 report["overlay_error"] = f"{type(exc).__name__}: {exc}"

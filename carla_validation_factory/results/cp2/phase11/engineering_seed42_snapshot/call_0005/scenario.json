@@ -1,0 +1,36 @@
+{
+  "schema": "carla_validation_factory/scenario/v2",
+  "family": "lead_brake",
+  "domain_version": "pilot-v1",
+  "map": "Town01",
+  "route_key": "town01_road1_lane-1_s0-100",
+  "ego": {
+    "role": "ego",
+    "blueprint": "vehicle.lincoln.mkz_2017",
+    "controller": "basic_agent_0_9_16_frozen_v1",
+    "target_speed_mps": 6.485928560670895
+  },
+  "actors": [
+    {
+      "role": "lead_0",
+      "required": true,
+      "target_speed_mps": 7.802108147293624,
+      "initial_bumper_gap_m": 35.20725758589718
+    }
+  ],
+  "events": [
+    {
+      "event_id": "lead_brake_0",
+      "actor_role": "lead_0",
+      "trigger_tick": 99,
+      "brake": 0.5213481668608075
+    }
+  ],
+  "simulation": {
+    "fixed_delta_seconds": 0.05,
+    "horizon_ticks": 360,
+    "settling_ticks": 40
+  },
+  "execution_seed": 3401107798,
+  "termination_policy": "fixed_horizon_v1"
+}

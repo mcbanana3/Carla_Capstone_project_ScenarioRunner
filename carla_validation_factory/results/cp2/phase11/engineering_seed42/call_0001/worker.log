@@ -1,0 +1,26 @@
+ScenarioManager: Running scenario Town01 lead braking
+Phase 9 engineering report: C:\Project\Carla_Capstone_project_ScenarioRunner\carla_validation_factory\results\cp2\phase11\engineering_seed42\call_0001\run\lead_brake_report.json
+INFO:  Found the required file in cache!  Carla/Maps/Nav/Town01.bin 
+INFO:  Found the required file in cache!  Carla/Maps/Nav/Town01.bin 
+Traceback (most recent call last):
+  File "C:\Project\Carla_Capstone_project_ScenarioRunner\carla_validation_factory\scripts\run_cp2_lead_brake.py", line 308, in <module>
+    main()
+  File "C:\Project\Carla_Capstone_project_ScenarioRunner\carla_validation_factory\scripts\run_cp2_lead_brake.py", line 261, in main
+    run_fixture(client, world, route, spec, bundle,
+  File "C:\Project\Carla_Capstone_project_ScenarioRunner\carla_validation_factory\scripts\run_cp2_lead_brake.py", line 157, in run_fixture
+    manager.run_scenario()
+  File "C:\Project\Carla_Capstone_project_ScenarioRunner\scenario_runner\srunner\scenariomanager\scenario_manager.py", line 136, in run_scenario
+    self._tick_scenario(timestamp)
+  File "C:\Project\Carla_Capstone_project_ScenarioRunner\scenario_runner\srunner\scenariomanager\scenario_manager.py", line 175, in _tick_scenario
+    self.scenario_tree.tick_once()
+  File "C:\Project\Carla_Capstone_project_ScenarioRunner\.venv-cp2\lib\site-packages\py_trees\behaviour.py", line 158, in tick_once
+    for unused in self.tick():
+  File "C:\Project\Carla_Capstone_project_ScenarioRunner\.venv-cp2\lib\site-packages\py_trees\behaviour.py", line 249, in tick
+    new_status = self.update()
+  File "C:\Project\Carla_Capstone_project_ScenarioRunner\carla_validation_factory\scripts\run_cp2_lead_brake.py", line 139, in update
+    control = agent.run_step()
+  File "C:\CARLA_0.9.16\PythonAPI\carla\agents\navigation\basic_agent.py", line 208, in run_step
+    affected_by_vehicle, _, _ = self._vehicle_obstacle_detected(vehicle_list, max_vehicle_distance)
+  File "C:\CARLA_0.9.16\PythonAPI\carla\agents\navigation\basic_agent.py", line 379, in _vehicle_obstacle_detected
+    self._vehicle.bounding_box.extent.x * ego_transform.get_forward_vector())
+RuntimeError: time-out of 30000ms while waiting for the simulator, make sure the simulator is ready and connected to 127.0.0.1:2000

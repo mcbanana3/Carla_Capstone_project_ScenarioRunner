@@ -69,6 +69,11 @@ Coverage is an experimental definition, not just a percentage added to the repor
 
 E2 has two gates: correctness fixtures at CP2-19 and the actual search-method pilot at CP2-30. The latter waits for coverage, both generators and the campaign runner. Early ad hoc scene trials are engineering work, not the frozen search comparison.
 
+The Phase 11 engineering entry point is [run_cp2_campaign.py](../../scripts/run_cp2_campaign.py).
+It uses a dedicated local CARLA 0.9.16 server, the verified lead-braking route, and a pre-screened crossing survey index.
+Each campaign directory holds the SQLite ledger, worker logs, and hash-bound run artifacts. The first proposal in each family requests an annotated chase video under its call directory.
+The [manual run procedure](PHASE11.md) covers the live smoke check, video evidence and the prerequisites for starting the E2 comparison.
+
 ## 6 Phase 12 confirmation and replay
 
 | Done | ID | Priority | Task | Depends on | Acceptance evidence |

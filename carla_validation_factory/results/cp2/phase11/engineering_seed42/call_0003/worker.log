@@ -1,0 +1,19 @@
+Crossing report: C:\Project\Carla_Capstone_project_ScenarioRunner\carla_validation_factory\results\cp2\phase11\engineering_seed42\call_0003\run\crossing_report.json
+INFO:  Found the required file in cache!  Carla/Maps/Nav/Town01.bin 
+Traceback (most recent call last):
+  File "C:\Project\Carla_Capstone_project_ScenarioRunner\carla_validation_factory\src\execution\scenario_adapter.py", line 41, in prepared_world
+    world = client.load_world(town, False)
+KeyboardInterrupt
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "C:\Project\Carla_Capstone_project_ScenarioRunner\carla_validation_factory\scripts\run_cp2_crossing.py", line 325, in <module>
+    main()
+  File "C:\Project\Carla_Capstone_project_ScenarioRunner\carla_validation_factory\scripts\run_cp2_crossing.py", line 288, in main
+    with prepared_world(client, "Town01", args.execution_seed) as (world, setup):
+  File "C:\Users\chait\AppData\Local\Programs\Python\Python310\lib\contextlib.py", line 135, in __enter__
+    return next(self.gen)
+  File "C:\Project\Carla_Capstone_project_ScenarioRunner\carla_validation_factory\src\execution\scenario_adapter.py", line 78, in prepared_world
+    client.get_world().apply_settings(original)
+KeyboardInterrupt

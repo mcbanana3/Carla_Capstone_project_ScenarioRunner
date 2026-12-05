@@ -4,9 +4,10 @@ from fnmatch import fnmatchcase
 
 
 class SnapshotFleet:
-    def __init__(self, carla_map, actors):
+    def __init__(self, carla_map, actors, *, traffic_lights=()):
         self.map = carla_map
         self.vehicles = {role: SnapshotVehicle(self, actor) for role, actor in actors.items()}
+        self.traffic_lights = tuple(traffic_lights)
 
     def get_map(self):
         return self.map
@@ -15,7 +16,8 @@ class SnapshotFleet:
         return self
 
     def filter(self, pattern):
-        return [vehicle for vehicle in self.vehicles.values() if fnmatchcase(vehicle.type_id, pattern)]
+        return [actor for actor in (*self.vehicles.values(), *self.traffic_lights)
+                if fnmatchcase(actor.type_id, pattern)]
 
     def set_snapshot(self, snapshot):
         for vehicle in self.vehicles.values():

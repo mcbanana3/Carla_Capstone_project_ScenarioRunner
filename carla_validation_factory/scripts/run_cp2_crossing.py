@@ -122,7 +122,7 @@ def render_overlay(directory, bundle, report):
     return {"file": output.name, "sha256": sha256_file(output), "matched_measurement_frames": matched}
 
 
-def run_crossing(client, world, candidate, directory, bundle):
+def run_crossing(client, world, candidate, directory, bundle, *, record_video=True):
     import carla
     import py_trees
     from src.oracle.collision_sensor import CollisionSensor
@@ -173,7 +173,8 @@ def run_crossing(client, world, candidate, directory, bundle):
                 agent.ignore_traffic_lights(True)
                 agents[role] = agent
             registry = ActorRegistry(ActorBinding(role, actor) for role, actor in fleet.vehicles.items())
-            video = resources.enter_context(ChaseVideo(world, cars["ego"], directory / "chase.mp4", dt))
+            if record_video:
+                video = resources.enter_context(ChaseVideo(world, cars["ego"], directory / "chase.mp4", dt))
             release_tick = 80 if bundle["variant"] == "nominal" else 0
             bundle["crossing_release_tick"] = release_tick
 
@@ -194,7 +195,8 @@ def run_crossing(client, world, candidate, directory, bundle):
                         raise RuntimeError("required actor missing from a crossing snapshot")
                     frames.append(frame)
                     fleet.set_snapshot(snapshot)
-                    video.update(snapshot.find(cars["ego"].id).get_transform())
+                    if video is not None:
+                        video.update(snapshot.find(cars["ego"].id).get_transform())
                     if self.relative_tick == horizon:
                         return py_trees.common.Status.SUCCESS
                     controls = {}
@@ -224,7 +226,8 @@ def run_crossing(client, world, candidate, directory, bundle):
                 raise
             if drive.status != py_trees.common.Status.SUCCESS or len(frames) != horizon + 1:
                 raise RuntimeError("crossing fixture did not reach its planned horizon")
-            video.finish(frames[-1]["world_frame"])
+            if video is not None:
+                video.finish(frames[-1]["world_frame"])
             bundle["termination"] = asdict(Termination(
                 RunStatus.COMPLETED_HORIZON, horizon, horizon, "planned horizon reached", "SUCCESS", False,
             ))
@@ -250,6 +253,9 @@ def main():
     parser.add_argument("--survey", required=True, type=Path)
     parser.add_argument("--candidate-index", type=int, default=1, help="Zero-based surveyed candidate")
     parser.add_argument("--variant", choices=("nominal", "tight"), default="nominal")
+    parser.add_argument("--execution-seed", type=int, default=42)
+    parser.add_argument("--output-dir", type=Path, help="New directory for this run's artifacts")
+    parser.add_argument("--no-video", action="store_true")
     args = parser.parse_args()
     survey = json.loads(args.survey.read_text(encoding="utf-8"))
     if not 0 <= args.candidate_index < len(survey["candidates"]):
@@ -257,8 +263,12 @@ def main():
     candidate = survey["candidates"][args.candidate_index]
     sys.path[:0] = [str(REPO / "scenario_runner"),
                    str(args.carla_root.resolve() / "PythonAPI" / "carla")]
-    _, folder = make_run_dir(str(FACTORY / "results/cp2/phase10"))
-    directory = Path(folder)
+    if args.output_dir:
+        directory = args.output_dir
+        directory.mkdir(parents=True, exist_ok=False)
+    else:
+        _, folder = make_run_dir(str(FACTORY / "results/cp2/phase10"))
+        directory = Path(folder)
     bundle = {
         "schema": "carla_validation_factory/crossing_engineering/v1", "variant": args.variant,
         "candidate_index": args.candidate_index, "junction_id": candidate["junction_id"],
@@ -275,11 +285,11 @@ def main():
         client.set_timeout(RPC_TIMEOUT_SECONDS)
         if (client.get_client_version(), client.get_server_version()) != ("0.9.16", "0.9.16"):
             raise RuntimeError("expected CARLA client and server 0.9.16")
-        with prepared_world(client, "Town01", 42) as (world, setup):
+        with prepared_world(client, "Town01", args.execution_seed) as (world, setup):
             if setup["opendrive_sha256"] != survey["setup"]["opendrive_sha256"]:
                 raise RuntimeError("live map differs from crossing survey")
             bundle["setup"] = setup
-            run_crossing(client, world, candidate, directory, bundle)
+            run_crossing(client, world, candidate, directory, bundle, record_video=not args.no_video)
         observations = assess_interactions(bundle["frames"], bundle["collision_callbacks"],
                                            Termination(**bundle["termination"]), fixed_delta_seconds=0.05)
         if observations["evidence_status"] == "INVALID" or not observations["minimum_pair_gaps"]:
@@ -295,10 +305,11 @@ def main():
         report["overlapping_conflict_ticks"] = sorted(
             set(occupancy["ego"]["occupied_ticks"]) & set(occupancy["crossing_0"]["occupied_ticks"])
         )
-        report["overlay"] = render_overlay(directory, bundle, report)
-        report["video_sha256"] = sha256_file(directory / "chase.mp4")
+        if not args.no_video:
+            report["overlay"] = render_overlay(directory, bundle, report)
+            report["video_sha256"] = sha256_file(directory / "chase.mp4")
+            print(f"Annotated crossing video: {directory / 'chase_metrics.mp4'}")
         report["status"] = "ENGINEERING_RUN_COMPLETE"
-        print(f"Annotated crossing video: {directory / 'chase_metrics.mp4'}")
     except (Exception, KeyboardInterrupt):
         report["traceback"] = traceback.format_exc()
         raise

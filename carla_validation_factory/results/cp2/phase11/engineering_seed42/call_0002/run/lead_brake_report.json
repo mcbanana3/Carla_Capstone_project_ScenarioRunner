@@ -1,0 +1,27 @@
+{
+  "variant": "generated",
+  "status": "FAIL",
+  "repository_commit": "d12a3f39cf1ac83fc1f06452e810d7d3d8797b13bf7830df418291bc1ebd00a5",
+  "route_sha256": "270cdbda80c93cc8c1756f9069c3bd49542c0de4c9b82e07ce4a00ebbdd3c676",
+  "traceback": "Traceback (most recent call last):\n  File \"C:\\Project\\Carla_Capstone_project_ScenarioRunner\\carla_validation_factory\\scripts\\run_cp2_lead_brake.py\", line 261, in main\n    run_fixture(client, world, route, spec, bundle,\n  File \"C:\\Project\\Carla_Capstone_project_ScenarioRunner\\carla_validation_factory\\scripts\\run_cp2_lead_brake.py\", line 157, in run_fixture\n    manager.run_scenario()\n  File \"C:\\Project\\Carla_Capstone_project_ScenarioRunner\\scenario_runner\\srunner\\scenariomanager\\scenario_manager.py\", line 136, in run_scenario\n    self._tick_scenario(timestamp)\n  File \"C:\\Project\\Carla_Capstone_project_ScenarioRunner\\scenario_runner\\srunner\\scenariomanager\\scenario_manager.py\", line 175, in _tick_scenario\n    self.scenario_tree.tick_once()\n  File \"C:\\Project\\Carla_Capstone_project_ScenarioRunner\\.venv-cp2\\lib\\site-packages\\py_trees\\behaviour.py\", line 158, in tick_once\n    for unused in self.tick():\n  File \"C:\\Project\\Carla_Capstone_project_ScenarioRunner\\.venv-cp2\\lib\\site-packages\\py_trees\\behaviour.py\", line 249, in tick\n    new_status = self.update()\n  File \"C:\\Project\\Carla_Capstone_project_ScenarioRunner\\carla_validation_factory\\scripts\\run_cp2_lead_brake.py\", line 139, in update\n    control = agent.run_step()\n  File \"C:\\CARLA_0.9.16\\PythonAPI\\carla\\agents\\navigation\\basic_agent.py\", line 208, in run_step\n    affected_by_vehicle, _, _ = self._vehicle_obstacle_detected(vehicle_list, max_vehicle_distance)\n  File \"C:\\CARLA_0.9.16\\PythonAPI\\carla\\agents\\navigation\\basic_agent.py\", line 379, in _vehicle_obstacle_detected\n    self._vehicle.bounding_box.extent.x * ego_transform.get_forward_vector())\nRuntimeError: time-out of 30000ms while waiting for the simulator, make sure the simulator is ready and connected to 127.0.0.1:2000\n",
+  "evidence_sha256": "82bbcde08c85f21671aa15241d5aa128e849aff8463b6adda3680e55b274da91",
+  "video": {
+    "file": "chase.mp4",
+    "fps": 20.0,
+    "resolution": [
+      960,
+      540
+    ],
+    "frame_count": 7,
+    "world_frame_ids": [
+      953035,
+      953036,
+      953037,
+      953038,
+      953039,
+      953040,
+      953041
+    ],
+    "sha256": "d7e4f6134068a2679db52414ba8aac5db224885c10d0374abee69a09a96b8d22"
+  }
+}

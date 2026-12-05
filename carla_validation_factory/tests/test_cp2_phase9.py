@@ -134,7 +134,8 @@ def test_lead_fixture_ticks_real_behavior_tree(monkeypatch, record_video):
         def __enter__(self):
             return self
 
-        def update(self):
+        def update(self, pose):
+            assert isinstance(pose, carla.Transform)
             camera_calls.append("update")
 
         def finish(self, final_frame):
@@ -153,13 +154,18 @@ def test_lead_fixture_ticks_real_behavior_tree(monkeypatch, record_video):
             "actors": {"ego": {"box_vertices_m": box()}, "lead_0": {"box_vertices_m": box(x=24)}},
         }))
     ids = iter((1, 2))
+    light = SimpleNamespace(type_id="traffic.traffic_light")
     world = SimpleNamespace(
+        get_map=lambda: None,
+        get_actors=lambda: SimpleNamespace(filter=lambda _: [light]),
         get_blueprint_library=lambda: SimpleNamespace(
             find=lambda _: SimpleNamespace(set_attribute=lambda *_: None)),
         spawn_actor=lambda *_: SimpleNamespace(
-            id=next(ids), bounding_box=SimpleNamespace(extent=SimpleNamespace(x=2)),
+            id=next(ids), type_id="vehicle.test", get_control=carla.VehicleControl,
+            bounding_box=SimpleNamespace(extent=SimpleNamespace(x=2)),
             apply_control=lambda _: None, destroy=lambda: True),
-        get_snapshot=lambda: None,
+        get_snapshot=lambda: SimpleNamespace(
+            find=lambda _: SimpleNamespace(get_transform=carla.Transform)),
     )
     start = SimpleNamespace(transform=carla.Transform(), s=0)
     lead = SimpleNamespace(transform=carla.Transform(), s=24)
