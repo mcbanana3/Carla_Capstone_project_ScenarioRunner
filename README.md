@@ -430,6 +430,12 @@ Use the corrected interpretation when presenting results: matching recorded stat
 
 ## CP2 roadmap
 
+The [detailed CP2 implementation and research plan](carla_validation_factory/docs/cp2/README.md)
+documents the current gaps, phases 7-15, architecture, scenario domains, E2-E6
+experiment protocols, resource budgets and acceptance requirements. Start there,
+then use the [implementation backlog](carla_validation_factory/docs/cp2/BACKLOG.md)
+to track the proposed work. These are plans, not completed CP2 functionality.
+
 | Planned work | Status |
 | --- | --- |
 | Parameterized multi-actor scenarios | Planned |

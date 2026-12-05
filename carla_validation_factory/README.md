@@ -127,6 +127,15 @@ with ScenarioRunner's scenario manager are not claimed.
 Paper corrections and replacement wording are in
 [CP1 paper corrections](docs/CP1_PAPER_CORRECTIONS.md).
 
+## CP2 planning
+
+The [CP2 plan](docs/cp2/README.md) defines proposed phases 7-15, core and optional
+scope, and readiness requirements. Supporting documents cover
+[architecture and data contracts](docs/cp2/ARCHITECTURE.md),
+[E2-E6 experiments](docs/cp2/EXPERIMENTS.md), and the
+[implementation backlog](docs/cp2/BACKLOG.md). No CP2 runtime implementation or
+new experiment results are implied by these documents.
+
 ## Review bundle
 
 `output/release/CP1_review_bundle.zip` contains the custom framework's source,
