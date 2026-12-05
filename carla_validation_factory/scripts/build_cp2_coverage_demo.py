@@ -10,6 +10,7 @@ FACTORY = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(FACTORY))
 from src.coverage.lead_brake import (CoverageTracker, DEFINITION, declared_input_count,
                                      definition_hash, forward_closing_mps)
+from src.coverage.corpus import build_pilot_corpus
 from src.execution.lifecycle import Termination
 from src.oracle.geometry import surface_gap_m
 from src.oracle.multi_actor import assess_interactions
@@ -105,10 +106,12 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("runs", nargs="+", type=Path)
     parser.add_argument("--output", type=Path, required=True)
+    parser.add_argument("--skip-video", action="store_true", help="Build numeric reports and case catalog only")
     args = parser.parse_args()
     args.output.mkdir(parents=True, exist_ok=False)
     tracker = CoverageTracker()
     results = []
+    case_inputs = []
     for directory in args.runs:
         evidence_path = directory / "interaction_evidence.json"
         report = json.loads((directory / "lead_brake_report.json").read_text())
@@ -120,12 +123,13 @@ def main():
                                            fixed_delta_seconds=bundle["fixed_delta_seconds"])
         if observations != report["observations"]:
             raise ValueError(f"offline observations differ from saved report: {directory}")
+        case_inputs.append((directory, bundle, observations, report))
         result = tracker.observe(bundle, observations)
         result.update({"run_id": directory.name, "scenario_id": bundle["scenario_id"],
                        "evidence_status": observations["evidence_status"],
                        "observed_collision_episodes": len(observations["collision_episodes"]),
                        "evidence_sha256": report["evidence_sha256"], "variant": report["variant"]})
-        if "video" in report:
+        if "video" in report and not args.skip_video:
             source = directory / report["video"]["file"]
             if sha256_file(source) != report["video"]["sha256"]:
                 raise ValueError(f"source video hash changed: {source}")
@@ -140,6 +144,10 @@ def main():
         "declared_input_pair_count": declared_input_count(), "runs": results,
         "accepted_input_pairs": sorted(tracker.input), "accepted_behavior_cells": sorted(tracker.behavior),
     }, indent=2, allow_nan=False) + "\n", encoding="utf-8")
+    corpus = build_pilot_corpus(case_inputs, FACTORY.resolve())
+    (args.output / "pilot_corpus.json").write_text(
+        json.dumps(corpus, indent=2, allow_nan=False) + "\n", encoding="utf-8"
+    )
     print(report_path)
 
 

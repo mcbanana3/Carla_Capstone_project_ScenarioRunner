@@ -1,0 +1,207 @@
+{
+  "definition": {
+    "version": "lead-brake-pilot-v1",
+    "domain": "pilot-v1",
+    "map": "Town01",
+    "input_edges": {
+      "ego_speed_mps": [
+        6,
+        8,
+        10,
+        12,
+        14
+      ],
+      "lead_speed_mps": [
+        4,
+        6,
+        8,
+        10,
+        12
+      ],
+      "gap_m": [
+        8,
+        16,
+        24,
+        32,
+        40
+      ],
+      "trigger_s": [
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "brake": [
+        0.3,
+        0.5,
+        0.7,
+        1.0
+      ]
+    },
+    "behavior_thresholds": {
+      "minimum_gap_m": [
+        1,
+        3,
+        5
+      ],
+      "peak_closing_mps": [
+        1,
+        3,
+        6
+      ]
+    },
+    "behavior_response": "any positive ego brake after the declared trigger",
+    "denominator": "declared pairwise combinations before geometric feasibility filtering"
+  },
+  "definition_sha256": "e3defa119e2cff36ae1829a287249f751a191d0e69258454bda91d8bf810c0fe",
+  "declared_input_pair_count": 144,
+  "runs": [
+    {
+      "definition_sha256": "e3defa119e2cff36ae1829a287249f751a191d0e69258454bda91d8bf810c0fe",
+      "accepted": false,
+      "pilot_observations": {
+        "input_cells": [
+          "brake=1|ego_speed_mps=1",
+          "brake=1|gap_m=1",
+          "brake=1|lead_speed_mps=1",
+          "brake=1|trigger_s=0",
+          "ego_speed_mps=1|gap_m=1",
+          "ego_speed_mps=1|lead_speed_mps=1",
+          "ego_speed_mps=1|trigger_s=0",
+          "gap_m=1|lead_speed_mps=1",
+          "gap_m=1|trigger_s=0",
+          "lead_speed_mps=1|trigger_s=0"
+        ],
+        "behavior": {
+          "cell": "gap=2|closing=3|ego_braked=1",
+          "minimum_gap_m": 3.29202268719411,
+          "peak_post_trigger_closing_mps": 9.126368746759564,
+          "ego_braked_after_trigger": true
+        }
+      },
+      "input_before": 0,
+      "input_after": 0,
+      "behavior_before": 0,
+      "behavior_after": 0,
+      "new_input_pairs": [],
+      "new_behavior_cells": [],
+      "run_id": "run_20261205_183633_100522",
+      "scenario_id": "a0ba9d1ecb59d0b5f554eaaee6fd5dca608448e9f615b125a0c04873094953ec",
+      "evidence_status": "INCONCLUSIVE",
+      "observed_collision_episodes": 0,
+      "evidence_sha256": "bd5981961dbceb6f4fa97cc29889f360e1702f8638ef660b0c99cf0eaa160d22",
+      "variant": "nominal"
+    },
+    {
+      "definition_sha256": "e3defa119e2cff36ae1829a287249f751a191d0e69258454bda91d8bf810c0fe",
+      "accepted": false,
+      "pilot_observations": {
+        "input_cells": [
+          "brake=2|ego_speed_mps=3",
+          "brake=2|gap_m=0",
+          "brake=2|lead_speed_mps=1",
+          "brake=2|trigger_s=0",
+          "ego_speed_mps=3|gap_m=0",
+          "ego_speed_mps=3|lead_speed_mps=1",
+          "ego_speed_mps=3|trigger_s=0",
+          "gap_m=0|lead_speed_mps=1",
+          "gap_m=0|trigger_s=0",
+          "lead_speed_mps=1|trigger_s=0"
+        ],
+        "behavior": {
+          "cell": "gap=1|closing=3|ego_braked=1",
+          "minimum_gap_m": 2.5827330880392263,
+          "peak_post_trigger_closing_mps": 6.134631963490517,
+          "ego_braked_after_trigger": true
+        }
+      },
+      "input_before": 0,
+      "input_after": 0,
+      "behavior_before": 0,
+      "behavior_after": 0,
+      "new_input_pairs": [],
+      "new_behavior_cells": [],
+      "run_id": "run_20261205_183644_597368",
+      "scenario_id": "f1f16716564931c4ead7b5d88055d51d5df058b5faa45dfaab0f29f005c6c0f5",
+      "evidence_status": "INCONCLUSIVE",
+      "observed_collision_episodes": 0,
+      "evidence_sha256": "a50784eae7bae96ec4f98f6e2b52a4865b96db680e81df20aa7a9a3e7962a3d0",
+      "variant": "stress"
+    },
+    {
+      "definition_sha256": "e3defa119e2cff36ae1829a287249f751a191d0e69258454bda91d8bf810c0fe",
+      "accepted": false,
+      "pilot_observations": {
+        "input_cells": [
+          "brake=1|ego_speed_mps=1",
+          "brake=1|gap_m=1",
+          "brake=1|lead_speed_mps=1",
+          "brake=1|trigger_s=0",
+          "ego_speed_mps=1|gap_m=1",
+          "ego_speed_mps=1|lead_speed_mps=1",
+          "ego_speed_mps=1|trigger_s=0",
+          "gap_m=1|lead_speed_mps=1",
+          "gap_m=1|trigger_s=0",
+          "lead_speed_mps=1|trigger_s=0"
+        ],
+        "behavior": {
+          "cell": "gap=2|closing=3|ego_braked=1",
+          "minimum_gap_m": 3.1961674694774627,
+          "peak_post_trigger_closing_mps": 9.074303658748965,
+          "ego_braked_after_trigger": true
+        }
+      },
+      "input_before": 0,
+      "input_after": 0,
+      "behavior_before": 0,
+      "behavior_after": 0,
+      "new_input_pairs": [],
+      "new_behavior_cells": [],
+      "run_id": "run_20261205_184025_900551",
+      "scenario_id": "a0ba9d1ecb59d0b5f554eaaee6fd5dca608448e9f615b125a0c04873094953ec",
+      "evidence_status": "INCONCLUSIVE",
+      "observed_collision_episodes": 0,
+      "evidence_sha256": "b588c2828e8ca8d41a437a1f47c07d66933d153dcfe46efc14ada9e787e80206",
+      "variant": "nominal"
+    },
+    {
+      "definition_sha256": "e3defa119e2cff36ae1829a287249f751a191d0e69258454bda91d8bf810c0fe",
+      "accepted": false,
+      "pilot_observations": {
+        "input_cells": [
+          "brake=2|ego_speed_mps=3",
+          "brake=2|gap_m=0",
+          "brake=2|lead_speed_mps=1",
+          "brake=2|trigger_s=0",
+          "ego_speed_mps=3|gap_m=0",
+          "ego_speed_mps=3|lead_speed_mps=1",
+          "ego_speed_mps=3|trigger_s=0",
+          "gap_m=0|lead_speed_mps=1",
+          "gap_m=0|trigger_s=0",
+          "lead_speed_mps=1|trigger_s=0"
+        ],
+        "behavior": {
+          "cell": "gap=1|closing=3|ego_braked=1",
+          "minimum_gap_m": 2.950532123119274,
+          "peak_post_trigger_closing_mps": 7.143403799139296,
+          "ego_braked_after_trigger": true
+        }
+      },
+      "input_before": 0,
+      "input_after": 0,
+      "behavior_before": 0,
+      "behavior_after": 0,
+      "new_input_pairs": [],
+      "new_behavior_cells": [],
+      "run_id": "run_20261205_184039_631698",
+      "scenario_id": "f1f16716564931c4ead7b5d88055d51d5df058b5faa45dfaab0f29f005c6c0f5",
+      "evidence_status": "INCONCLUSIVE",
+      "observed_collision_episodes": 0,
+      "evidence_sha256": "989c6605a332ce4dc7c5d825a6442d2520816cf7a18bb6343330beced631f553",
+      "variant": "stress"
+    }
+  ],
+  "accepted_input_pairs": [],
+  "accepted_behavior_cells": []
+}

@@ -5,6 +5,7 @@ import pytest
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from src.coverage.lead_brake import CoverageTracker, declared_input_count, input_bin
+from src.scenarios.crossing_survey import crossing_geometry
 
 
 def test_bin_edges_and_declared_denominator():
@@ -29,3 +30,16 @@ def test_coverage_delta_only_credits_complete_evidence(monkeypatch):
     assert first["new_behavior_cells"] == ["behavior-a"]
     assert repeat["new_input_pairs"] == []
     assert repeat["input_before"] == repeat["input_after"] == 2
+
+
+def test_crossing_geometry_excludes_overpasses_and_merges():
+    def route(points, z=0):
+        return [{"x_m": x, "y_m": y, "z_m": z} for x, y in points]
+
+    straight = route([(-5, 0), (5, 0)])
+    cross = route([(0, -5), (0, 5)])
+    result = crossing_geometry(straight, cross)
+    assert result["axis_angle_deg"] == pytest.approx(90)
+    assert result["distance_into_junction_paths_m"] == pytest.approx([5, 5])
+    assert crossing_geometry(straight, route([(0, -5), (0, 5)], z=3)) is None
+    assert crossing_geometry(straight, route([(-5, 0), (7, 0)])) is None
