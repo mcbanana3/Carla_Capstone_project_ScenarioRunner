@@ -1,0 +1,16 @@
+{
+  "fixture": "separation",
+  "repeat": 3,
+  "directory": "separation_03",
+  "passed": true,
+  "trace_complete": true,
+  "callbacks_in_window": true,
+  "pair_callback_frames": {
+    "ego": [],
+    "target": []
+  },
+  "bilateral_contact_frames": [],
+  "minimum_gap_m": 15.098329765587254,
+  "evidence_sha256": "423d623fd6a730a2eabeb2d45bff52510447008c65312205d7ab15184f59aa3f",
+  "video_sha256": null
+}
