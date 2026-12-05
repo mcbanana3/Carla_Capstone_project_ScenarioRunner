@@ -1,0 +1,38 @@
+{
+  "schema": "carla_validation_factory/crossing_engineering/v1",
+  "variant": "nominal",
+  "candidate_index": 1,
+  "junction_id": 26,
+  "survey_sha256": "e0c8c19c3d0d8aba919359b9cf1774a2166df4e6102f1698fb59a280c58497b3",
+  "conflict": {
+    "x_m": 336.81255188139176,
+    "y_m": 2.054675672489676,
+    "axis_angle_deg": 75.4781013913451,
+    "distance_into_junction_paths_m": [
+      9.21197038837193,
+      12.699949545420383
+    ]
+  },
+  "fixed_delta_seconds": 0.05,
+  "frames": [],
+  "signal_policy": "Both scripted agents ignore traffic lights for the controlled fixture",
+  "setup": {
+    "map": "Carla/Maps/Town01",
+    "opendrive_sha256": "97a7f6ac67812567e5c8ee0599cd823b23f80f30f3f97c502212e38b72e2b709",
+    "fixed_delta_seconds": 0.05,
+    "max_substep_delta_time": 0.01,
+    "max_substeps": 10,
+    "traffic_manager_port": null,
+    "traffic_manager_hybrid_physics_requested": null,
+    "execution_seed": 42,
+    "seeds": {
+      "python": 237995139,
+      "numpy": 3360453121,
+      "scenario": 4267153239,
+      "controller": 917758790,
+      "traffic_manager": 2477534963
+    }
+  },
+  "raw_collision_callbacks": [],
+  "collision_callbacks": []
+}

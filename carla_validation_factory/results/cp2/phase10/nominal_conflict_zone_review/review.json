@@ -1,0 +1,88 @@
+{
+  "source_run": "run_20261205_192240_115459",
+  "source_evidence_sha256": "0c5bb91399856de1e95376630423332e0edeca489aa660b60f36812d2d3070f6",
+  "source_video_sha256": "63973258b7503711acba557a33fa78a17e20ade6b535908f8fbc0cdc7cdf673c",
+  "conflict_zone": {
+    "x_m": 336.81255188139176,
+    "y_m": 2.054675672489676,
+    "axis_angle_deg": 75.4781013913451,
+    "distance_into_junction_paths_m": [
+      9.21197038837193,
+      12.699949545420383
+    ],
+    "zone_radius_m": 2.0
+  },
+  "occupancy": {
+    "ego": {
+      "first_occupancy_s": 6.1000000000000005,
+      "last_occupancy_s": 7.1000000000000005,
+      "occupied_ticks": [
+        122,
+        123,
+        124,
+        125,
+        126,
+        127,
+        128,
+        129,
+        130,
+        131,
+        132,
+        133,
+        134,
+        135,
+        136,
+        137,
+        138,
+        139,
+        140,
+        141,
+        142
+      ]
+    },
+    "crossing_0": {
+      "first_occupancy_s": 10.5,
+      "last_occupancy_s": 11.5,
+      "occupied_ticks": [
+        210,
+        211,
+        212,
+        213,
+        214,
+        215,
+        216,
+        217,
+        218,
+        219,
+        220,
+        221,
+        222,
+        223,
+        224,
+        225,
+        226,
+        227,
+        228,
+        229,
+        230
+      ]
+    }
+  },
+  "arrival_offset_s": 4.3999999999999995,
+  "minimum_pair_gaps": [
+    {
+      "actor_pair": [
+        "crossing_0",
+        "ego"
+      ],
+      "minimum_gap_m": 28.997335138451355,
+      "world_frame": 756492
+    }
+  ],
+  "evidence_status": "INCONCLUSIVE",
+  "overlay": {
+    "file": "chase_metrics.mp4",
+    "sha256": "baf582c0c36efc0d47e2f92b5277ccb47aba72e6ad8b6e3d19751263e85d6de9",
+    "matched_measurement_frames": 361
+  }
+}

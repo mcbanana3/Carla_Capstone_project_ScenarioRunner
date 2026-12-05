@@ -51,6 +51,32 @@ def test_registry_explicitly_records_missing_required_role():
     assert frame["actors"]["lead_0"]["present"] is False
 
 
+def test_registry_reuses_vehicle_box_across_snapshots():
+    def vector(x=0, y=0, z=0):
+        return SimpleNamespace(x=x, y=y, z=z)
+
+    class Vehicle:
+        id = 1
+        type_id = "vehicle.test"
+        box_reads = 0
+
+        @property
+        def bounding_box(self):
+            self.box_reads += 1
+            return SimpleNamespace(get_world_vertices=lambda pose: [pose.location] * 8)
+
+    ego = Vehicle()
+    registry = ActorRegistry([ActorBinding("ego", ego)])
+    for tick in range(2):
+        pose = SimpleNamespace(location=vector(tick), rotation=SimpleNamespace(pitch=0, yaw=0, roll=0))
+        sample = SimpleNamespace(get_transform=lambda: pose, get_velocity=vector, get_acceleration=vector)
+        snapshot = SimpleNamespace(frame=100 + tick, timestamp=SimpleNamespace(elapsed_seconds=0.05 * tick),
+                                   find=lambda _: sample)
+        row = registry.capture(snapshot, tick)
+        assert row["actors"]["ego"]["box_vertices_m"][0] == [tick, 0, 0]
+    assert ego.box_reads == 1
+
+
 def test_offline_interaction_assessment_distinguishes_sensor_uncertainty():
     actors = {
         "ego": {"required": True, "present": True, "box_vertices_m": box()},

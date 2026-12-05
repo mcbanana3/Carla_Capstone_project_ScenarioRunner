@@ -23,6 +23,7 @@ class ActorRegistry:
             raise ValueError("actor roles and IDs must be unique and roles nonempty")
         if not any(binding.role == "ego" and binding.required for binding in self.bindings):
             raise ValueError("ego must be a required role")
+        self._bounding_boxes = {}
 
     def capture(self, snapshot, tick, *, applied_controls=None):
         """Capture state at tick. Controls are commands applied before this snapshot."""
@@ -40,6 +41,8 @@ class ActorRegistry:
                 if binding.required:
                     missing.append(binding.role)
             else:
+                if actor_id not in self._bounding_boxes:
+                    self._bounding_boxes[actor_id] = binding.actor.bounding_box
                 transform = sample.get_transform()
                 rotation = transform.rotation
                 state.update({
@@ -48,7 +51,7 @@ class ActorRegistry:
                     "velocity_mps": _xyz(sample.get_velocity()),
                     "acceleration_mps2": _xyz(sample.get_acceleration()),
                     "box_vertices_m": [
-                        _xyz(vertex) for vertex in binding.actor.bounding_box.get_world_vertices(transform)
+                        _xyz(vertex) for vertex in self._bounding_boxes[actor_id].get_world_vertices(transform)
                     ],
                     "applied_control": applied_controls.get(binding.role),
                 })

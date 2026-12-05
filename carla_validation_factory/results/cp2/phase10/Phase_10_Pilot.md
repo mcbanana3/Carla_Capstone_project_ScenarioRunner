@@ -23,7 +23,7 @@ The behavioral cell combines the minimum footprint gap, peak positive post-trigg
 | Candidate input pairs across both cases | 19 of 144 declared |
 | Candidate behavior cells | 2 |
 | Accepted input pairs and behavioral cells | 0 and 0 |
-| Offline tests passed | 78 |
+| Offline tests passed | 82 |
 
 Nominal and stress each contributed ten candidate pairs, with one pair in common. Their rendered repeats remain separate evidence attempts under their respective pilot case IDs. The cases share the single Town01 straight route. All four observations remain inconclusive because collision callback completeness has not been verified.
 
@@ -32,6 +32,16 @@ Nominal and stress each contributed ten candidate pairs, with one pair in common
 The live survey searches Town01 junctions for two distinct directed lane paths that cross at an interior point, rejects shallow crossings and vertically separated paths, and includes sampled approaches and exits. The report records the junction, route coordinates, crossing angle, conflict point and map fingerprint. Survey candidates still need traffic-control review, a live spawn check, and a crossing fixture run before they can support a feasible coverage denominator.
 
 The live survey found **36 candidate route pairs**. The first candidate's conflict point was at **(336.769, 1.995) m** with a **50.99°** crossing angle. These counts describe map geometry. The survey did not execute vehicle interactions.
+
+The crossing runner now loads a surveyed route pair, records two role-aligned vehicle traces, and measures footprint arrival and overlap at the conflict point. The nominal fixture holds the crossing car for the first 4.00 s. The tight fixture releases both vehicles at tick zero. Both use a 0.05 s timestep and an 18.00 s planned horizon. For this controlled engineering fixture, the two BasicAgent controllers ignore traffic lights. The live reports must establish actual arrival timing before the variants are used in the coverage catalog. Each run requests a chase video and exports an annotated copy with its measured results. Live execution of this runner is pending.
+
+The [first live crossing attempt](run_20261205_191545_615946/crossing_report.json) stopped during waypoint reconstruction. The resolver now checks the exact surveyed position first, then attempts bounded same-lane recovery at OpenDRIVE endpoints. The report records any adjustment. A retry is needed to verify the change against the live map.
+
+The [second live attempt](run_20261205_191737_861915/crossing_report.json) resolved both routes and captured 15 measurement snapshots before an RPC timed out during a bounding-box read. The run retained 12 raw camera frames. The telemetry registry now caches each actor's fixed local bounding box after the first successful read, and the chase camera uses the same snapshot pose as telemetry. A full live retry is pending.
+
+The [next live attempt](run_20261205_192015_496150/crossing_report.json) captured 11 measurement snapshots and 8 camera frames before BasicAgent's own bounding-box RPC timed out. BasicAgent now reads both fixture vehicles through the same snapshot and cached geometry as telemetry. Its obstacle detection remains enabled for both vehicles. The updated controller data path has passed offline checks and still needs live verification.
+
+The [following nominal run](run_20261205_192240_115459/crossing_report.json) completed its 18 s horizon and matched all 361 snapshots to video. The original point-occupancy metric returned no arrival for either vehicle. The closest projected footprints passed 0.031 m and 0.194 m from the point. A separate [pilot conflict-zone review](nominal_conflict_zone_review/review.json) applies a 2.00 m radius derived from half the narrower surveyed lane width. It reports ego arrival at 6.10 s, crossing arrival at 10.50 s, and a +4.40 s offset. The measured minimum inter-vehicle gap was 29.00 m. The [review video](nominal_conflict_zone_review/chase_metrics.mp4) uses the same live footage with the zone readings. The original report and video remain available. The tight fixture and callback completeness checks are still pending.
 
 ## Annotated coverage demonstration
 

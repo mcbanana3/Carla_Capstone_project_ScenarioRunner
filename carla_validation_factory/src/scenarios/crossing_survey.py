@@ -87,3 +87,40 @@ def survey_crossings(carla_map, driving_lane_type):
                 yield {"junction_id": junction_id, "conflict": conflict,
                        "ego_route": [waypoint_record(wp) for wp in first_full],
                        "crossing_route": [waypoint_record(wp) for wp in second_full]}
+
+
+def resolve_survey_waypoints(carla_map, points, *, project):
+    """Resolve surveyed lane endpoints without shifting to another lane."""
+    route, adjustments = [], []
+    for index, point in enumerate(points):
+        identity = (point["road_id"], point["section_id"], point["lane_id"])
+
+        def matches(waypoint):
+            if waypoint is None or (waypoint.road_id, waypoint.section_id, waypoint.lane_id) != identity:
+                return False
+            transform = waypoint.transform
+            location = transform.location
+            distance = math.dist((location.x, location.y, location.z),
+                                 (point["x_m"], point["y_m"], point["z_m"]))
+            yaw_error = (transform.rotation.yaw - point["yaw_deg"] + 180) % 360 - 180
+            return distance <= 0.5 and abs(yaw_error) <= 10
+
+        for delta in (0.0, -0.001, 0.001, -0.01, 0.01, -0.05, 0.05, -0.2, 0.2):
+            s = point["s_m"] + delta
+            if s < 0:
+                continue
+            waypoint = carla_map.get_waypoint_xodr(identity[0], identity[2], s)
+            if matches(waypoint):
+                method = "exact" if delta == 0.0 else "nearby_s"
+                break
+        else:
+            waypoint = project(point)
+            if not matches(waypoint):
+                raise ValueError(f"waypoint {index}, road/section/lane {identity}, "
+                                 f"s={point['s_m']:.9f} could not be restored on the surveyed lane")
+            method = "position_projection"
+        if method != "exact":
+            adjustments.append({"index": index, "method": method,
+                                "surveyed_s_m": point["s_m"], "resolved_s_m": waypoint.s})
+        route.append(waypoint)
+    return route, adjustments

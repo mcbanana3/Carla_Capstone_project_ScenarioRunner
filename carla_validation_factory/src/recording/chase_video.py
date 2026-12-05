@@ -51,8 +51,9 @@ class ChaseVideo:
         self.writer.write(self.cv2.cvtColor(bgra, self.cv2.COLOR_BGRA2BGR))
         self.frame_ids.append(frame.frame)
 
-    def update(self):
-        pose = self.ego.get_transform()
+    def update(self, pose=None):
+        if pose is None:
+            pose = self.ego.get_transform()
         location = pose.transform(self.carla.Location(x=-7.0, z=3.5))
         rotation = self.carla.Rotation(pitch=-12, yaw=pose.rotation.yaw)
         self.spectator.set_transform(self.carla.Transform(location, rotation))

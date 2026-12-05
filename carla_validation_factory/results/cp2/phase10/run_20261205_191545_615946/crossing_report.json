@@ -1,0 +1,7 @@
+{
+  "status": "FAIL",
+  "commit": "f728f9ed48f31ead2e48b0627b704dc683cdd0df89802a84524a0814ca2c1ddb",
+  "variant": "nominal",
+  "traceback": "Traceback (most recent call last):\n  File \"C:\\Project\\Carla_Capstone_project_ScenarioRunner\\carla_validation_factory\\scripts\\run_cp2_crossing.py\", line 247, in main\n    run_crossing(client, world, candidate, directory, bundle)\n  File \"C:\\Project\\Carla_Capstone_project_ScenarioRunner\\carla_validation_factory\\scripts\\run_cp2_crossing.py\", line 128, in run_crossing\n    raise ValueError(f\"could not resolve {key} on live map\")\nValueError: could not resolve crossing_route on live map\n",
+  "evidence_sha256": "3c15a098720990aaff7dda5bdfc7b1fed904cdae4766914d5c4e64b2621e1455"
+}
