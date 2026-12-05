@@ -1,0 +1,28 @@
+{
+  "category": "nominal",
+  "collision": {
+    "collision": false,
+    "count": 0,
+    "evaluated": true,
+    "events": []
+  },
+  "critical": false,
+  "n_ticks": 120,
+  "near_miss": {
+    "evaluated": false,
+    "near_miss": false
+  },
+  "offroad": {
+    "evaluated": true,
+    "first_offroad_tick": null,
+    "max_dist_from_road_m": 0.8075,
+    "offroad": false,
+    "offroad_ticks": 0
+  },
+  "stuck": {
+    "evaluated": false,
+    "required_ticks": 140,
+    "stuck": false
+  },
+  "verdict": "PASS"
+}

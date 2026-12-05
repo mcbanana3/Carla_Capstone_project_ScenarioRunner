@@ -1,0 +1,301 @@
+{
+  "baseline_id": "baseline_20261205_174311_665407",
+  "baseline_sha256": "689dcb7104640bd260cb3b2055c5924b2cc82f171d8af0fad6cb07648d83d164",
+  "config": {
+    "baseline": {
+      "reproducibility_replicas": 3
+    },
+    "carla": {
+      "host": "127.0.0.1",
+      "port": 2000,
+      "timeout_s": 60.0,
+      "town": "Town01"
+    },
+    "ego": {
+      "blueprint": "vehicle.lincoln.mkz_2017",
+      "brake": 0.0,
+      "steer": 0.0,
+      "throttle": 0.35
+    },
+    "oracle": {
+      "nearmiss_dist_m": 2.0,
+      "offroad_tol_m": 2.0,
+      "stuck_after_tick": 40,
+      "stuck_speed_mps": 0.1,
+      "stuck_window_ticks": 100
+    },
+    "output": {
+      "data_dir": "data"
+    },
+    "recording": {
+      "enabled": true,
+      "filename": "recording.log"
+    },
+    "sim": {
+      "duration_seconds": 6.0,
+      "fixed_delta_seconds": 0.05,
+      "seed": 42
+    },
+    "verification": {
+      "final_pos_tol_m": 1.0,
+      "pos_tol_m": 0.5,
+      "speed_tol_mps": 0.5,
+      "tolerance_sweep_m": [
+        0.25,
+        0.5,
+        0.75,
+        1.0,
+        1.5
+      ],
+      "warmup_ticks": 20,
+      "yaw_tol_deg": 5.0
+    }
+  },
+  "cp1_summary": {
+    "execution": true,
+    "failure_oracle": true,
+    "provenance": true,
+    "recording": true,
+    "replay_verification": true,
+    "telemetry": true
+  },
+  "created_utc": "2026-12-05T17:43:37.604123+00:00",
+  "integrity": {
+    "manifest_self_hash": true,
+    "reference_evidence": {
+      "artifact_hashes": true,
+      "inventory_bound": true,
+      "manifest_self_hash": true,
+      "oracle_rejudgment": true
+    }
+  },
+  "oracle": {
+    "category": "nominal",
+    "collision_count": 0,
+    "critical": false,
+    "verdict": "PASS"
+  },
+  "reference_run": {
+    "environment": {
+      "cpu": "Intel64 Family 6 Model 191 Stepping 2, GenuineIntel",
+      "gpu": "NVIDIA GeForce RTX 4060 Laptop GPU",
+      "hostname": "Chaitanya",
+      "machine": "AMD64",
+      "os": "Windows-10-10.0.26300-SP0",
+      "python_version": "3.10.1"
+    },
+    "evidence": {
+      "meta.json": {
+        "bytes": 1190,
+        "sha256": "bfef7a06015333e5d4e9445bbe129ee45d14c9fb9f44a81aa632e6dec4d316eb"
+      },
+      "oracle.json": {
+        "bytes": 529,
+        "sha256": "e2decfcf4fbd169f4f763c492bf62ee82764f80edd7e93e1fac960083dab4fa2"
+      },
+      "oracle_inputs.json": {
+        "bytes": 3123,
+        "sha256": "ce7910ff0c4de96fb1dfae365e6e710b471706ab96fdafd9c113febc2501be8d"
+      },
+      "recording.log": {
+        "bytes": 493309,
+        "sha256": "83d126fead59fbdc91fd97b9c3b1e3ce544c9d2cf089081c3a614c6cb7859705"
+      },
+      "telemetry.csv": {
+        "bytes": 7638,
+        "sha256": "ee3a608340281efa092a4ca4ee5e678d9cef55ecb76b9f42277dac7fc500dfd7"
+      }
+    },
+    "manifest_sha256": "89ea53b82034121a0a3d4b4b48a7d364eb7faf2a1159ef3be01beb1927fdffc1",
+    "run_id": "run_ref",
+    "versions": {
+      "carla_client": "0.9.16",
+      "carla_package": "0.9.16",
+      "carla_server": "0.9.16",
+      "packages": {
+        "numpy": "1.24.4",
+        "pyyaml": "6.0.3"
+      },
+      "repo_git_commit": "40be3262fbf15e80be4ad365d021bc5caa3d99c9bad50fd512587b65daa7316d",
+      "repo_git_dirty": true,
+      "scenario_runner_git_commit": "40be3262fbf15e80be4ad365d021bc5caa3d99c9bad50fd512587b65daa7316d"
+    }
+  },
+  "reproducibility": {
+    "evaluated": true,
+    "pass": 3,
+    "replicas": 3,
+    "runs": [
+      {
+        "evidence": {
+          "meta.json": {
+            "bytes": 1189,
+            "sha256": "cf02c051e75fdd9c3550c95cf09cf52f467fb44331e955d7f3076413621d0450"
+          },
+          "oracle_inputs.json": {
+            "bytes": 3121,
+            "sha256": "ab77ead3ad88d14dd64439d4e396985d7b105ef3fed94c409fd69b64cdf992da"
+          },
+          "telemetry.csv": {
+            "bytes": 7529,
+            "sha256": "be5b8fa72f96fe0d92471d9af834f21219a6d9eaa75270400cfaf583ce65d75d"
+          },
+          "verification.json": {
+            "bytes": 623,
+            "sha256": "8f174864dbc3b29e032e881bb4c76488d7d434ec3df97c2d9fd68704e0df7aa4"
+          }
+        },
+        "report": {
+          "alignment": "simulation_time",
+          "metrics": {
+            "final_pos_err_m": 0.0779,
+            "frac_ticks_within_tol": 1.0,
+            "max_pos_err_m": 0.0779,
+            "max_speed_err_mps": 0.357,
+            "max_yaw_err_deg": 0.0545,
+            "mean_pos_err_m": 0.0646,
+            "n_compared": 100,
+            "ticks_within_tol": 100,
+            "warmup_skipped": 20
+          },
+          "tolerances": {
+            "final_pos_tol_m": 1.0,
+            "pos_tol_m": 0.5,
+            "speed_tol_mps": 0.5,
+            "tolerance_sweep_m": [
+              0.25,
+              0.5,
+              0.75,
+              1.0,
+              1.5
+            ],
+            "warmup_ticks": 20,
+            "yaw_tol_deg": 5.0
+          },
+          "valid": true,
+          "verdict": "PASS"
+        },
+        "run_id": "run_v1"
+      },
+      {
+        "evidence": {
+          "meta.json": {
+            "bytes": 1189,
+            "sha256": "97cd2d3fcd25cd82e2d06c56d40888423062d785e1ded282333c4d7d7472ea08"
+          },
+          "oracle_inputs.json": {
+            "bytes": 3121,
+            "sha256": "ab77ead3ad88d14dd64439d4e396985d7b105ef3fed94c409fd69b64cdf992da"
+          },
+          "telemetry.csv": {
+            "bytes": 7529,
+            "sha256": "468cdb93fe040d45fff905587561f3fd69b42b8b0e159f0ded694021c9268a27"
+          },
+          "verification.json": {
+            "bytes": 623,
+            "sha256": "8f174864dbc3b29e032e881bb4c76488d7d434ec3df97c2d9fd68704e0df7aa4"
+          }
+        },
+        "report": {
+          "alignment": "simulation_time",
+          "metrics": {
+            "final_pos_err_m": 0.0779,
+            "frac_ticks_within_tol": 1.0,
+            "max_pos_err_m": 0.0779,
+            "max_speed_err_mps": 0.357,
+            "max_yaw_err_deg": 0.0545,
+            "mean_pos_err_m": 0.0646,
+            "n_compared": 100,
+            "ticks_within_tol": 100,
+            "warmup_skipped": 20
+          },
+          "tolerances": {
+            "final_pos_tol_m": 1.0,
+            "pos_tol_m": 0.5,
+            "speed_tol_mps": 0.5,
+            "tolerance_sweep_m": [
+              0.25,
+              0.5,
+              0.75,
+              1.0,
+              1.5
+            ],
+            "warmup_ticks": 20,
+            "yaw_tol_deg": 5.0
+          },
+          "valid": true,
+          "verdict": "PASS"
+        },
+        "run_id": "run_v2"
+      },
+      {
+        "evidence": {
+          "meta.json": {
+            "bytes": 1189,
+            "sha256": "6affa6114543ae5121acab918fb90a36dc598c9bc91d13d1e277df1728f33be4"
+          },
+          "oracle_inputs.json": {
+            "bytes": 3121,
+            "sha256": "ab77ead3ad88d14dd64439d4e396985d7b105ef3fed94c409fd69b64cdf992da"
+          },
+          "telemetry.csv": {
+            "bytes": 7529,
+            "sha256": "0f2389304f54a0df4711a257fe1a23c5033faceca63121a8f0a5a742758096c0"
+          },
+          "verification.json": {
+            "bytes": 623,
+            "sha256": "8f174864dbc3b29e032e881bb4c76488d7d434ec3df97c2d9fd68704e0df7aa4"
+          }
+        },
+        "report": {
+          "alignment": "simulation_time",
+          "metrics": {
+            "final_pos_err_m": 0.0779,
+            "frac_ticks_within_tol": 1.0,
+            "max_pos_err_m": 0.0779,
+            "max_speed_err_mps": 0.357,
+            "max_yaw_err_deg": 0.0545,
+            "mean_pos_err_m": 0.0646,
+            "n_compared": 100,
+            "ticks_within_tol": 100,
+            "warmup_skipped": 20
+          },
+          "tolerances": {
+            "final_pos_tol_m": 1.0,
+            "pos_tol_m": 0.5,
+            "speed_tol_mps": 0.5,
+            "tolerance_sweep_m": [
+              0.25,
+              0.5,
+              0.75,
+              1.0,
+              1.5
+            ],
+            "warmup_ticks": 20,
+            "yaw_tol_deg": 5.0
+          },
+          "valid": true,
+          "verdict": "PASS"
+        },
+        "run_id": "run_v3"
+      }
+    ],
+    "tolerances": {
+      "final_pos_tol_m": 1.0,
+      "pos_tol_m": 0.5,
+      "speed_tol_mps": 0.5,
+      "tolerance_sweep_m": [
+        0.25,
+        0.5,
+        0.75,
+        1.0,
+        1.5
+      ],
+      "warmup_ticks": 20,
+      "yaw_tol_deg": 5.0
+    },
+    "warmup_ticks": 20,
+    "worst_max_pos_err_m": 0.0779
+  },
+  "schema": "carla_validation_factory/baseline/v1"
+}

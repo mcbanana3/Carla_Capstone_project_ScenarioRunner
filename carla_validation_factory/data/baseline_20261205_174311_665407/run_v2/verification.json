@@ -1,0 +1,30 @@
+{
+  "alignment": "simulation_time",
+  "metrics": {
+    "final_pos_err_m": 0.0779,
+    "frac_ticks_within_tol": 1.0,
+    "max_pos_err_m": 0.0779,
+    "max_speed_err_mps": 0.357,
+    "max_yaw_err_deg": 0.0545,
+    "mean_pos_err_m": 0.0646,
+    "n_compared": 100,
+    "ticks_within_tol": 100,
+    "warmup_skipped": 20
+  },
+  "tolerances": {
+    "final_pos_tol_m": 1.0,
+    "pos_tol_m": 0.5,
+    "speed_tol_mps": 0.5,
+    "tolerance_sweep_m": [
+      0.25,
+      0.5,
+      0.75,
+      1.0,
+      1.5
+    ],
+    "warmup_ticks": 20,
+    "yaw_tol_deg": 5.0
+  },
+  "valid": true,
+  "verdict": "PASS"
+}

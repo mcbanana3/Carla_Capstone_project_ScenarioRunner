@@ -1,0 +1,18 @@
+{
+  "meta.json": {
+    "bytes": 1189,
+    "sha256": "6affa6114543ae5121acab918fb90a36dc598c9bc91d13d1e277df1728f33be4"
+  },
+  "oracle_inputs.json": {
+    "bytes": 3121,
+    "sha256": "ab77ead3ad88d14dd64439d4e396985d7b105ef3fed94c409fd69b64cdf992da"
+  },
+  "telemetry.csv": {
+    "bytes": 7529,
+    "sha256": "0f2389304f54a0df4711a257fe1a23c5033faceca63121a8f0a5a742758096c0"
+  },
+  "verification.json": {
+    "bytes": 623,
+    "sha256": "8f174864dbc3b29e032e881bb4c76488d7d434ec3df97c2d9fd68704e0df7aa4"
+  }
+}

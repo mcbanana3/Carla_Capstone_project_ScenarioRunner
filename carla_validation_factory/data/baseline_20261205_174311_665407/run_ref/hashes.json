@@ -1,0 +1,22 @@
+{
+  "meta.json": {
+    "bytes": 1190,
+    "sha256": "bfef7a06015333e5d4e9445bbe129ee45d14c9fb9f44a81aa632e6dec4d316eb"
+  },
+  "oracle.json": {
+    "bytes": 529,
+    "sha256": "e2decfcf4fbd169f4f763c492bf62ee82764f80edd7e93e1fac960083dab4fa2"
+  },
+  "oracle_inputs.json": {
+    "bytes": 3123,
+    "sha256": "ce7910ff0c4de96fb1dfae365e6e710b471706ab96fdafd9c113febc2501be8d"
+  },
+  "recording.log": {
+    "bytes": 493309,
+    "sha256": "83d126fead59fbdc91fd97b9c3b1e3ce544c9d2cf089081c3a614c6cb7859705"
+  },
+  "telemetry.csv": {
+    "bytes": 7638,
+    "sha256": "ee3a608340281efa092a4ca4ee5e678d9cef55ecb76b9f42277dac7fc500dfd7"
+  }
+}

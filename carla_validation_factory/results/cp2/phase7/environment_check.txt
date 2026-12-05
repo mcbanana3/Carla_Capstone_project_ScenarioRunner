@@ -1,0 +1,2 @@
+No broken requirements found.
+CARLA 0.9.16, BasicAgent and ScenarioManager imports passed
