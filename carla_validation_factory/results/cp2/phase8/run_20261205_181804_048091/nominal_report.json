@@ -1,0 +1,61 @@
+{
+  "schema": "carla_validation_factory/cp2-phase8-nominal/v1",
+  "commit": "d70ea071a15567ba9a81d8956da69f44443984ac8f9484ef3082177ffbbbdc0c",
+  "dirty": true,
+  "agent_source_sha256": {
+    "__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "navigation/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "navigation/basic_agent.py": "298d7d7b8d89925b51300179932c18e6a066ab5c3e95708453f7fa020b136ea1",
+    "navigation/behavior_agent.py": "2b8f046e4e3efa07d6d21b5ea4420a43a232ce297c3932434477563eb04b143f",
+    "navigation/behavior_types.py": "dc6b367dbba0490ae5e86fcbe16b003be4e2f594690b1e0af8ddb2fdbb264e57",
+    "navigation/constant_velocity_agent.py": "111ec5771c3549d2fb078400286356c39916a4127b930e1d699a7d0e27c89559",
+    "navigation/controller.py": "35dbabac3b7bf69fd7f1272fcd8af97aa7797a537af2e58a31d9d6b67c1f3a0e",
+    "navigation/global_route_planner.py": "adccc6f5e3290d7fa3c7284bd7597628491da95d817d6015e955fbf37ddfe86e",
+    "navigation/local_planner.py": "9250a88536a04ee30ee19b01c3b3764388295cf3f438123e2b2c88b647096b4f",
+    "tools/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "tools/hints.py": "f4800fa514c2e68aa54a729fd5739775e5faa7b0da7434cd88902a74a796b473",
+    "tools/misc.py": "8b3ecbd8e07116dc1617114fc2fe03f84fbac2ad323a652c438db8e12b1b49f5"
+  },
+  "code_sha256": {
+    "carla_validation_factory/scripts/run_cp2_phase8_nominal.py": "469ee84be4aed2eb1727afd5bbda9172a039b7ca0fb0ad7de55416051f040df2",
+    "carla_validation_factory/src/scenarios/catalog.py": "580ba9e5e394d1ea867fdcffbe0414f5a5cc59975a0532ce5ed901919bdbb718",
+    "carla_validation_factory/src/controllers/basic_agent.py": "a00904c591e3863e90bcb2feeb7bfa4be369abff86e06702c291e79606af1d0b",
+    "carla_validation_factory/src/execution/scenario_adapter.py": "646d864fa3c34c4976b84b371cad404935eda3d5def9ac397aebccd7ccd0bad0"
+  },
+  "carla_versions": [
+    "0.9.16",
+    "0.9.16"
+  ],
+  "setup": {
+    "map": "Carla/Maps/Town01",
+    "opendrive_sha256": "97a7f6ac67812567e5c8ee0599cd823b23f80f30f3f97c502212e38b72e2b709",
+    "fixed_delta_seconds": 0.05,
+    "max_substep_delta_time": 0.01,
+    "max_substeps": 10,
+    "traffic_manager_port": null,
+    "traffic_manager_hybrid_physics_requested": null,
+    "execution_seed": 42,
+    "seeds": {
+      "python": 237995139,
+      "numpy": 3360453121,
+      "scenario": 4267153239,
+      "controller": 917758790,
+      "traffic_manager": 2477534963
+    }
+  },
+  "target_speed_mps": 10.0,
+  "target_speed_kmh": 36.0,
+  "controller": "basic_agent_0_9_16_frozen_v1",
+  "arrival_tick": 241,
+  "tree_status": "SUCCESS",
+  "snapshot_count": 262,
+  "maximum_speed_mps": 10.1785,
+  "collision_callbacks": 0,
+  "collision_measurement": "Observed callbacks for engineering smoke; callback completeness unverified",
+  "artifact_sha256": {
+    "route.json": "270cdbda80c93cc8c1756f9069c3bd49542c0de4c9b82e07ce4a00ebbdd3c676",
+    "telemetry.csv": "93d9f37e97d0a3ea1137f2587b86cf68490df6afb458ee58f37f89ff9d20ccb0",
+    "collision_callbacks.json": "a5338d955b09046ec0b16f3a9625b7955c763aae07dc722e474e6078745f932f"
+  },
+  "status": "PASS"
+}
