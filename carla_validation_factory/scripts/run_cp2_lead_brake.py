@@ -16,6 +16,7 @@ from src.controllers.snapshot_vehicles import SnapshotFleet
 from src.execution.lifecycle import RunStatus, Termination
 from src.execution.scenario_adapter import prepared_world
 from src.oracle.geometry import surface_gap_m
+from src.oracle.callback_drain import drain_collision_callbacks
 from src.oracle.multi_actor import assess_interactions
 from src.provenance.hashing import sha256_file
 from src.recording.chase_video import ChaseVideo
@@ -169,6 +170,8 @@ def run_fixture(client, world, route, spec, bundle, *, video_path=None):
             tree_status = drive.status.name
         if video is not None and frames:
             video.finish(frames[-1]["world_frame"])
+        if status == RunStatus.COMPLETED_HORIZON and frames:
+            bundle["collision_drain_frames"] = drain_collision_callbacks(world, frames[-1]["world_frame"])
     finally:
         roles_by_id = {actor.id: role for role, actor in cars.items()}
         cleanup_errors = []

@@ -154,8 +154,10 @@ def test_lead_fixture_ticks_real_behavior_tree(monkeypatch, record_video):
             "actors": {"ego": {"box_vertices_m": box()}, "lead_0": {"box_vertices_m": box(x=24)}},
         }))
     ids = iter((1, 2))
+    drain_ticks = iter(range(221, 229))
     light = SimpleNamespace(type_id="traffic.traffic_light")
     world = SimpleNamespace(
+        tick=lambda: next(drain_ticks),
         get_map=lambda: None,
         get_actors=lambda: SimpleNamespace(filter=lambda _: [light]),
         get_blueprint_library=lambda: SimpleNamespace(
@@ -177,6 +179,7 @@ def test_lead_fixture_ticks_real_behavior_tree(monkeypatch, record_video):
     assert bundle["spawn_readiness"]["waited_frames"] == 1
     assert bundle["trigger"]["world_frame"] == 140
     assert bundle["termination"]["status"] == RunStatus.COMPLETED_HORIZON
+    assert bundle["collision_drain_frames"] == list(range(221, 229))
     if record_video:
         assert camera_calls == ["update"] * 161 + ["finish", "close"]
         assert bundle["video"]["frame_count"] == 1

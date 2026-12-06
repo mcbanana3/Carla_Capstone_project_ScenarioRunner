@@ -1,0 +1,657 @@
+{
+  "schema": "cp2-minimization-v1",
+  "source": {
+    "family": "lead_brake",
+    "required_actors": [
+      "ego",
+      "target"
+    ],
+    "optional_actors": [],
+    "optional_events": [],
+    "parameters": {},
+    "execution_seed": 42,
+    "horizon_ticks": 120,
+    "route_sha256": "270cdbda80c93cc8c1756f9069c3bd49542c0de4c9b82e07ce4a00ebbdd3c676",
+    "source_summary_sha256": "cea6e00266cad9919f3705443153ecfc8163d558604b843149d97e8da8544b08"
+  },
+  "source_observations": [
+    {
+      "evidence_status": "COMPLETE",
+      "events": [
+        {
+          "signature": {
+            "family": "lead_brake",
+            "category": "collision",
+            "roles": [
+              "ego",
+              "target"
+            ],
+            "mechanism": "same-lane rear contact"
+          },
+          "tick": 83
+        }
+      ],
+      "contact_ticks": [
+        71,
+        72,
+        73,
+        74,
+        75,
+        76,
+        77,
+        78,
+        79,
+        80,
+        81,
+        82,
+        83
+      ],
+      "evidence_path": "C:\\Project\\Carla_Capstone_project_ScenarioRunner\\carla_validation_factory\\results\\cp2\\phase13\\collision_fixture\\run_20261206_121125_469737\\contact_01\\collision_fixture_evidence.json",
+      "evidence_sha256": "7a8fb852bc2b1b676864aaa97d56b9f3c38233c174b6fc001c51d7aabc705d5e",
+      "video_sha256": "da08ee4a3d70348c6bf332e44043a917fe8557a68d2344e2674ca354d8dae28c",
+      "opendrive_sha256": "97a7f6ac67812567e5c8ee0599cd823b23f80f30f3f97c502212e38b72e2b709"
+    },
+    {
+      "evidence_status": "COMPLETE",
+      "events": [
+        {
+          "signature": {
+            "family": "lead_brake",
+            "category": "collision",
+            "roles": [
+              "ego",
+              "target"
+            ],
+            "mechanism": "same-lane rear contact"
+          },
+          "tick": 83
+        }
+      ],
+      "contact_ticks": [
+        71,
+        72,
+        73,
+        74,
+        75,
+        76,
+        77,
+        78,
+        79,
+        80,
+        81,
+        82,
+        83
+      ],
+      "evidence_path": "C:\\Project\\Carla_Capstone_project_ScenarioRunner\\carla_validation_factory\\results\\cp2\\phase13\\collision_fixture\\run_20261206_121125_469737\\contact_02\\collision_fixture_evidence.json",
+      "evidence_sha256": "a4081ea0e6e05836faa2ea561c833222772c9896569e2dca94dc86895c1f9abd",
+      "video_sha256": null,
+      "opendrive_sha256": "97a7f6ac67812567e5c8ee0599cd823b23f80f30f3f97c502212e38b72e2b709"
+    },
+    {
+      "evidence_status": "COMPLETE",
+      "events": [
+        {
+          "signature": {
+            "family": "lead_brake",
+            "category": "collision",
+            "roles": [
+              "ego",
+              "target"
+            ],
+            "mechanism": "same-lane rear contact"
+          },
+          "tick": 83
+        }
+      ],
+      "contact_ticks": [
+        71,
+        72,
+        73,
+        74,
+        75,
+        76,
+        77,
+        78,
+        79,
+        80,
+        81,
+        82,
+        83
+      ],
+      "evidence_path": "C:\\Project\\Carla_Capstone_project_ScenarioRunner\\carla_validation_factory\\results\\cp2\\phase13\\collision_fixture\\run_20261206_121125_469737\\contact_03\\collision_fixture_evidence.json",
+      "evidence_sha256": "b5344f4eb0418abd0956a5503ed653adebb8337e55d491e08324dcef62b654dc",
+      "video_sha256": null,
+      "opendrive_sha256": "97a7f6ac67812567e5c8ee0599cd823b23f80f30f3f97c502212e38b72e2b709"
+    },
+    {
+      "evidence_status": "COMPLETE",
+      "events": [
+        {
+          "signature": {
+            "family": "lead_brake",
+            "category": "collision",
+            "roles": [
+              "ego",
+              "target"
+            ],
+            "mechanism": "same-lane rear contact"
+          },
+          "tick": 83
+        }
+      ],
+      "contact_ticks": [
+        71,
+        72,
+        73,
+        74,
+        75,
+        76,
+        77,
+        78,
+        79,
+        80,
+        81,
+        82,
+        83
+      ],
+      "evidence_path": "C:\\Project\\Carla_Capstone_project_ScenarioRunner\\carla_validation_factory\\results\\cp2\\phase13\\collision_fixture\\run_20261206_121125_469737\\contact_04\\collision_fixture_evidence.json",
+      "evidence_sha256": "21af3e0b2ba85c1734eb2224d271c4c90ed63863d83c0c531f92fb585cf77b11",
+      "video_sha256": null,
+      "opendrive_sha256": "97a7f6ac67812567e5c8ee0599cd823b23f80f30f3f97c502212e38b72e2b709"
+    },
+    {
+      "evidence_status": "COMPLETE",
+      "events": [
+        {
+          "signature": {
+            "family": "lead_brake",
+            "category": "collision",
+            "roles": [
+              "ego",
+              "target"
+            ],
+            "mechanism": "same-lane rear contact"
+          },
+          "tick": 83
+        }
+      ],
+      "contact_ticks": [
+        71,
+        72,
+        73,
+        74,
+        75,
+        76,
+        77,
+        78,
+        79,
+        80,
+        81,
+        82,
+        83
+      ],
+      "evidence_path": "C:\\Project\\Carla_Capstone_project_ScenarioRunner\\carla_validation_factory\\results\\cp2\\phase13\\collision_fixture\\run_20261206_121125_469737\\contact_05\\collision_fixture_evidence.json",
+      "evidence_sha256": "3fd2a7c4783cc8b6f3594885d41d6c28354f4254edd05d5f471bd21ba6b45d17",
+      "video_sha256": null,
+      "opendrive_sha256": "97a7f6ac67812567e5c8ee0599cd823b23f80f30f3f97c502212e38b72e2b709"
+    }
+  ],
+  "target": {
+    "family": "lead_brake",
+    "category": "collision",
+    "roles": [
+      "ego",
+      "target"
+    ],
+    "mechanism": "same-lane rear contact"
+  },
+  "source_complexity": [
+    0,
+    0,
+    120,
+    0
+  ],
+  "retained_case": {
+    "family": "lead_brake",
+    "required_actors": [
+      "ego",
+      "target"
+    ],
+    "optional_actors": [],
+    "optional_events": [],
+    "parameters": {},
+    "execution_seed": 42,
+    "horizon_ticks": 91,
+    "route_sha256": "270cdbda80c93cc8c1756f9069c3bd49542c0de4c9b82e07ce4a00ebbdd3c676",
+    "source_summary_sha256": "cea6e00266cad9919f3705443153ecfc8163d558604b843149d97e8da8544b08"
+  },
+  "retained_complexity": [
+    0,
+    0,
+    91,
+    0
+  ],
+  "call_budget": 20,
+  "wall_budget_seconds": 300,
+  "buffer_ticks": 8,
+  "minimum_horizon": 91,
+  "domains": {},
+  "attempts": [
+    {
+      "case": {
+        "family": "lead_brake",
+        "required_actors": [
+          "ego",
+          "target"
+        ],
+        "optional_actors": [],
+        "optional_events": [],
+        "parameters": {},
+        "execution_seed": 42,
+        "horizon_ticks": 91,
+        "route_sha256": "270cdbda80c93cc8c1756f9069c3bd49542c0de4c9b82e07ce4a00ebbdd3c676",
+        "source_summary_sha256": "cea6e00266cad9919f3705443153ecfc8163d558604b843149d97e8da8544b08"
+      },
+      "case_sha256": "8cf992f22392b63fe20d0c8e58c24547b85a87f2c476210097f438de61c375ef",
+      "operation": "reduce horizon",
+      "complexity": [
+        0,
+        0,
+        91,
+        0
+      ],
+      "call_ids": [
+        1,
+        2,
+        3
+      ],
+      "cached": false,
+      "final": false,
+      "outcome": "PRESERVED"
+    },
+    {
+      "case": {
+        "family": "lead_brake",
+        "required_actors": [
+          "ego",
+          "target"
+        ],
+        "optional_actors": [],
+        "optional_events": [],
+        "parameters": {},
+        "execution_seed": 42,
+        "horizon_ticks": 91,
+        "route_sha256": "270cdbda80c93cc8c1756f9069c3bd49542c0de4c9b82e07ce4a00ebbdd3c676",
+        "source_summary_sha256": "cea6e00266cad9919f3705443153ecfc8163d558604b843149d97e8da8544b08"
+      },
+      "case_sha256": "8cf992f22392b63fe20d0c8e58c24547b85a87f2c476210097f438de61c375ef",
+      "operation": "fresh final confirmation",
+      "complexity": [
+        0,
+        0,
+        91,
+        0
+      ],
+      "call_ids": [
+        4,
+        5,
+        6,
+        7,
+        8
+      ],
+      "cached": false,
+      "final": true,
+      "outcome": "PRESERVED"
+    }
+  ],
+  "calls": [
+    {
+      "id": 1,
+      "case_sha256": "8cf992f22392b63fe20d0c8e58c24547b85a87f2c476210097f438de61c375ef",
+      "observation": {
+        "evidence_status": "COMPLETE",
+        "events": [
+          {
+            "signature": {
+              "family": "lead_brake",
+              "category": "collision",
+              "roles": [
+                "ego",
+                "target"
+              ],
+              "mechanism": "same-lane rear contact"
+            },
+            "tick": 83
+          }
+        ],
+        "contact_ticks": [
+          71,
+          72,
+          73,
+          74,
+          75,
+          76,
+          77,
+          78,
+          79,
+          80,
+          81,
+          82,
+          83
+        ],
+        "evidence_path": "C:\\Project\\Carla_Capstone_project_ScenarioRunner\\carla_validation_factory\\results\\cp2\\phase13\\live_minimization_fixture\\run_20261206_121815_900874\\call_01\\run_20261206_121816_868013\\contact_01\\collision_fixture_evidence.json",
+        "evidence_sha256": "711fa49ed3f67b3ea520dd2d8a631a3100945697ea5a9effe173c5c6a1118c04",
+        "video_sha256": "82296c00ac95e343a36fdcdda1451d5be49705551539b63fa0e8626f771d309f",
+        "opendrive_sha256": "97a7f6ac67812567e5c8ee0599cd823b23f80f30f3f97c502212e38b72e2b709",
+        "exact_source_contact_ticks": true
+      },
+      "outcome": "PRESERVED",
+      "wall_seconds": 7.85999999998603
+    },
+    {
+      "id": 2,
+      "case_sha256": "8cf992f22392b63fe20d0c8e58c24547b85a87f2c476210097f438de61c375ef",
+      "observation": {
+        "evidence_status": "COMPLETE",
+        "events": [
+          {
+            "signature": {
+              "family": "lead_brake",
+              "category": "collision",
+              "roles": [
+                "ego",
+                "target"
+              ],
+              "mechanism": "same-lane rear contact"
+            },
+            "tick": 83
+          }
+        ],
+        "contact_ticks": [
+          71,
+          72,
+          73,
+          74,
+          75,
+          76,
+          77,
+          78,
+          79,
+          80,
+          81,
+          82,
+          83
+        ],
+        "evidence_path": "C:\\Project\\Carla_Capstone_project_ScenarioRunner\\carla_validation_factory\\results\\cp2\\phase13\\live_minimization_fixture\\run_20261206_121815_900874\\call_02\\run_20261206_121824_774710\\contact_01\\collision_fixture_evidence.json",
+        "evidence_sha256": "9d09dc0bacee1a3ae18e8f6ea108c3c7c67fdeb2daf32c7e88dde4931713c8c8",
+        "video_sha256": "765b40b9cc872f17e4ba66cd89196c57c21568976a4b220e8a9a33d383e20ec6",
+        "opendrive_sha256": "97a7f6ac67812567e5c8ee0599cd823b23f80f30f3f97c502212e38b72e2b709",
+        "exact_source_contact_ticks": true
+      },
+      "outcome": "PRESERVED",
+      "wall_seconds": 10.530999999988126
+    },
+    {
+      "id": 3,
+      "case_sha256": "8cf992f22392b63fe20d0c8e58c24547b85a87f2c476210097f438de61c375ef",
+      "observation": {
+        "evidence_status": "COMPLETE",
+        "events": [
+          {
+            "signature": {
+              "family": "lead_brake",
+              "category": "collision",
+              "roles": [
+                "ego",
+                "target"
+              ],
+              "mechanism": "same-lane rear contact"
+            },
+            "tick": 83
+          }
+        ],
+        "contact_ticks": [
+          71,
+          72,
+          73,
+          74,
+          75,
+          76,
+          77,
+          78,
+          79,
+          80,
+          81,
+          82,
+          83
+        ],
+        "evidence_path": "C:\\Project\\Carla_Capstone_project_ScenarioRunner\\carla_validation_factory\\results\\cp2\\phase13\\live_minimization_fixture\\run_20261206_121815_900874\\call_03\\run_20261206_121835_212859\\contact_01\\collision_fixture_evidence.json",
+        "evidence_sha256": "2a593278811aab77d59b9af0ff4e04c4b44dc844f0b2f6aa7ab208bec94990d5",
+        "video_sha256": "33f9f8e6e180531e4f7803c7b18a26e1064d5681724ec0813af9aac9f5b2b687",
+        "opendrive_sha256": "97a7f6ac67812567e5c8ee0599cd823b23f80f30f3f97c502212e38b72e2b709",
+        "exact_source_contact_ticks": true
+      },
+      "outcome": "PRESERVED",
+      "wall_seconds": 8.375
+    },
+    {
+      "id": 4,
+      "case_sha256": "8cf992f22392b63fe20d0c8e58c24547b85a87f2c476210097f438de61c375ef",
+      "observation": {
+        "evidence_status": "COMPLETE",
+        "events": [
+          {
+            "signature": {
+              "family": "lead_brake",
+              "category": "collision",
+              "roles": [
+                "ego",
+                "target"
+              ],
+              "mechanism": "same-lane rear contact"
+            },
+            "tick": 83
+          }
+        ],
+        "contact_ticks": [
+          71,
+          72,
+          73,
+          74,
+          75,
+          76,
+          77,
+          78,
+          79,
+          80,
+          81,
+          82,
+          83
+        ],
+        "evidence_path": "C:\\Project\\Carla_Capstone_project_ScenarioRunner\\carla_validation_factory\\results\\cp2\\phase13\\live_minimization_fixture\\run_20261206_121815_900874\\call_04\\run_20261206_121843_597360\\contact_01\\collision_fixture_evidence.json",
+        "evidence_sha256": "3c6e7d0579195f96bf0a66a784085e550015681eee77751faee78ecb1ffbccfa",
+        "video_sha256": "54edfe40b9c96f3169af765bfc00af54bc9540077a8a316634701c409da61dd9",
+        "opendrive_sha256": "97a7f6ac67812567e5c8ee0599cd823b23f80f30f3f97c502212e38b72e2b709",
+        "exact_source_contact_ticks": true
+      },
+      "outcome": "PRESERVED",
+      "wall_seconds": 8.25
+    },
+    {
+      "id": 5,
+      "case_sha256": "8cf992f22392b63fe20d0c8e58c24547b85a87f2c476210097f438de61c375ef",
+      "observation": {
+        "evidence_status": "COMPLETE",
+        "events": [
+          {
+            "signature": {
+              "family": "lead_brake",
+              "category": "collision",
+              "roles": [
+                "ego",
+                "target"
+              ],
+              "mechanism": "same-lane rear contact"
+            },
+            "tick": 83
+          }
+        ],
+        "contact_ticks": [
+          71,
+          72,
+          73,
+          74,
+          75,
+          76,
+          77,
+          78,
+          79,
+          80,
+          81,
+          82,
+          83
+        ],
+        "evidence_path": "C:\\Project\\Carla_Capstone_project_ScenarioRunner\\carla_validation_factory\\results\\cp2\\phase13\\live_minimization_fixture\\run_20261206_121815_900874\\call_05\\run_20261206_121851_860953\\contact_01\\collision_fixture_evidence.json",
+        "evidence_sha256": "a38752ecca9e90e424432d42c42e652f15291c07756a8d2a96f25282079b9fd3",
+        "video_sha256": "1bde73a7e892c2546808eb3bf97feb5f25aba2ecfbc9f9090b86c80a87dbf08d",
+        "opendrive_sha256": "97a7f6ac67812567e5c8ee0599cd823b23f80f30f3f97c502212e38b72e2b709",
+        "exact_source_contact_ticks": true
+      },
+      "outcome": "PRESERVED",
+      "wall_seconds": 8.40600000001723
+    },
+    {
+      "id": 6,
+      "case_sha256": "8cf992f22392b63fe20d0c8e58c24547b85a87f2c476210097f438de61c375ef",
+      "observation": {
+        "evidence_status": "COMPLETE",
+        "events": [
+          {
+            "signature": {
+              "family": "lead_brake",
+              "category": "collision",
+              "roles": [
+                "ego",
+                "target"
+              ],
+              "mechanism": "same-lane rear contact"
+            },
+            "tick": 83
+          }
+        ],
+        "contact_ticks": [
+          71,
+          72,
+          73,
+          74,
+          75,
+          76,
+          77,
+          78,
+          79,
+          80,
+          81,
+          82,
+          83
+        ],
+        "evidence_path": "C:\\Project\\Carla_Capstone_project_ScenarioRunner\\carla_validation_factory\\results\\cp2\\phase13\\live_minimization_fixture\\run_20261206_121815_900874\\call_06\\run_20261206_121900_228630\\contact_01\\collision_fixture_evidence.json",
+        "evidence_sha256": "0fdf6357a7e290fb8e36452a3a8938f8f0aed1600df794d89a7f2351b8386773",
+        "video_sha256": "6a5f148857669f01a6d918c70bf390c4a6436b8a027a031abc532af3797f9c12",
+        "opendrive_sha256": "97a7f6ac67812567e5c8ee0599cd823b23f80f30f3f97c502212e38b72e2b709",
+        "exact_source_contact_ticks": true
+      },
+      "outcome": "PRESERVED",
+      "wall_seconds": 8.296999999991385
+    },
+    {
+      "id": 7,
+      "case_sha256": "8cf992f22392b63fe20d0c8e58c24547b85a87f2c476210097f438de61c375ef",
+      "observation": {
+        "evidence_status": "COMPLETE",
+        "events": [
+          {
+            "signature": {
+              "family": "lead_brake",
+              "category": "collision",
+              "roles": [
+                "ego",
+                "target"
+              ],
+              "mechanism": "same-lane rear contact"
+            },
+            "tick": 83
+          }
+        ],
+        "contact_ticks": [
+          71,
+          72,
+          73,
+          74,
+          75,
+          76,
+          77,
+          78,
+          79,
+          80,
+          81,
+          82,
+          83
+        ],
+        "evidence_path": "C:\\Project\\Carla_Capstone_project_ScenarioRunner\\carla_validation_factory\\results\\cp2\\phase13\\live_minimization_fixture\\run_20261206_121815_900874\\call_07\\run_20261206_121908_524694\\contact_01\\collision_fixture_evidence.json",
+        "evidence_sha256": "f7082439ddb75564a54ac807c7cbb1ae4a0f57a776cfbedb2b69a47b5849c809",
+        "video_sha256": "6818e187e037479d5cd0e48bfb8a78019df9cb4e77d686c34706925cd78f7020",
+        "opendrive_sha256": "97a7f6ac67812567e5c8ee0599cd823b23f80f30f3f97c502212e38b72e2b709",
+        "exact_source_contact_ticks": true
+      },
+      "outcome": "PRESERVED",
+      "wall_seconds": 8.51600000000326
+    },
+    {
+      "id": 8,
+      "case_sha256": "8cf992f22392b63fe20d0c8e58c24547b85a87f2c476210097f438de61c375ef",
+      "observation": {
+        "evidence_status": "COMPLETE",
+        "events": [
+          {
+            "signature": {
+              "family": "lead_brake",
+              "category": "collision",
+              "roles": [
+                "ego",
+                "target"
+              ],
+              "mechanism": "same-lane rear contact"
+            },
+            "tick": 83
+          }
+        ],
+        "contact_ticks": [
+          71,
+          72,
+          73,
+          74,
+          75,
+          76,
+          77,
+          78,
+          79,
+          80,
+          81,
+          82,
+          83
+        ],
+        "evidence_path": "C:\\Project\\Carla_Capstone_project_ScenarioRunner\\carla_validation_factory\\results\\cp2\\phase13\\live_minimization_fixture\\run_20261206_121815_900874\\call_08\\run_20261206_121917_046064\\contact_01\\collision_fixture_evidence.json",
+        "evidence_sha256": "9821da626ac37049a6f76abf372f689f3815207713aaffb97db60341c77b826d",
+        "video_sha256": "de22b711e0c57467971413eaf0a674dde5f0810b8666f59db211e40b8f54ca3c",
+        "opendrive_sha256": "97a7f6ac67812567e5c8ee0599cd823b23f80f30f3f97c502212e38b72e2b709",
+        "exact_source_contact_ticks": true
+      },
+      "outcome": "PRESERVED",
+      "wall_seconds": 12.671000000002095
+    }
+  ],
+  "budget_limited": false,
+  "status": "CONFIRMED_REDUCTION",
+  "structural_one_minimal": true,
+  "bundle_sha256": "1bf8a58d82a089e543920e0cd766637c5d2cb11162152dd30ae9356ebfe4c8aa"
+}

@@ -1,0 +1,24 @@
+{
+  "fixture": "last",
+  "repeat": 2,
+  "directory": "last_02",
+  "passed": true,
+  "trace_complete": true,
+  "callbacks_in_window": true,
+  "pair_callback_frames": {
+    "ego": [
+      148055
+    ],
+    "target": [
+      148055
+    ]
+  },
+  "bilateral_contact_frames": [
+    148055
+  ],
+  "edge": "last",
+  "edge_matched": true,
+  "minimum_gap_m": 0.0,
+  "evidence_sha256": "7478288b956da3c841b18efd2950b688518686678874583bd1b024d3491a23ca",
+  "video_sha256": null
+}

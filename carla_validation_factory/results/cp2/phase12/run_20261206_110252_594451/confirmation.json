@@ -1,0 +1,157 @@
+{
+  "family": "lead_brake",
+  "source_run": "C:\\Project\\Carla_Capstone_project_ScenarioRunner\\carla_validation_factory\\results\\cp2\\phase11\\engineering_seed42_snapshot\\call_0001\\run",
+  "source_sha256": {
+    "lead_brake_report.json": "af7fde063689813c865a14466c51f7a43c52fc2de4c05675c981e3324e437c1f",
+    "interaction_evidence.json": "f925fcaf83d0509c9c6f445ec054d1a632adb5421bcfec8d3e2d47f3ab2d7eb2",
+    "chase.mp4": "64e1aeb044a2ff0611b2d287246d4185c16b85b2aa691899f5c0f51c61495ca9",
+    "chase_metrics.mp4": "746fe0e384cf94be33fb8f5ffc82a8ac9013e00c705b20e0c286fde1b9998ec2"
+  },
+  "case": {
+    "scenario": {
+      "schema": "carla_validation_factory/scenario/v2",
+      "family": "lead_brake",
+      "domain_version": "pilot-v1",
+      "map": "Town01",
+      "route_key": "town01_road1_lane-1_s0-100",
+      "ego": {
+        "role": "ego",
+        "blueprint": "vehicle.lincoln.mkz_2017",
+        "controller": "basic_agent_0_9_16_frozen_v1",
+        "target_speed_mps": 13.563017513106802
+      },
+      "actors": [
+        {
+          "role": "lead_0",
+          "required": true,
+          "target_speed_mps": 5.405468789149759,
+          "initial_bumper_gap_m": 26.868316010129547
+        }
+      ],
+      "events": [
+        {
+          "event_id": "lead_brake_0",
+          "actor_role": "lead_0",
+          "trigger_tick": 85,
+          "brake": 0.5905611486113371
+        }
+      ],
+      "simulation": {
+        "fixed_delta_seconds": 0.05,
+        "horizon_ticks": 360,
+        "settling_ticks": 40
+      },
+      "execution_seed": 2945852622,
+      "termination_policy": "fixed_horizon_v1"
+    },
+    "scenario_id": "bfdbb277d39bccf617b3d7477e297a3f767d46555f443207cd5a6e1de6046f76",
+    "setup": {
+      "map": "Carla/Maps/Town01",
+      "opendrive_sha256": "97a7f6ac67812567e5c8ee0599cd823b23f80f30f3f97c502212e38b72e2b709",
+      "fixed_delta_seconds": 0.05,
+      "max_substep_delta_time": 0.01,
+      "max_substeps": 10,
+      "execution_seed": 2945852622,
+      "seeds": {
+        "python": 725001011,
+        "numpy": 265484419,
+        "scenario": 318427633,
+        "controller": 3141043765,
+        "traffic_manager": 3971054221
+      }
+    },
+    "controller_vehicle_source": "Same-tick snapshots and cached bounding boxes for the fixture fleet",
+    "route_sha256": "270cdbda80c93cc8c1756f9069c3bd49542c0de4c9b82e07ce4a00ebbdd3c676",
+    "planned_ticks": 360,
+    "record_video": true
+  },
+  "requested_repeats": 1,
+  "repetitions": [
+    {
+      "repeat": 1,
+      "run": "repeat_01",
+      "worker_log": "repeat_01.log",
+      "artifacts_sha256": {
+        "lead_brake_report.json": "ee373595e16200f1003994404c4ad3d5929b0bed309dad71e98442d06faac912",
+        "interaction_evidence.json": "20a7255fa67cc45962f265394fea966cb08afdcabff19302a7358073b1caf57e",
+        "chase.mp4": "c0fe9f054ed7bbffaaa03a50c36f1a5fe07f5beef12983c8dc62a99068fa6f12",
+        "chase_metrics.mp4": "bdf001c77d3047293cc6892223198459474dcb3e8d91a0e635ff091e5ee4533f"
+      },
+      "strict_trace": "PASS",
+      "overlap_only": false,
+      "reference_snapshots": 361,
+      "candidate_snapshots": 361,
+      "terminal_ticks": [
+        360,
+        360
+      ],
+      "roles": {
+        "ego": {
+          "verdict": "PASS",
+          "valid": true,
+          "alignment": "simulation_time",
+          "tolerances": {
+            "pos_tol_m": 0.5,
+            "yaw_tol_deg": 5.0,
+            "speed_tol_mps": 0.5,
+            "final_pos_tol_m": 1.0
+          },
+          "metrics": {
+            "n_compared": 361,
+            "warmup_skipped": 0,
+            "max_pos_err_m": 0.0096,
+            "mean_pos_err_m": 0.0013,
+            "max_yaw_err_deg": 0.0339,
+            "max_speed_err_mps": 0.1237,
+            "final_pos_err_m": 0.0024,
+            "ticks_within_tol": 361,
+            "frac_ticks_within_tol": 1.0
+          }
+        },
+        "lead_0": {
+          "verdict": "PASS",
+          "valid": true,
+          "alignment": "simulation_time",
+          "tolerances": {
+            "pos_tol_m": 0.5,
+            "yaw_tol_deg": 5.0,
+            "speed_tol_mps": 0.5,
+            "final_pos_tol_m": 1.0
+          },
+          "metrics": {
+            "n_compared": 361,
+            "warmup_skipped": 0,
+            "max_pos_err_m": 0.0,
+            "mean_pos_err_m": 0.0,
+            "max_yaw_err_deg": 0.0,
+            "max_speed_err_mps": 0.0,
+            "final_pos_err_m": 0.0,
+            "ticks_within_tol": 361,
+            "frac_ticks_within_tol": 1.0
+          }
+        }
+      },
+      "fixture_events": "PASS",
+      "event_details": {
+        "lead_brake_trigger": {
+          "reference_tick": 85,
+          "candidate_tick": 85,
+          "delta_ticks": 0,
+          "verdict": "PASS"
+        }
+      },
+      "event_tolerance_ticks": 2,
+      "collision_mechanism": "UNRESOLVED",
+      "collision_timing": "UNRESOLVED",
+      "observed_collision_episodes": [
+        [],
+        []
+      ],
+      "evidence_status": [
+        "INCONCLUSIVE",
+        "INCONCLUSIVE"
+      ]
+    }
+  ],
+  "rerun_runner_sha256": "82436dc21d75f3dbb5138f920badf2bdc549b083925694ecdfdda33377cdef00"
+}

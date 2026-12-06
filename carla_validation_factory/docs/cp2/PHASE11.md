@@ -97,6 +97,14 @@ Independent offline rejudgment matched all six saved outcomes. All six evidence 
 
 ## E2 acceptance
 
+### Follow-up measurement-boundary controls
+
+Three planned first-snapshot contacts and three planned final-snapshot contacts passed on live CARLA 0.9.16. Both sensors recorded positive impulses on the expected boundary frame in all six runs. The first-boundary controls measured ticks 71–78 and the final-boundary controls measured ticks 63–71, using contact tick 71 from the earlier controls. The fixture and both campaign runners now use the same eight-tick collection window after measurement ends. The saved control evidence preserves raw callbacks and drain frame IDs separately from measured callbacks. All six evidence hashes matched. [Boundary-control summary](../../results/cp2/phase11/callback_validation/run_20261206_110201_905474/summary.json)
+
+Follow-up live lead-braking and crossing repeats each retained 361 measured snapshots, logged eight consecutive drain ticks, and passed the strict trace and fixture-timing checks. The first crossing attempt exited during video generation and was retained. A fresh retry completed and its saved artifact hashes matched. [Lead-braking check](../../results/cp2/phase12/run_20261206_110252_594451/confirmation.json) · [Crossing attempt](../../results/cp2/phase12/run_20261206_110310_231962/confirmation.json) · [Crossing retry](../../results/cp2/phase12/run_20261206_110350_627580/confirmation.json)
+
+The controls establish boundary capture under the tested contact setup. Campaign-wide collision evidence stays inconclusive pending a validated completeness policy and qualifying discovery runs.
+
 Offline rejudgment reproduced the saved interaction observations for all ten smoke-test calls and the conflict-zone results for all five crossing calls. Every call contained consecutive measurement ticks 0–360, and every evidence bundle matched its recorded SHA-256. All ten bundles contained zero raw collision callbacks. These traces verify the recording and rejudgment path and supply no positive-contact evidence for validating the callback stream.
 
 The standalone controls verify contact capture during the measurement window and correct separation behavior. Contacts occurred at ticks 71–83, so first- and last-measurement-tick capture and drain behavior in the production runners still need validation. The campaign smoke runs retain their original inconclusive evidence status and zero accepted coverage. Approve the feasible catalog for both scenario families and freeze the coverage and critical-signature definitions before using live results to evaluate guided search.

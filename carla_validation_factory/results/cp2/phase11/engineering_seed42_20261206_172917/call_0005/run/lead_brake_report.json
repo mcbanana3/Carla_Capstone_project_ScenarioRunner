@@ -1,0 +1,30 @@
+{
+  "variant": "generated",
+  "status": "ENGINEERING_RUN_COMPLETE",
+  "repository_commit": "a59c61bbbbedf46a6f5cf9f2b8da06d88715c03a9d0f6cab243d2707b5f04e58",
+  "route_sha256": "270cdbda80c93cc8c1756f9069c3bd49542c0de4c9b82e07ce4a00ebbdd3c676",
+  "observations": {
+    "evidence_status": "INCONCLUSIVE",
+    "collision_episodes": [],
+    "minimum_pair_gaps": [
+      {
+        "actor_pair": [
+          "ego",
+          "lead_0"
+        ],
+        "minimum_gap_m": 2.6341399863402053,
+        "world_frame": 339139
+      }
+    ]
+  },
+  "snapshot_count": 361,
+  "trigger": {
+    "event_id": "lead_brake_0",
+    "actor_role": "lead_0",
+    "trigger_tick": 99,
+    "brake": 0.5213481668608075,
+    "world_frame": 338878,
+    "application": "control advances this frame to the next"
+  },
+  "evidence_sha256": "49ea4095496ba7402d588c6fc081a4f082d0d70f05a0e0068d05b994b6bce3a3"
+}

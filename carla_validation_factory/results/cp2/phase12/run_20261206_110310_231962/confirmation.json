@@ -1,0 +1,71 @@
+{
+  "family": "crossing_traffic",
+  "source_run": "C:\\Project\\Carla_Capstone_project_ScenarioRunner\\carla_validation_factory\\results\\cp2\\phase11\\engineering_seed42_snapshot\\call_0002\\run",
+  "source_sha256": {
+    "crossing_report.json": "90d0da2db8d93bc1be3692c8932af790d3d15dd41d7050ed8ca1b822c9660616",
+    "crossing_evidence.json": "6fd2e06e3a1e9dc05fc76dee7faddaf58ff03bf7f516801db4d5c81470af9318",
+    "chase.mp4": "f3c0a01101930530c537a2a51b18df3edebe2d39d849b627774bdf6519e8ff17",
+    "chase_metrics.mp4": "53b52612d229c842d2f17ee4207b09d6526efc2a93a9327ec02d5d56da3290f2"
+  },
+  "case": {
+    "candidate_index": 1,
+    "variant": "nominal",
+    "junction_id": 26,
+    "survey_sha256": "e0c8c19c3d0d8aba919359b9cf1774a2166df4e6102f1698fb59a280c58497b3",
+    "conflict": {
+      "x_m": 336.81255188139176,
+      "y_m": 2.054675672489676,
+      "axis_angle_deg": 75.4781013913451,
+      "distance_into_junction_paths_m": [
+        9.21197038837193,
+        12.699949545420383
+      ],
+      "zone_radius_m": 2.0
+    },
+    "signal_policy": "Both scripted agents ignore traffic lights for the controlled fixture",
+    "crossing_release_tick": 80,
+    "route_waypoint_adjustments": {
+      "ego_route": [],
+      "crossing_route": [
+        {
+          "index": 33,
+          "method": "nearby_s",
+          "surveyed_s_m": 18.718856189075513,
+          "resolved_s_m": 18.71785545349121
+        }
+      ]
+    },
+    "setup": {
+      "map": "Carla/Maps/Town01",
+      "opendrive_sha256": "97a7f6ac67812567e5c8ee0599cd823b23f80f30f3f97c502212e38b72e2b709",
+      "fixed_delta_seconds": 0.05,
+      "max_substep_delta_time": 0.01,
+      "max_substeps": 10,
+      "execution_seed": 3815660008,
+      "seeds": {
+        "python": 1128096811,
+        "numpy": 1207325439,
+        "scenario": 3455999706,
+        "controller": 2563018485,
+        "traffic_manager": 2731635329
+      }
+    },
+    "controller_vehicle_source": "Same-tick snapshots and cached bounding boxes for the closed fixture fleet",
+    "route_sha256": null,
+    "planned_ticks": 360,
+    "record_video": true
+  },
+  "requested_repeats": 1,
+  "repetitions": [
+    {
+      "repeat": 1,
+      "run": "repeat_01",
+      "worker_log": "repeat_01.log",
+      "strict_trace": "UNRESOLVED",
+      "fixture_events": "UNRESOLVED",
+      "collision_mechanism": "UNRESOLVED",
+      "error": "Command '['C:\\\\Project\\\\Carla_Capstone_project_ScenarioRunner\\\\.venv-cp2\\\\Scripts\\\\python.exe', 'C:\\\\Project\\\\Carla_Capstone_project_ScenarioRunner\\\\carla_validation_factory\\\\scripts\\\\run_cp2_crossing.py', '--survey', 'carla_validation_factory\\\\results\\\\cp2\\\\phase10\\\\run_20261205_185953_739191\\\\crossing_survey.json', '--candidate-index', '1', '--variant', 'nominal', '--execution-seed', '3815660008', '--carla-root', 'C:\\\\CARLA_0.9.16', '--output-dir', 'C:\\\\Project\\\\Carla_Capstone_project_ScenarioRunner\\\\carla_validation_factory\\\\results\\\\cp2\\\\phase12\\\\run_20261206_110310_231962\\\\repeat_01']' returned non-zero exit status 3221225480."
+    }
+  ],
+  "rerun_runner_sha256": "3c85107ec84f2b18629862142f44c4bc31b7c300790a56f9c6aa2661698a0db7"
+}

@@ -1,0 +1,38 @@
+{
+  "stop_reason": "slot_budget",
+  "proposed_slots": 10,
+  "finished_slots": 10,
+  "simulator_calls": 10,
+  "retry_calls": 0,
+  "statuses": {
+    "COMPLETED_HORIZON": 10
+  },
+  "known_ticks": 3600,
+  "known_storage_bytes": 30556616,
+  "unknown_tick_calls": 0,
+  "unknown_storage_calls": 0,
+  "call_wall_s": 100.43600000004517,
+  "complete_evidence_calls": 0,
+  "coverage": {
+    "lead_brake": {
+      "input_cells": [],
+      "behavior_cells": []
+    },
+    "crossing_traffic": {
+      "input_cells": [],
+      "behavior_cells": []
+    }
+  },
+  "distinct_collision_signatures": [],
+  "protocol_id": "2a8baa507270e1071dbd7889cbff2f166b39f82ddbec62a4454bb27afca84b33",
+  "annotated_videos": [
+    {
+      "path": "call_0001/run/chase_metrics.mp4",
+      "sha256": "76c570fb463e07e239ed3466698db44832989c4645b849e7db82605879dd768f"
+    },
+    {
+      "path": "call_0002/run/chase_metrics.mp4",
+      "sha256": "6164099c3aceab0a54609b6822e398952621c1c8d9c3ba150bb907047c722b20"
+    }
+  ]
+}

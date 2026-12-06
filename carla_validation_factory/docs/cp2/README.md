@@ -15,7 +15,7 @@ The implementation and evaluation plan was drafted on 1 December 2026. The repor
 | 10 · Coverage pilot | The lead-braking preview observed 19 of 144 declared input pairs and two behavior cells. The crossing variants measured +4.40 s and +1.55 s arrival offsets. [Phase 10 report](../../results/cp2/phase10/Phase_10_Pilot.md) |
 | 11 · Search and campaign management | Ten live campaign runs completed with zero retries. All six labeled collision controls passed. [Phase 11 report](PHASE11.md) |
 | 12 · Saved-case confirmation | Ten live repeats completed. Six passed strict trajectory comparison and all ten matched fixture event timing exactly. Collision agreement remained unresolved. [Phase 12 report](PHASE12.md) |
-| 13 · Counterexample minimization | The offline correctness fixture preserved its target in all five final checks after reducing the horizon from 100 to 38 ticks. Live E5 is pending. [Phase 13 report](PHASE13.md) |
+| 13 · Counterexample minimization | The offline fixture reduced from 100 to 38 ticks. The live CARLA fixture reduced from 120 to 91 ticks. Both preserved their targets in all five final checks. Formal E5 remains open. [Phase 13 report](PHASE13.md) |
 
 Formal E2 acceptance remains open. The campaign runs earned zero accepted coverage. First- and last-tick callback validation in the campaign runners, the feasible two-family coverage and signature freeze, and the 300-proposal paired pilot remain pending.
 

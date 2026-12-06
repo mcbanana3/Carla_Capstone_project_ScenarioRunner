@@ -1,0 +1,61 @@
+{
+  "passed": true,
+  "route_sha256": "270cdbda80c93cc8c1756f9069c3bd49542c0de4c9b82e07ce4a00ebbdd3c676",
+  "runs": [
+    {
+      "fixture": "contact",
+      "repeat": 1,
+      "directory": "contact_01",
+      "passed": true,
+      "trace_complete": true,
+      "callbacks_in_window": true,
+      "pair_callback_frames": {
+        "ego": [
+          435774,
+          435775,
+          435776,
+          435777,
+          435778,
+          435779,
+          435780,
+          435781,
+          435782,
+          435783,
+          435784,
+          435785
+        ],
+        "target": [
+          435774,
+          435775,
+          435776,
+          435777,
+          435778,
+          435779,
+          435780,
+          435781,
+          435782,
+          435783,
+          435784,
+          435785
+        ]
+      },
+      "bilateral_contact_frames": [
+        435774,
+        435775,
+        435776,
+        435777,
+        435778,
+        435779,
+        435780,
+        435781,
+        435782,
+        435783,
+        435784,
+        435785
+      ],
+      "minimum_gap_m": 0.0,
+      "evidence_sha256": "b7156fa1f4fac59a0dda7fc77d7537445d41b6cf49eb5ef2c2bf3914622a95e5",
+      "video_sha256": "83b7f3cfa913898ea553b8cc77777804fbb618a659ce48beca1cbaf037a3ebba"
+    }
+  ]
+}

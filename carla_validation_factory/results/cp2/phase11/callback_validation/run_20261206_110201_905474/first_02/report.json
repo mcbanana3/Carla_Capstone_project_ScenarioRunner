@@ -1,0 +1,45 @@
+{
+  "fixture": "first",
+  "repeat": 2,
+  "directory": "first_02",
+  "passed": true,
+  "trace_complete": true,
+  "callbacks_in_window": true,
+  "pair_callback_frames": {
+    "ego": [
+      147940,
+      147941,
+      147942,
+      147943,
+      147944,
+      147945,
+      147946,
+      147947
+    ],
+    "target": [
+      147940,
+      147941,
+      147942,
+      147943,
+      147944,
+      147945,
+      147946,
+      147947
+    ]
+  },
+  "bilateral_contact_frames": [
+    147940,
+    147941,
+    147942,
+    147943,
+    147944,
+    147945,
+    147946,
+    147947
+  ],
+  "edge": "first",
+  "edge_matched": true,
+  "minimum_gap_m": 0.0,
+  "evidence_sha256": "17e26820cb44223e5ed4c26736328f00dd80ffb033139ac5cea3dbb0fc8b5a08",
+  "video_sha256": null
+}

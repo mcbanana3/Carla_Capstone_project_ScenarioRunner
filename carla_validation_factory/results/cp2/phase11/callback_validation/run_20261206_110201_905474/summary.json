@@ -1,0 +1,213 @@
+{
+  "passed": true,
+  "route_sha256": "270cdbda80c93cc8c1756f9069c3bd49542c0de4c9b82e07ce4a00ebbdd3c676",
+  "runs": [
+    {
+      "fixture": "first",
+      "repeat": 1,
+      "directory": "first_01",
+      "passed": true,
+      "trace_complete": true,
+      "callbacks_in_window": true,
+      "pair_callback_frames": {
+        "ego": [
+          147716,
+          147717,
+          147718,
+          147719,
+          147720,
+          147721,
+          147722,
+          147723
+        ],
+        "target": [
+          147716,
+          147717,
+          147718,
+          147719,
+          147720,
+          147721,
+          147722,
+          147723
+        ]
+      },
+      "bilateral_contact_frames": [
+        147716,
+        147717,
+        147718,
+        147719,
+        147720,
+        147721,
+        147722,
+        147723
+      ],
+      "edge": "first",
+      "edge_matched": true,
+      "minimum_gap_m": 0.0,
+      "evidence_sha256": "546153254137af721729e1b24d7a2e25f60cf0f4b3882eac221a2efcafe037c8",
+      "video_sha256": null
+    },
+    {
+      "fixture": "last",
+      "repeat": 1,
+      "directory": "last_01",
+      "passed": true,
+      "trace_complete": true,
+      "callbacks_in_window": true,
+      "pair_callback_frames": {
+        "ego": [
+          147832
+        ],
+        "target": [
+          147832
+        ]
+      },
+      "bilateral_contact_frames": [
+        147832
+      ],
+      "edge": "last",
+      "edge_matched": true,
+      "minimum_gap_m": 0.0,
+      "evidence_sha256": "0f14f510a94ff0705a5841526ba31987630cf1dbcbd5403e41060866204bcb8a",
+      "video_sha256": null
+    },
+    {
+      "fixture": "first",
+      "repeat": 2,
+      "directory": "first_02",
+      "passed": true,
+      "trace_complete": true,
+      "callbacks_in_window": true,
+      "pair_callback_frames": {
+        "ego": [
+          147940,
+          147941,
+          147942,
+          147943,
+          147944,
+          147945,
+          147946,
+          147947
+        ],
+        "target": [
+          147940,
+          147941,
+          147942,
+          147943,
+          147944,
+          147945,
+          147946,
+          147947
+        ]
+      },
+      "bilateral_contact_frames": [
+        147940,
+        147941,
+        147942,
+        147943,
+        147944,
+        147945,
+        147946,
+        147947
+      ],
+      "edge": "first",
+      "edge_matched": true,
+      "minimum_gap_m": 0.0,
+      "evidence_sha256": "17e26820cb44223e5ed4c26736328f00dd80ffb033139ac5cea3dbb0fc8b5a08",
+      "video_sha256": null
+    },
+    {
+      "fixture": "last",
+      "repeat": 2,
+      "directory": "last_02",
+      "passed": true,
+      "trace_complete": true,
+      "callbacks_in_window": true,
+      "pair_callback_frames": {
+        "ego": [
+          148055
+        ],
+        "target": [
+          148055
+        ]
+      },
+      "bilateral_contact_frames": [
+        148055
+      ],
+      "edge": "last",
+      "edge_matched": true,
+      "minimum_gap_m": 0.0,
+      "evidence_sha256": "7478288b956da3c841b18efd2950b688518686678874583bd1b024d3491a23ca",
+      "video_sha256": null
+    },
+    {
+      "fixture": "first",
+      "repeat": 3,
+      "directory": "first_03",
+      "passed": true,
+      "trace_complete": true,
+      "callbacks_in_window": true,
+      "pair_callback_frames": {
+        "ego": [
+          148164,
+          148165,
+          148166,
+          148167,
+          148168,
+          148169,
+          148170,
+          148171
+        ],
+        "target": [
+          148164,
+          148165,
+          148166,
+          148167,
+          148168,
+          148169,
+          148170,
+          148171
+        ]
+      },
+      "bilateral_contact_frames": [
+        148164,
+        148165,
+        148166,
+        148167,
+        148168,
+        148169,
+        148170,
+        148171
+      ],
+      "edge": "first",
+      "edge_matched": true,
+      "minimum_gap_m": 0.0,
+      "evidence_sha256": "3689957c9cd9b91aa7eb47f6bc89b8acd6158734f7813ae6ab6ff407437806ba",
+      "video_sha256": null
+    },
+    {
+      "fixture": "last",
+      "repeat": 3,
+      "directory": "last_03",
+      "passed": true,
+      "trace_complete": true,
+      "callbacks_in_window": true,
+      "pair_callback_frames": {
+        "ego": [
+          148281
+        ],
+        "target": [
+          148281
+        ]
+      },
+      "bilateral_contact_frames": [
+        148281
+      ],
+      "edge": "last",
+      "edge_matched": true,
+      "minimum_gap_m": 0.0,
+      "evidence_sha256": "a27993ce8593058f69097660fefdf2deed63c421a70948f46a7acdc296df0897",
+      "video_sha256": null
+    }
+  ]
+}
