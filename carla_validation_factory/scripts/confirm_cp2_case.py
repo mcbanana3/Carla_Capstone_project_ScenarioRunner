@@ -92,6 +92,7 @@ def main():
         parser.error("CARLA client and server must both be 0.9.16")
     _, path = make_run_dir(str(FACTORY / "results/cp2/phase12"))
     output = Path(path)
+    scripts = Path(__file__).resolve().parent
     manifest = {"family": family, "source_run": str(args.source_run.resolve()),
                 "source_sha256": hashes, "case": identity, "requested_repeats": args.repeats,
                 "repetitions": []}
@@ -108,9 +109,9 @@ def main():
                    "--execution-seed", str(identity["setup"]["execution_seed"])]
         if not identity["record_video"]:
             command.append("--no-video")
+    manifest["rerun_runner_sha256"] = sha256_file(scripts / command[0])
     write_json(summary, manifest)
     print(f"Confirmation report: {summary}", flush=True)
-    scripts = Path(__file__).resolve().parent
     for repeat in range(1, args.repeats + 1):
         directory = output / f"repeat_{repeat:02d}"
         log = directory.with_suffix(".log")

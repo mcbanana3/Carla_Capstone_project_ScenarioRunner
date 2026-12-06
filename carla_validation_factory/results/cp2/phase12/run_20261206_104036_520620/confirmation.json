@@ -1,0 +1,497 @@
+{
+  "family": "lead_brake",
+  "source_run": "C:\\Project\\Carla_Capstone_project_ScenarioRunner\\carla_validation_factory\\results\\cp2\\phase11\\engineering_seed42_snapshot\\call_0001\\run",
+  "source_sha256": {
+    "lead_brake_report.json": "af7fde063689813c865a14466c51f7a43c52fc2de4c05675c981e3324e437c1f",
+    "interaction_evidence.json": "f925fcaf83d0509c9c6f445ec054d1a632adb5421bcfec8d3e2d47f3ab2d7eb2",
+    "chase.mp4": "64e1aeb044a2ff0611b2d287246d4185c16b85b2aa691899f5c0f51c61495ca9",
+    "chase_metrics.mp4": "746fe0e384cf94be33fb8f5ffc82a8ac9013e00c705b20e0c286fde1b9998ec2"
+  },
+  "case": {
+    "scenario": {
+      "schema": "carla_validation_factory/scenario/v2",
+      "family": "lead_brake",
+      "domain_version": "pilot-v1",
+      "map": "Town01",
+      "route_key": "town01_road1_lane-1_s0-100",
+      "ego": {
+        "role": "ego",
+        "blueprint": "vehicle.lincoln.mkz_2017",
+        "controller": "basic_agent_0_9_16_frozen_v1",
+        "target_speed_mps": 13.563017513106802
+      },
+      "actors": [
+        {
+          "role": "lead_0",
+          "required": true,
+          "target_speed_mps": 5.405468789149759,
+          "initial_bumper_gap_m": 26.868316010129547
+        }
+      ],
+      "events": [
+        {
+          "event_id": "lead_brake_0",
+          "actor_role": "lead_0",
+          "trigger_tick": 85,
+          "brake": 0.5905611486113371
+        }
+      ],
+      "simulation": {
+        "fixed_delta_seconds": 0.05,
+        "horizon_ticks": 360,
+        "settling_ticks": 40
+      },
+      "execution_seed": 2945852622,
+      "termination_policy": "fixed_horizon_v1"
+    },
+    "scenario_id": "bfdbb277d39bccf617b3d7477e297a3f767d46555f443207cd5a6e1de6046f76",
+    "setup": {
+      "map": "Carla/Maps/Town01",
+      "opendrive_sha256": "97a7f6ac67812567e5c8ee0599cd823b23f80f30f3f97c502212e38b72e2b709",
+      "fixed_delta_seconds": 0.05,
+      "max_substep_delta_time": 0.01,
+      "max_substeps": 10,
+      "execution_seed": 2945852622,
+      "seeds": {
+        "python": 725001011,
+        "numpy": 265484419,
+        "scenario": 318427633,
+        "controller": 3141043765,
+        "traffic_manager": 3971054221
+      }
+    },
+    "controller_vehicle_source": "Same-tick snapshots and cached bounding boxes for the fixture fleet",
+    "route_sha256": "270cdbda80c93cc8c1756f9069c3bd49542c0de4c9b82e07ce4a00ebbdd3c676",
+    "planned_ticks": 360,
+    "record_video": true
+  },
+  "requested_repeats": 5,
+  "repetitions": [
+    {
+      "repeat": 1,
+      "run": "repeat_01",
+      "worker_log": "repeat_01.log",
+      "artifacts_sha256": {
+        "lead_brake_report.json": "35c2f32eb08836c9287c44eb6dc340c0a60c0ddbc048f3168afd9aa2ac7284d8",
+        "interaction_evidence.json": "fa64a2d1450a982fe99ae26a2b196b9d6d31805fa025242c769f910e3ba034b0",
+        "chase.mp4": "a8dac0f033c6414f867ede14da38a6ae5041ced8f039969ce7dc8fe982650012",
+        "chase_metrics.mp4": "8f5f0e9d17ca3d87f5a683c860faf1a9dbb060a4962fcd04d68413e2865d2509"
+      },
+      "strict_trace": "FAIL",
+      "overlap_only": false,
+      "reference_snapshots": 361,
+      "candidate_snapshots": 361,
+      "terminal_ticks": [
+        360,
+        360
+      ],
+      "roles": {
+        "ego": {
+          "verdict": "FAIL",
+          "valid": true,
+          "alignment": "simulation_time",
+          "tolerances": {
+            "pos_tol_m": 0.5,
+            "yaw_tol_deg": 5.0,
+            "speed_tol_mps": 0.5,
+            "final_pos_tol_m": 1.0
+          },
+          "metrics": {
+            "n_compared": 361,
+            "warmup_skipped": 0,
+            "max_pos_err_m": 0.9761,
+            "mean_pos_err_m": 0.3276,
+            "max_yaw_err_deg": 0.5851,
+            "max_speed_err_mps": 3.0988,
+            "final_pos_err_m": 0.354,
+            "ticks_within_tol": 295,
+            "frac_ticks_within_tol": 0.8172
+          }
+        },
+        "lead_0": {
+          "verdict": "FAIL",
+          "valid": true,
+          "alignment": "simulation_time",
+          "tolerances": {
+            "pos_tol_m": 0.5,
+            "yaw_tol_deg": 5.0,
+            "speed_tol_mps": 0.5,
+            "final_pos_tol_m": 1.0
+          },
+          "metrics": {
+            "n_compared": 361,
+            "warmup_skipped": 0,
+            "max_pos_err_m": 0.3557,
+            "mean_pos_err_m": 0.2718,
+            "max_yaw_err_deg": 0.0277,
+            "max_speed_err_mps": 1.6914,
+            "final_pos_err_m": 0.3557,
+            "ticks_within_tol": 351,
+            "frac_ticks_within_tol": 0.9723
+          }
+        }
+      },
+      "fixture_events": "PASS",
+      "event_details": {
+        "lead_brake_trigger": {
+          "reference_tick": 85,
+          "candidate_tick": 85,
+          "delta_ticks": 0,
+          "verdict": "PASS"
+        }
+      },
+      "event_tolerance_ticks": 2,
+      "collision_mechanism": "UNRESOLVED",
+      "collision_timing": "UNRESOLVED",
+      "observed_collision_episodes": [
+        [],
+        []
+      ],
+      "evidence_status": [
+        "INCONCLUSIVE",
+        "INCONCLUSIVE"
+      ]
+    },
+    {
+      "repeat": 2,
+      "run": "repeat_02",
+      "worker_log": "repeat_02.log",
+      "artifacts_sha256": {
+        "lead_brake_report.json": "194b10f8967834ea525064679b949c7e653b9da752e9306048465f00fae5f2a1",
+        "interaction_evidence.json": "c9479fae718eb65fd2f963ce2e7096e5723583b22f3b264c52d0e7ddceb57954",
+        "chase.mp4": "e5d7fa255d87afd8b406a1cae5815daddccd41a5a29aedbf8ad018b48dbd37c9",
+        "chase_metrics.mp4": "d45c9279634407cb977835c3f3b8b64440d1f7d1b20ab3fda032e9a3bc14c3c8"
+      },
+      "strict_trace": "PASS",
+      "overlap_only": false,
+      "reference_snapshots": 361,
+      "candidate_snapshots": 361,
+      "terminal_ticks": [
+        360,
+        360
+      ],
+      "roles": {
+        "ego": {
+          "verdict": "PASS",
+          "valid": true,
+          "alignment": "simulation_time",
+          "tolerances": {
+            "pos_tol_m": 0.5,
+            "yaw_tol_deg": 5.0,
+            "speed_tol_mps": 0.5,
+            "final_pos_tol_m": 1.0
+          },
+          "metrics": {
+            "n_compared": 361,
+            "warmup_skipped": 0,
+            "max_pos_err_m": 0.0096,
+            "mean_pos_err_m": 0.0013,
+            "max_yaw_err_deg": 0.0339,
+            "max_speed_err_mps": 0.1237,
+            "final_pos_err_m": 0.0024,
+            "ticks_within_tol": 361,
+            "frac_ticks_within_tol": 1.0
+          }
+        },
+        "lead_0": {
+          "verdict": "PASS",
+          "valid": true,
+          "alignment": "simulation_time",
+          "tolerances": {
+            "pos_tol_m": 0.5,
+            "yaw_tol_deg": 5.0,
+            "speed_tol_mps": 0.5,
+            "final_pos_tol_m": 1.0
+          },
+          "metrics": {
+            "n_compared": 361,
+            "warmup_skipped": 0,
+            "max_pos_err_m": 0.0,
+            "mean_pos_err_m": 0.0,
+            "max_yaw_err_deg": 0.0,
+            "max_speed_err_mps": 0.0,
+            "final_pos_err_m": 0.0,
+            "ticks_within_tol": 361,
+            "frac_ticks_within_tol": 1.0
+          }
+        }
+      },
+      "fixture_events": "PASS",
+      "event_details": {
+        "lead_brake_trigger": {
+          "reference_tick": 85,
+          "candidate_tick": 85,
+          "delta_ticks": 0,
+          "verdict": "PASS"
+        }
+      },
+      "event_tolerance_ticks": 2,
+      "collision_mechanism": "UNRESOLVED",
+      "collision_timing": "UNRESOLVED",
+      "observed_collision_episodes": [
+        [],
+        []
+      ],
+      "evidence_status": [
+        "INCONCLUSIVE",
+        "INCONCLUSIVE"
+      ]
+    },
+    {
+      "repeat": 3,
+      "run": "repeat_03",
+      "worker_log": "repeat_03.log",
+      "artifacts_sha256": {
+        "lead_brake_report.json": "29733153f7707db6f9bb9a6c61b40394ee602f3aed7b7d3de1acd2b5f8917807",
+        "interaction_evidence.json": "dba2616a67dc4fc4e2aff5ac602e7915c4a49347b782e4255a1dda2e457e2fa0",
+        "chase.mp4": "5b83c3c3f2edd8997d6f8d9f69f989f99ed49f8c5202f0ba35ca69963d3e734b",
+        "chase_metrics.mp4": "75edaea2974210924bd9096ce4cd7ee933cfcfe635dbfaaf4f402bce83e4b3cf"
+      },
+      "strict_trace": "FAIL",
+      "overlap_only": false,
+      "reference_snapshots": 361,
+      "candidate_snapshots": 361,
+      "terminal_ticks": [
+        360,
+        360
+      ],
+      "roles": {
+        "ego": {
+          "verdict": "FAIL",
+          "valid": true,
+          "alignment": "simulation_time",
+          "tolerances": {
+            "pos_tol_m": 0.5,
+            "yaw_tol_deg": 5.0,
+            "speed_tol_mps": 0.5,
+            "final_pos_tol_m": 1.0
+          },
+          "metrics": {
+            "n_compared": 361,
+            "warmup_skipped": 0,
+            "max_pos_err_m": 0.4745,
+            "mean_pos_err_m": 0.2427,
+            "max_yaw_err_deg": 0.9145,
+            "max_speed_err_mps": 1.7982,
+            "final_pos_err_m": 0.2788,
+            "ticks_within_tol": 333,
+            "frac_ticks_within_tol": 0.9224
+          }
+        },
+        "lead_0": {
+          "verdict": "FAIL",
+          "valid": true,
+          "alignment": "simulation_time",
+          "tolerances": {
+            "pos_tol_m": 0.5,
+            "yaw_tol_deg": 5.0,
+            "speed_tol_mps": 0.5,
+            "final_pos_tol_m": 1.0
+          },
+          "metrics": {
+            "n_compared": 361,
+            "warmup_skipped": 0,
+            "max_pos_err_m": 0.2865,
+            "mean_pos_err_m": 0.22,
+            "max_yaw_err_deg": 0.0523,
+            "max_speed_err_mps": 1.2471,
+            "final_pos_err_m": 0.2865,
+            "ticks_within_tol": 355,
+            "frac_ticks_within_tol": 0.9834
+          }
+        }
+      },
+      "fixture_events": "PASS",
+      "event_details": {
+        "lead_brake_trigger": {
+          "reference_tick": 85,
+          "candidate_tick": 85,
+          "delta_ticks": 0,
+          "verdict": "PASS"
+        }
+      },
+      "event_tolerance_ticks": 2,
+      "collision_mechanism": "UNRESOLVED",
+      "collision_timing": "UNRESOLVED",
+      "observed_collision_episodes": [
+        [],
+        []
+      ],
+      "evidence_status": [
+        "INCONCLUSIVE",
+        "INCONCLUSIVE"
+      ]
+    },
+    {
+      "repeat": 4,
+      "run": "repeat_04",
+      "worker_log": "repeat_04.log",
+      "artifacts_sha256": {
+        "lead_brake_report.json": "791bb9577d75a598943447cccb9ae952291b77cd53a16d296c5f75030b036860",
+        "interaction_evidence.json": "4ab8514aec4b621fa0aec626404b5248649f6a22d2bfad7511f8d685558dc73e",
+        "chase.mp4": "02da72c4cf5bc18d1d6b44422c328821e8332e29b4a25484ab35ecb6624818df",
+        "chase_metrics.mp4": "7cc8cab56e7f5110953436e623d95c202a4b2971454b27ca38dcdb8d4dd5a4ea"
+      },
+      "strict_trace": "PASS",
+      "overlap_only": false,
+      "reference_snapshots": 361,
+      "candidate_snapshots": 361,
+      "terminal_ticks": [
+        360,
+        360
+      ],
+      "roles": {
+        "ego": {
+          "verdict": "PASS",
+          "valid": true,
+          "alignment": "simulation_time",
+          "tolerances": {
+            "pos_tol_m": 0.5,
+            "yaw_tol_deg": 5.0,
+            "speed_tol_mps": 0.5,
+            "final_pos_tol_m": 1.0
+          },
+          "metrics": {
+            "n_compared": 361,
+            "warmup_skipped": 0,
+            "max_pos_err_m": 0.0096,
+            "mean_pos_err_m": 0.0013,
+            "max_yaw_err_deg": 0.0339,
+            "max_speed_err_mps": 0.1237,
+            "final_pos_err_m": 0.0024,
+            "ticks_within_tol": 361,
+            "frac_ticks_within_tol": 1.0
+          }
+        },
+        "lead_0": {
+          "verdict": "PASS",
+          "valid": true,
+          "alignment": "simulation_time",
+          "tolerances": {
+            "pos_tol_m": 0.5,
+            "yaw_tol_deg": 5.0,
+            "speed_tol_mps": 0.5,
+            "final_pos_tol_m": 1.0
+          },
+          "metrics": {
+            "n_compared": 361,
+            "warmup_skipped": 0,
+            "max_pos_err_m": 0.0,
+            "mean_pos_err_m": 0.0,
+            "max_yaw_err_deg": 0.0,
+            "max_speed_err_mps": 0.0,
+            "final_pos_err_m": 0.0,
+            "ticks_within_tol": 361,
+            "frac_ticks_within_tol": 1.0
+          }
+        }
+      },
+      "fixture_events": "PASS",
+      "event_details": {
+        "lead_brake_trigger": {
+          "reference_tick": 85,
+          "candidate_tick": 85,
+          "delta_ticks": 0,
+          "verdict": "PASS"
+        }
+      },
+      "event_tolerance_ticks": 2,
+      "collision_mechanism": "UNRESOLVED",
+      "collision_timing": "UNRESOLVED",
+      "observed_collision_episodes": [
+        [],
+        []
+      ],
+      "evidence_status": [
+        "INCONCLUSIVE",
+        "INCONCLUSIVE"
+      ]
+    },
+    {
+      "repeat": 5,
+      "run": "repeat_05",
+      "worker_log": "repeat_05.log",
+      "artifacts_sha256": {
+        "lead_brake_report.json": "202c7c8438fd50a006c5af753e68c28fffb93fd2645a51f5fcdf7f38f632f320",
+        "interaction_evidence.json": "9f272c677546e397e3bbaa75aecb8caabf829c55052aa91084de9527280a74a7",
+        "chase.mp4": "d71bef547e3042e70e144448bb070277968c4652fb61ba68ec8d7624e3164465",
+        "chase_metrics.mp4": "77f3263f63244899ffe972ac1a882f44a4656ae1bf0dfdb50c1ff23ebd342c17"
+      },
+      "strict_trace": "PASS",
+      "overlap_only": false,
+      "reference_snapshots": 361,
+      "candidate_snapshots": 361,
+      "terminal_ticks": [
+        360,
+        360
+      ],
+      "roles": {
+        "ego": {
+          "verdict": "PASS",
+          "valid": true,
+          "alignment": "simulation_time",
+          "tolerances": {
+            "pos_tol_m": 0.5,
+            "yaw_tol_deg": 5.0,
+            "speed_tol_mps": 0.5,
+            "final_pos_tol_m": 1.0
+          },
+          "metrics": {
+            "n_compared": 361,
+            "warmup_skipped": 0,
+            "max_pos_err_m": 0.0096,
+            "mean_pos_err_m": 0.0013,
+            "max_yaw_err_deg": 0.0339,
+            "max_speed_err_mps": 0.1237,
+            "final_pos_err_m": 0.0024,
+            "ticks_within_tol": 361,
+            "frac_ticks_within_tol": 1.0
+          }
+        },
+        "lead_0": {
+          "verdict": "PASS",
+          "valid": true,
+          "alignment": "simulation_time",
+          "tolerances": {
+            "pos_tol_m": 0.5,
+            "yaw_tol_deg": 5.0,
+            "speed_tol_mps": 0.5,
+            "final_pos_tol_m": 1.0
+          },
+          "metrics": {
+            "n_compared": 361,
+            "warmup_skipped": 0,
+            "max_pos_err_m": 0.0,
+            "mean_pos_err_m": 0.0,
+            "max_yaw_err_deg": 0.0,
+            "max_speed_err_mps": 0.0,
+            "final_pos_err_m": 0.0,
+            "ticks_within_tol": 361,
+            "frac_ticks_within_tol": 1.0
+          }
+        }
+      },
+      "fixture_events": "PASS",
+      "event_details": {
+        "lead_brake_trigger": {
+          "reference_tick": 85,
+          "candidate_tick": 85,
+          "delta_ticks": 0,
+          "verdict": "PASS"
+        }
+      },
+      "event_tolerance_ticks": 2,
+      "collision_mechanism": "UNRESOLVED",
+      "collision_timing": "UNRESOLVED",
+      "observed_collision_episodes": [
+        [],
+        []
+      ],
+      "evidence_status": [
+        "INCONCLUSIVE",
+        "INCONCLUSIVE"
+      ]
+    }
+  ],
+  "rerun_runner_sha256": "b74db2a056cf3e6f27e1cb7e77e1a51a3bf0f48530cb8d2f0c949b4f6adfcb1f"
+}

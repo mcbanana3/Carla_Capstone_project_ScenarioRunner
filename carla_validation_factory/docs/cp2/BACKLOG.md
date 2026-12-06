@@ -78,10 +78,12 @@ The [manual run procedure](PHASE11.md) covers the live smoke check, video eviden
 
 | Done | ID | Priority | Task | Depends on | Acceptance evidence |
 | --- | --- | --- | --- | --- | --- |
-| [ ] | CP2-31 | P1 | Implement required-role multi-actor trace comparison | CP2-06, CP2-13 | Ego and adversary states checked; event timing reported; unequal terminal lengths cannot become strict full-trace PASS |
-| [ ] | CP2-32 | P1 | Implement saved-case re-execution and confirmation | CP2-18, CP2-24, CP2-31 | Generator bypassed; five fresh repetitions; trace, event and mechanism outputs separated; unresolved status supported |
+| [x] | CP2-31 | P1 | Implement required-role multi-actor trace comparison | CP2-06, CP2-13 | Ego and adversary states checked; event timing reported; unequal terminal lengths cannot become strict full-trace PASS |
+| [x] | CP2-32 | P1 | Implement saved-case re-execution and confirmation | CP2-18, CP2-24, CP2-31 | Generator bypassed; five fresh repetitions; trace, event and mechanism outputs separated; unresolved status supported |
 | [ ] | CP2-33 | P1 | Freeze balanced case-selection and control rules | CP2-24, CP2-30 | Seeded selection by family/signature; no preferred repeatability selection; quota shortfalls reported |
-| [ ] | CP2-34 | P1 | Bind confirmation and visual replay artifacts | CP2-32, CP2-33 | Source scenario and execution seed linked; recordings/camera metadata identify exact cases |
+| [x] | CP2-34 | P1 | Bind confirmation and visual replay artifacts | CP2-32, CP2-33 | Source scenario and execution seed linked; recordings/camera metadata identify exact cases |
+
+The engineering checks for CP2-31, CP2-32, and CP2-34 were verified on two saved cases with five repetitions each. CP2-33 and formal E4 confirmation remain open. [Measured results](PHASE12.md#measured-results)
 
 Confirmations measure repeatability of saved inputs. Changing the execution seed is a different robustness question. Preserve discoveries that fail confirmation; those failures are part of the scientific result.
 

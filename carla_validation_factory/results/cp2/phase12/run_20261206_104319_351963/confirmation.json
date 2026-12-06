@@ -1,0 +1,607 @@
+{
+  "family": "crossing_traffic",
+  "source_run": "C:\\Project\\Carla_Capstone_project_ScenarioRunner\\carla_validation_factory\\results\\cp2\\phase11\\engineering_seed42_snapshot\\call_0002\\run",
+  "source_sha256": {
+    "crossing_report.json": "90d0da2db8d93bc1be3692c8932af790d3d15dd41d7050ed8ca1b822c9660616",
+    "crossing_evidence.json": "6fd2e06e3a1e9dc05fc76dee7faddaf58ff03bf7f516801db4d5c81470af9318",
+    "chase.mp4": "f3c0a01101930530c537a2a51b18df3edebe2d39d849b627774bdf6519e8ff17",
+    "chase_metrics.mp4": "53b52612d229c842d2f17ee4207b09d6526efc2a93a9327ec02d5d56da3290f2"
+  },
+  "case": {
+    "candidate_index": 1,
+    "variant": "nominal",
+    "junction_id": 26,
+    "survey_sha256": "e0c8c19c3d0d8aba919359b9cf1774a2166df4e6102f1698fb59a280c58497b3",
+    "conflict": {
+      "x_m": 336.81255188139176,
+      "y_m": 2.054675672489676,
+      "axis_angle_deg": 75.4781013913451,
+      "distance_into_junction_paths_m": [
+        9.21197038837193,
+        12.699949545420383
+      ],
+      "zone_radius_m": 2.0
+    },
+    "signal_policy": "Both scripted agents ignore traffic lights for the controlled fixture",
+    "crossing_release_tick": 80,
+    "route_waypoint_adjustments": {
+      "ego_route": [],
+      "crossing_route": [
+        {
+          "index": 33,
+          "method": "nearby_s",
+          "surveyed_s_m": 18.718856189075513,
+          "resolved_s_m": 18.71785545349121
+        }
+      ]
+    },
+    "setup": {
+      "map": "Carla/Maps/Town01",
+      "opendrive_sha256": "97a7f6ac67812567e5c8ee0599cd823b23f80f30f3f97c502212e38b72e2b709",
+      "fixed_delta_seconds": 0.05,
+      "max_substep_delta_time": 0.01,
+      "max_substeps": 10,
+      "execution_seed": 3815660008,
+      "seeds": {
+        "python": 1128096811,
+        "numpy": 1207325439,
+        "scenario": 3455999706,
+        "controller": 2563018485,
+        "traffic_manager": 2731635329
+      }
+    },
+    "controller_vehicle_source": "Same-tick snapshots and cached bounding boxes for the closed fixture fleet",
+    "route_sha256": null,
+    "planned_ticks": 360,
+    "record_video": true
+  },
+  "requested_repeats": 5,
+  "repetitions": [
+    {
+      "repeat": 1,
+      "run": "repeat_01",
+      "worker_log": "repeat_01.log",
+      "artifacts_sha256": {
+        "crossing_report.json": "3e7612b4d640e3fee65243a65b830e455e34acb5b00b80bb13951bd6c0a50b43",
+        "crossing_evidence.json": "2380a6d7b2a5cecf3fc3604adf92fbdbdf7ea9e19fd0d36c39ea6ba604c98f21",
+        "chase.mp4": "a2995603e370b517b42003c026326b0e44a6bce4869ca75a0ac8f50c31ce66c6",
+        "chase_metrics.mp4": "1c7c53bd82d1f6d37357084f307ebcc0fa962e1c11a6f2d5fce5b48244319051"
+      },
+      "strict_trace": "PASS",
+      "overlap_only": false,
+      "reference_snapshots": 361,
+      "candidate_snapshots": 361,
+      "terminal_ticks": [
+        360,
+        360
+      ],
+      "roles": {
+        "ego": {
+          "verdict": "PASS",
+          "valid": true,
+          "alignment": "simulation_time",
+          "tolerances": {
+            "pos_tol_m": 0.5,
+            "yaw_tol_deg": 5.0,
+            "speed_tol_mps": 0.5,
+            "final_pos_tol_m": 1.0
+          },
+          "metrics": {
+            "n_compared": 361,
+            "warmup_skipped": 0,
+            "max_pos_err_m": 0.0264,
+            "mean_pos_err_m": 0.0106,
+            "max_yaw_err_deg": 0.9531,
+            "max_speed_err_mps": 0.0656,
+            "final_pos_err_m": 0.0137,
+            "ticks_within_tol": 361,
+            "frac_ticks_within_tol": 1.0
+          }
+        },
+        "crossing_0": {
+          "verdict": "PASS",
+          "valid": true,
+          "alignment": "simulation_time",
+          "tolerances": {
+            "pos_tol_m": 0.5,
+            "yaw_tol_deg": 5.0,
+            "speed_tol_mps": 0.5,
+            "final_pos_tol_m": 1.0
+          },
+          "metrics": {
+            "n_compared": 361,
+            "warmup_skipped": 0,
+            "max_pos_err_m": 0.0,
+            "mean_pos_err_m": 0.0,
+            "max_yaw_err_deg": 0.0,
+            "max_speed_err_mps": 0.0,
+            "final_pos_err_m": 0.0,
+            "ticks_within_tol": 361,
+            "frac_ticks_within_tol": 1.0
+          }
+        }
+      },
+      "fixture_events": "PASS",
+      "event_details": {
+        "crossing_0_arrival": {
+          "reference_tick": 210,
+          "candidate_tick": 210,
+          "delta_ticks": 0,
+          "verdict": "PASS"
+        },
+        "crossing_0_last_occupied": {
+          "reference_tick": 230,
+          "candidate_tick": 230,
+          "delta_ticks": 0,
+          "verdict": "PASS"
+        },
+        "crossing_release": {
+          "reference_tick": 80,
+          "candidate_tick": 80,
+          "delta_ticks": 0,
+          "verdict": "PASS"
+        },
+        "ego_arrival": {
+          "reference_tick": 122,
+          "candidate_tick": 122,
+          "delta_ticks": 0,
+          "verdict": "PASS"
+        },
+        "ego_last_occupied": {
+          "reference_tick": 142,
+          "candidate_tick": 142,
+          "delta_ticks": 0,
+          "verdict": "PASS"
+        }
+      },
+      "event_tolerance_ticks": 2,
+      "collision_mechanism": "UNRESOLVED",
+      "collision_timing": "UNRESOLVED",
+      "observed_collision_episodes": [
+        [],
+        []
+      ],
+      "evidence_status": [
+        "INCONCLUSIVE",
+        "INCONCLUSIVE"
+      ]
+    },
+    {
+      "repeat": 2,
+      "run": "repeat_02",
+      "worker_log": "repeat_02.log",
+      "artifacts_sha256": {
+        "crossing_report.json": "4c26ae65a9b184339fdac318238d9f9f4c6a64f929ba61d4d7c25c27db4e8cf4",
+        "crossing_evidence.json": "7853de2f1d37198aad7fa4a18563db61ad32023f43c386539aa3d60afbe6b285",
+        "chase.mp4": "db5769282f0149c265124253aa08bd4e70625f34070b5d9fd6f3d210b7fbe6b2",
+        "chase_metrics.mp4": "c240521ebc4014987c3ea624729788d50ae56258db483055614cb2a67c1e660d"
+      },
+      "strict_trace": "PASS",
+      "overlap_only": false,
+      "reference_snapshots": 361,
+      "candidate_snapshots": 361,
+      "terminal_ticks": [
+        360,
+        360
+      ],
+      "roles": {
+        "ego": {
+          "verdict": "PASS",
+          "valid": true,
+          "alignment": "simulation_time",
+          "tolerances": {
+            "pos_tol_m": 0.5,
+            "yaw_tol_deg": 5.0,
+            "speed_tol_mps": 0.5,
+            "final_pos_tol_m": 1.0
+          },
+          "metrics": {
+            "n_compared": 361,
+            "warmup_skipped": 0,
+            "max_pos_err_m": 0.0,
+            "mean_pos_err_m": 0.0,
+            "max_yaw_err_deg": 0.0,
+            "max_speed_err_mps": 0.0,
+            "final_pos_err_m": 0.0,
+            "ticks_within_tol": 361,
+            "frac_ticks_within_tol": 1.0
+          }
+        },
+        "crossing_0": {
+          "verdict": "PASS",
+          "valid": true,
+          "alignment": "simulation_time",
+          "tolerances": {
+            "pos_tol_m": 0.5,
+            "yaw_tol_deg": 5.0,
+            "speed_tol_mps": 0.5,
+            "final_pos_tol_m": 1.0
+          },
+          "metrics": {
+            "n_compared": 361,
+            "warmup_skipped": 0,
+            "max_pos_err_m": 0.0,
+            "mean_pos_err_m": 0.0,
+            "max_yaw_err_deg": 0.0,
+            "max_speed_err_mps": 0.0,
+            "final_pos_err_m": 0.0,
+            "ticks_within_tol": 361,
+            "frac_ticks_within_tol": 1.0
+          }
+        }
+      },
+      "fixture_events": "PASS",
+      "event_details": {
+        "crossing_0_arrival": {
+          "reference_tick": 210,
+          "candidate_tick": 210,
+          "delta_ticks": 0,
+          "verdict": "PASS"
+        },
+        "crossing_0_last_occupied": {
+          "reference_tick": 230,
+          "candidate_tick": 230,
+          "delta_ticks": 0,
+          "verdict": "PASS"
+        },
+        "crossing_release": {
+          "reference_tick": 80,
+          "candidate_tick": 80,
+          "delta_ticks": 0,
+          "verdict": "PASS"
+        },
+        "ego_arrival": {
+          "reference_tick": 122,
+          "candidate_tick": 122,
+          "delta_ticks": 0,
+          "verdict": "PASS"
+        },
+        "ego_last_occupied": {
+          "reference_tick": 142,
+          "candidate_tick": 142,
+          "delta_ticks": 0,
+          "verdict": "PASS"
+        }
+      },
+      "event_tolerance_ticks": 2,
+      "collision_mechanism": "UNRESOLVED",
+      "collision_timing": "UNRESOLVED",
+      "observed_collision_episodes": [
+        [],
+        []
+      ],
+      "evidence_status": [
+        "INCONCLUSIVE",
+        "INCONCLUSIVE"
+      ]
+    },
+    {
+      "repeat": 3,
+      "run": "repeat_03",
+      "worker_log": "repeat_03.log",
+      "artifacts_sha256": {
+        "crossing_report.json": "800734599aebda1faecc62b3fb198eb7f55e4876526b282bdf6641cc032dac66",
+        "crossing_evidence.json": "99a1869050a78b15641691a2d25d56f0846266dadb54b47bbfad278b36b46332",
+        "chase.mp4": "47147d5c95ae8b6a80cde55b189202645b911e21464ea07972586c5adfd78d25",
+        "chase_metrics.mp4": "cb06a0ec8b1df416a2b6e3ef5d847c94e5980a07eee0c75fb2363d62d4aff8ea"
+      },
+      "strict_trace": "PASS",
+      "overlap_only": false,
+      "reference_snapshots": 361,
+      "candidate_snapshots": 361,
+      "terminal_ticks": [
+        360,
+        360
+      ],
+      "roles": {
+        "ego": {
+          "verdict": "PASS",
+          "valid": true,
+          "alignment": "simulation_time",
+          "tolerances": {
+            "pos_tol_m": 0.5,
+            "yaw_tol_deg": 5.0,
+            "speed_tol_mps": 0.5,
+            "final_pos_tol_m": 1.0
+          },
+          "metrics": {
+            "n_compared": 361,
+            "warmup_skipped": 0,
+            "max_pos_err_m": 0.0121,
+            "mean_pos_err_m": 0.0071,
+            "max_yaw_err_deg": 0.1793,
+            "max_speed_err_mps": 0.0732,
+            "final_pos_err_m": 0.0063,
+            "ticks_within_tol": 361,
+            "frac_ticks_within_tol": 1.0
+          }
+        },
+        "crossing_0": {
+          "verdict": "PASS",
+          "valid": true,
+          "alignment": "simulation_time",
+          "tolerances": {
+            "pos_tol_m": 0.5,
+            "yaw_tol_deg": 5.0,
+            "speed_tol_mps": 0.5,
+            "final_pos_tol_m": 1.0
+          },
+          "metrics": {
+            "n_compared": 361,
+            "warmup_skipped": 0,
+            "max_pos_err_m": 0.0046,
+            "mean_pos_err_m": 0.0014,
+            "max_yaw_err_deg": 0.0208,
+            "max_speed_err_mps": 0.0187,
+            "final_pos_err_m": 0.0005,
+            "ticks_within_tol": 361,
+            "frac_ticks_within_tol": 1.0
+          }
+        }
+      },
+      "fixture_events": "PASS",
+      "event_details": {
+        "crossing_0_arrival": {
+          "reference_tick": 210,
+          "candidate_tick": 210,
+          "delta_ticks": 0,
+          "verdict": "PASS"
+        },
+        "crossing_0_last_occupied": {
+          "reference_tick": 230,
+          "candidate_tick": 230,
+          "delta_ticks": 0,
+          "verdict": "PASS"
+        },
+        "crossing_release": {
+          "reference_tick": 80,
+          "candidate_tick": 80,
+          "delta_ticks": 0,
+          "verdict": "PASS"
+        },
+        "ego_arrival": {
+          "reference_tick": 122,
+          "candidate_tick": 122,
+          "delta_ticks": 0,
+          "verdict": "PASS"
+        },
+        "ego_last_occupied": {
+          "reference_tick": 142,
+          "candidate_tick": 142,
+          "delta_ticks": 0,
+          "verdict": "PASS"
+        }
+      },
+      "event_tolerance_ticks": 2,
+      "collision_mechanism": "UNRESOLVED",
+      "collision_timing": "UNRESOLVED",
+      "observed_collision_episodes": [
+        [],
+        []
+      ],
+      "evidence_status": [
+        "INCONCLUSIVE",
+        "INCONCLUSIVE"
+      ]
+    },
+    {
+      "repeat": 4,
+      "run": "repeat_04",
+      "worker_log": "repeat_04.log",
+      "artifacts_sha256": {
+        "crossing_report.json": "ca64e6b6a2bc96a71576d9558eb16efa1b075cc3cb89d3fbfa5b305eaff9b0ec",
+        "crossing_evidence.json": "472788a5468af6b9cf50ff4df861b3ef5f72e4a3a95e3cc054e88fa13cfd28a4",
+        "chase.mp4": "69c6499b5e55d35eaf53c430d887ae2bc1ca12a8331daf0cd8243be34821a198",
+        "chase_metrics.mp4": "0a3b6efa312e09217a9d6271f3faab3343a371d71a26de2479be6512cdf6e54f"
+      },
+      "strict_trace": "FAIL",
+      "overlap_only": false,
+      "reference_snapshots": 361,
+      "candidate_snapshots": 361,
+      "terminal_ticks": [
+        360,
+        360
+      ],
+      "roles": {
+        "ego": {
+          "verdict": "FAIL",
+          "valid": true,
+          "alignment": "simulation_time",
+          "tolerances": {
+            "pos_tol_m": 0.5,
+            "yaw_tol_deg": 5.0,
+            "speed_tol_mps": 0.5,
+            "final_pos_tol_m": 1.0
+          },
+          "metrics": {
+            "n_compared": 361,
+            "warmup_skipped": 0,
+            "max_pos_err_m": 0.549,
+            "mean_pos_err_m": 0.1976,
+            "max_yaw_err_deg": 1.1609,
+            "max_speed_err_mps": 1.8292,
+            "final_pos_err_m": 0.549,
+            "ticks_within_tol": 242,
+            "frac_ticks_within_tol": 0.6704
+          }
+        },
+        "crossing_0": {
+          "verdict": "PASS",
+          "valid": true,
+          "alignment": "simulation_time",
+          "tolerances": {
+            "pos_tol_m": 0.5,
+            "yaw_tol_deg": 5.0,
+            "speed_tol_mps": 0.5,
+            "final_pos_tol_m": 1.0
+          },
+          "metrics": {
+            "n_compared": 361,
+            "warmup_skipped": 0,
+            "max_pos_err_m": 0.0046,
+            "mean_pos_err_m": 0.0012,
+            "max_yaw_err_deg": 0.0208,
+            "max_speed_err_mps": 0.0187,
+            "final_pos_err_m": 0.0001,
+            "ticks_within_tol": 361,
+            "frac_ticks_within_tol": 1.0
+          }
+        }
+      },
+      "fixture_events": "PASS",
+      "event_details": {
+        "crossing_0_arrival": {
+          "reference_tick": 210,
+          "candidate_tick": 210,
+          "delta_ticks": 0,
+          "verdict": "PASS"
+        },
+        "crossing_0_last_occupied": {
+          "reference_tick": 230,
+          "candidate_tick": 230,
+          "delta_ticks": 0,
+          "verdict": "PASS"
+        },
+        "crossing_release": {
+          "reference_tick": 80,
+          "candidate_tick": 80,
+          "delta_ticks": 0,
+          "verdict": "PASS"
+        },
+        "ego_arrival": {
+          "reference_tick": 122,
+          "candidate_tick": 122,
+          "delta_ticks": 0,
+          "verdict": "PASS"
+        },
+        "ego_last_occupied": {
+          "reference_tick": 142,
+          "candidate_tick": 142,
+          "delta_ticks": 0,
+          "verdict": "PASS"
+        }
+      },
+      "event_tolerance_ticks": 2,
+      "collision_mechanism": "UNRESOLVED",
+      "collision_timing": "UNRESOLVED",
+      "observed_collision_episodes": [
+        [],
+        []
+      ],
+      "evidence_status": [
+        "INCONCLUSIVE",
+        "INCONCLUSIVE"
+      ]
+    },
+    {
+      "repeat": 5,
+      "run": "repeat_05",
+      "worker_log": "repeat_05.log",
+      "artifacts_sha256": {
+        "crossing_report.json": "48c3e19af3ae3494ce0c81636058a022ecac2dacca48ff074c0805939d9e5e97",
+        "crossing_evidence.json": "a0a813ce9fba4b4412439996683bf32424c89739e27d69c975b4220e61fb259e",
+        "chase.mp4": "848b86583ab3e503cee19a09616432075e9b8eab5b5056d01793b94d0a4b66e5",
+        "chase_metrics.mp4": "37448518264329f8d8da61f2c29138e0f331e81a9563d8554b55475facf10996"
+      },
+      "strict_trace": "FAIL",
+      "overlap_only": false,
+      "reference_snapshots": 361,
+      "candidate_snapshots": 361,
+      "terminal_ticks": [
+        360,
+        360
+      ],
+      "roles": {
+        "ego": {
+          "verdict": "FAIL",
+          "valid": true,
+          "alignment": "simulation_time",
+          "tolerances": {
+            "pos_tol_m": 0.5,
+            "yaw_tol_deg": 5.0,
+            "speed_tol_mps": 0.5,
+            "final_pos_tol_m": 1.0
+          },
+          "metrics": {
+            "n_compared": 361,
+            "warmup_skipped": 0,
+            "max_pos_err_m": 0.549,
+            "mean_pos_err_m": 0.1976,
+            "max_yaw_err_deg": 1.1609,
+            "max_speed_err_mps": 1.8292,
+            "final_pos_err_m": 0.549,
+            "ticks_within_tol": 242,
+            "frac_ticks_within_tol": 0.6704
+          }
+        },
+        "crossing_0": {
+          "verdict": "PASS",
+          "valid": true,
+          "alignment": "simulation_time",
+          "tolerances": {
+            "pos_tol_m": 0.5,
+            "yaw_tol_deg": 5.0,
+            "speed_tol_mps": 0.5,
+            "final_pos_tol_m": 1.0
+          },
+          "metrics": {
+            "n_compared": 361,
+            "warmup_skipped": 0,
+            "max_pos_err_m": 0.0046,
+            "mean_pos_err_m": 0.0012,
+            "max_yaw_err_deg": 0.0208,
+            "max_speed_err_mps": 0.0187,
+            "final_pos_err_m": 0.0001,
+            "ticks_within_tol": 361,
+            "frac_ticks_within_tol": 1.0
+          }
+        }
+      },
+      "fixture_events": "PASS",
+      "event_details": {
+        "crossing_0_arrival": {
+          "reference_tick": 210,
+          "candidate_tick": 210,
+          "delta_ticks": 0,
+          "verdict": "PASS"
+        },
+        "crossing_0_last_occupied": {
+          "reference_tick": 230,
+          "candidate_tick": 230,
+          "delta_ticks": 0,
+          "verdict": "PASS"
+        },
+        "crossing_release": {
+          "reference_tick": 80,
+          "candidate_tick": 80,
+          "delta_ticks": 0,
+          "verdict": "PASS"
+        },
+        "ego_arrival": {
+          "reference_tick": 122,
+          "candidate_tick": 122,
+          "delta_ticks": 0,
+          "verdict": "PASS"
+        },
+        "ego_last_occupied": {
+          "reference_tick": 142,
+          "candidate_tick": 142,
+          "delta_ticks": 0,
+          "verdict": "PASS"
+        }
+      },
+      "event_tolerance_ticks": 2,
+      "collision_mechanism": "UNRESOLVED",
+      "collision_timing": "UNRESOLVED",
+      "observed_collision_episodes": [
+        [],
+        []
+      ],
+      "evidence_status": [
+        "INCONCLUSIVE",
+        "INCONCLUSIVE"
+      ]
+    }
+  ],
+  "rerun_runner_sha256": "b2cca5fa54ebcead09f36b30559e6171290040b852a9a44dd153976c989b3236"
+}

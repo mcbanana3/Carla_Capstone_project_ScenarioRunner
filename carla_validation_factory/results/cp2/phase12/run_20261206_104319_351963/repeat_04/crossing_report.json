@@ -1,0 +1,85 @@
+{
+  "status": "ENGINEERING_RUN_COMPLETE",
+  "commit": "3e091a8d3b37f6415d17257b368890214bc5a44297bdcda6ed211e6fa7e06cc9",
+  "variant": "nominal",
+  "observations": {
+    "evidence_status": "INCONCLUSIVE",
+    "collision_episodes": [],
+    "minimum_pair_gaps": [
+      {
+        "actor_pair": [
+          "crossing_0",
+          "ego"
+        ],
+        "minimum_gap_m": 29.053066020941777,
+        "world_frame": 26148
+      }
+    ]
+  },
+  "conflict_occupancy": {
+    "ego": {
+      "first_occupancy_s": 6.1000000000000005,
+      "last_occupancy_s": 7.1000000000000005,
+      "occupied_ticks": [
+        122,
+        123,
+        124,
+        125,
+        126,
+        127,
+        128,
+        129,
+        130,
+        131,
+        132,
+        133,
+        134,
+        135,
+        136,
+        137,
+        138,
+        139,
+        140,
+        141,
+        142
+      ]
+    },
+    "crossing_0": {
+      "first_occupancy_s": 10.5,
+      "last_occupancy_s": 11.5,
+      "occupied_ticks": [
+        210,
+        211,
+        212,
+        213,
+        214,
+        215,
+        216,
+        217,
+        218,
+        219,
+        220,
+        221,
+        222,
+        223,
+        224,
+        225,
+        226,
+        227,
+        228,
+        229,
+        230
+      ]
+    }
+  },
+  "both_actors_reached_conflict": true,
+  "arrival_offset_s": 4.3999999999999995,
+  "overlapping_conflict_ticks": [],
+  "overlay": {
+    "file": "chase_metrics.mp4",
+    "sha256": "0a3b6efa312e09217a9d6271f3faab3343a371d71a26de2479be6512cdf6e54f",
+    "matched_measurement_frames": 361
+  },
+  "video_sha256": "69c6499b5e55d35eaf53c430d887ae2bc1ca12a8331daf0cd8243be34821a198",
+  "evidence_sha256": "472788a5468af6b9cf50ff4df861b3ef5f72e4a3a95e3cc054e88fa13cfd28a4"
+}

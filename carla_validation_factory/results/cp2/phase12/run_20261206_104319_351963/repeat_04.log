@@ -1,0 +1,5 @@
+ScenarioManager: Running scenario Town01 crossing
+Annotated crossing video: C:\Project\Carla_Capstone_project_ScenarioRunner\carla_validation_factory\results\cp2\phase12\run_20261206_104319_351963\repeat_04\chase_metrics.mp4
+Crossing report: C:\Project\Carla_Capstone_project_ScenarioRunner\carla_validation_factory\results\cp2\phase12\run_20261206_104319_351963\repeat_04\crossing_report.json
+INFO:  Found the required file in cache!  Carla/Maps/Nav/Town01.bin 
+INFO:  Found the required file in cache!  Carla/Maps/Nav/Town01.bin 
