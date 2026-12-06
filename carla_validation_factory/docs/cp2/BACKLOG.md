@@ -99,6 +99,8 @@ Confirmations measure repeatability of saved inputs. Changing the execution seed
 
 Use a correctness fixture with known irrelevant context to verify the reducer, but keep it separate from discovered-case reduction statistics. Never add arbitrary context to a discovered source simply to improve its reduction percentage.
 
+The offline reducer, predicate, and bundle verifier were exercised on the analytic lead-braking fixture. Live scenario evaluation and evidence binding for discovered failures are pending an eligible E4 source. [Phase 13 engineering results](PHASE13.md)
+
 ## 8 Phase 14 experiments and analysis
 
 | Done | ID | Priority | Task | Depends on | Acceptance evidence |

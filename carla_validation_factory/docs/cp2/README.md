@@ -2,7 +2,7 @@
 
 CP2 turns the CP1 evidence pipeline into a scenario exploration system. It must generate valid interacting traffic scenarios, measure what has been exercised, compare coverage-guided search with random search under the same budget, reproduce its findings, and simplify selected failures without changing what failed.
 
-The implementation and evaluation plan was drafted on 1 December 2026. The reports below record the measured engineering milestones through Phase 12. The E2-E6 protocol describes the remaining research evaluation.
+The implementation and evaluation plan was drafted on 1 December 2026. The reports below record the measured engineering milestones through Phase 13. The E2-E6 protocol describes the remaining research evaluation.
 
 ## Measured phase results
 
@@ -15,6 +15,7 @@ The implementation and evaluation plan was drafted on 1 December 2026. The repor
 | 10 · Coverage pilot | The lead-braking preview observed 19 of 144 declared input pairs and two behavior cells. The crossing variants measured +4.40 s and +1.55 s arrival offsets. [Phase 10 report](../../results/cp2/phase10/Phase_10_Pilot.md) |
 | 11 · Search and campaign management | Ten live campaign runs completed with zero retries. All six labeled collision controls passed. [Phase 11 report](PHASE11.md) |
 | 12 · Saved-case confirmation | Ten live repeats completed. Six passed strict trajectory comparison and all ten matched fixture event timing exactly. Collision agreement remained unresolved. [Phase 12 report](PHASE12.md) |
+| 13 · Counterexample minimization | The offline correctness fixture preserved its target in all five final checks after reducing the horizon from 100 to 38 ticks. Live E5 is pending. [Phase 13 report](PHASE13.md) |
 
 Formal E2 acceptance remains open. The campaign runs earned zero accepted coverage. First- and last-tick callback validation in the campaign runners, the feasible two-family coverage and signature freeze, and the 300-proposal paired pilot remain pending.
 

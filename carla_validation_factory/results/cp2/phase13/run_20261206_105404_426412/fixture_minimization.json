@@ -1,0 +1,1465 @@
+{
+  "schema": "cp2-minimization-v1",
+  "source": {
+    "family": "lead_brake",
+    "execution_seed": 42,
+    "required_actors": [
+      "ego",
+      "lead_0"
+    ],
+    "optional_actors": [
+      "parked_1",
+      "parked_2"
+    ],
+    "optional_events": [
+      "lighting_cue",
+      "merge_cue",
+      "marker_cue"
+    ],
+    "horizon_ticks": 100,
+    "parameters": {
+      "closing_speed_mps": 8.0,
+      "marker_offset_m": 3.0
+    }
+  },
+  "source_observations": [
+    {
+      "evidence_status": "COMPLETE",
+      "events": [
+        {
+          "signature": {
+            "family": "lead_brake",
+            "category": "collision",
+            "roles": [
+              "ego",
+              "lead_0"
+            ],
+            "mechanism": "same-lane rear contact"
+          },
+          "tick": 30
+        }
+      ],
+      "fixture": "analytic"
+    },
+    {
+      "evidence_status": "COMPLETE",
+      "events": [
+        {
+          "signature": {
+            "family": "lead_brake",
+            "category": "collision",
+            "roles": [
+              "ego",
+              "lead_0"
+            ],
+            "mechanism": "same-lane rear contact"
+          },
+          "tick": 30
+        }
+      ],
+      "fixture": "analytic"
+    },
+    {
+      "evidence_status": "COMPLETE",
+      "events": [
+        {
+          "signature": {
+            "family": "lead_brake",
+            "category": "collision",
+            "roles": [
+              "ego",
+              "lead_0"
+            ],
+            "mechanism": "same-lane rear contact"
+          },
+          "tick": 30
+        }
+      ],
+      "fixture": "analytic"
+    },
+    {
+      "evidence_status": "COMPLETE",
+      "events": [
+        {
+          "signature": {
+            "family": "lead_brake",
+            "category": "collision",
+            "roles": [
+              "ego",
+              "lead_0"
+            ],
+            "mechanism": "same-lane rear contact"
+          },
+          "tick": 30
+        }
+      ],
+      "fixture": "analytic"
+    },
+    {
+      "evidence_status": "COMPLETE",
+      "events": [
+        {
+          "signature": {
+            "family": "lead_brake",
+            "category": "collision",
+            "roles": [
+              "ego",
+              "lead_0"
+            ],
+            "mechanism": "same-lane rear contact"
+          },
+          "tick": 30
+        }
+      ],
+      "fixture": "analytic"
+    }
+  ],
+  "target": {
+    "family": "lead_brake",
+    "category": "collision",
+    "roles": [
+      "ego",
+      "lead_0"
+    ],
+    "mechanism": "same-lane rear contact"
+  },
+  "source_complexity": [
+    2,
+    3,
+    100,
+    0.933333333333
+  ],
+  "retained_case": {
+    "family": "lead_brake",
+    "execution_seed": 42,
+    "required_actors": [
+      "ego",
+      "lead_0"
+    ],
+    "optional_actors": [],
+    "optional_events": [
+      "merge_cue"
+    ],
+    "horizon_ticks": 38,
+    "parameters": {
+      "closing_speed_mps": 8.0,
+      "marker_offset_m": 0
+    }
+  },
+  "retained_complexity": [
+    0,
+    1,
+    38,
+    0.333333333333
+  ],
+  "call_budget": 100,
+  "wall_budget_seconds": 300,
+  "buffer_ticks": 8,
+  "minimum_horizon": 20,
+  "domains": {
+    "closing_speed_mps": [
+      4,
+      10,
+      6
+    ],
+    "marker_offset_m": [
+      0,
+      5,
+      0
+    ]
+  },
+  "attempts": [
+    {
+      "case": {
+        "family": "lead_brake",
+        "execution_seed": 42,
+        "required_actors": [
+          "ego",
+          "lead_0"
+        ],
+        "optional_actors": [],
+        "optional_events": [
+          "lighting_cue",
+          "merge_cue",
+          "marker_cue"
+        ],
+        "horizon_ticks": 100,
+        "parameters": {
+          "closing_speed_mps": 8.0,
+          "marker_offset_m": 3.0
+        }
+      },
+      "case_sha256": "bdfcdf42589096b92097880b44200795fe0ff26e7f0d2eb5173bd23b01252801",
+      "operation": "reduce optional_actors",
+      "complexity": [
+        0,
+        3,
+        100,
+        0.933333333333
+      ],
+      "call_ids": [
+        1,
+        2,
+        3
+      ],
+      "cached": false,
+      "final": false,
+      "outcome": "PRESERVED"
+    },
+    {
+      "case": {
+        "family": "lead_brake",
+        "execution_seed": 42,
+        "required_actors": [
+          "ego",
+          "lead_0"
+        ],
+        "optional_actors": [],
+        "optional_events": [],
+        "horizon_ticks": 100,
+        "parameters": {
+          "closing_speed_mps": 8.0,
+          "marker_offset_m": 3.0
+        }
+      },
+      "case_sha256": "238788a970f70f47bcaca57d915e930a3481f69998d456eadde0fa0435173425",
+      "operation": "reduce optional_events",
+      "complexity": [
+        0,
+        0,
+        100,
+        0.933333333333
+      ],
+      "call_ids": [
+        4,
+        5,
+        6
+      ],
+      "cached": false,
+      "final": false,
+      "outcome": "CHANGED"
+    },
+    {
+      "case": {
+        "family": "lead_brake",
+        "execution_seed": 42,
+        "required_actors": [
+          "ego",
+          "lead_0"
+        ],
+        "optional_actors": [],
+        "optional_events": [
+          "lighting_cue",
+          "merge_cue"
+        ],
+        "horizon_ticks": 100,
+        "parameters": {
+          "closing_speed_mps": 8.0,
+          "marker_offset_m": 3.0
+        }
+      },
+      "case_sha256": "311612ba2993b706dd3e09d279cee189541e6546140be0c12d5c7e5b6f48e02d",
+      "operation": "reduce optional_events",
+      "complexity": [
+        0,
+        2,
+        100,
+        0.933333333333
+      ],
+      "call_ids": [
+        7,
+        8,
+        9
+      ],
+      "cached": false,
+      "final": false,
+      "outcome": "PRESERVED"
+    },
+    {
+      "case": {
+        "family": "lead_brake",
+        "execution_seed": 42,
+        "required_actors": [
+          "ego",
+          "lead_0"
+        ],
+        "optional_actors": [],
+        "optional_events": [],
+        "horizon_ticks": 100,
+        "parameters": {
+          "closing_speed_mps": 8.0,
+          "marker_offset_m": 3.0
+        }
+      },
+      "case_sha256": "238788a970f70f47bcaca57d915e930a3481f69998d456eadde0fa0435173425",
+      "operation": "reduce optional_events",
+      "complexity": [
+        0,
+        0,
+        100,
+        0.933333333333
+      ],
+      "call_ids": [
+        4,
+        5,
+        6
+      ],
+      "cached": true,
+      "final": false,
+      "outcome": "CHANGED"
+    },
+    {
+      "case": {
+        "family": "lead_brake",
+        "execution_seed": 42,
+        "required_actors": [
+          "ego",
+          "lead_0"
+        ],
+        "optional_actors": [],
+        "optional_events": [
+          "lighting_cue"
+        ],
+        "horizon_ticks": 100,
+        "parameters": {
+          "closing_speed_mps": 8.0,
+          "marker_offset_m": 3.0
+        }
+      },
+      "case_sha256": "89376bd8e28ffd8a74e0ba22f4f84fb402137461f4e27a7f4ee18d625726f713",
+      "operation": "reduce optional_events",
+      "complexity": [
+        0,
+        1,
+        100,
+        0.933333333333
+      ],
+      "call_ids": [
+        10,
+        11,
+        12
+      ],
+      "cached": false,
+      "final": false,
+      "outcome": "CHANGED"
+    },
+    {
+      "case": {
+        "family": "lead_brake",
+        "execution_seed": 42,
+        "required_actors": [
+          "ego",
+          "lead_0"
+        ],
+        "optional_actors": [],
+        "optional_events": [
+          "merge_cue"
+        ],
+        "horizon_ticks": 100,
+        "parameters": {
+          "closing_speed_mps": 8.0,
+          "marker_offset_m": 3.0
+        }
+      },
+      "case_sha256": "b21023b22c22f30b40652edffb776f27ba9ea322594d081150853b30dee10828",
+      "operation": "reduce optional_events",
+      "complexity": [
+        0,
+        1,
+        100,
+        0.933333333333
+      ],
+      "call_ids": [
+        13,
+        14,
+        15
+      ],
+      "cached": false,
+      "final": false,
+      "outcome": "PRESERVED"
+    },
+    {
+      "case": {
+        "family": "lead_brake",
+        "execution_seed": 42,
+        "required_actors": [
+          "ego",
+          "lead_0"
+        ],
+        "optional_actors": [],
+        "optional_events": [],
+        "horizon_ticks": 100,
+        "parameters": {
+          "closing_speed_mps": 8.0,
+          "marker_offset_m": 3.0
+        }
+      },
+      "case_sha256": "238788a970f70f47bcaca57d915e930a3481f69998d456eadde0fa0435173425",
+      "operation": "reduce optional_events",
+      "complexity": [
+        0,
+        0,
+        100,
+        0.933333333333
+      ],
+      "call_ids": [
+        4,
+        5,
+        6
+      ],
+      "cached": true,
+      "final": false,
+      "outcome": "CHANGED"
+    },
+    {
+      "case": {
+        "family": "lead_brake",
+        "execution_seed": 42,
+        "required_actors": [
+          "ego",
+          "lead_0"
+        ],
+        "optional_actors": [],
+        "optional_events": [],
+        "horizon_ticks": 100,
+        "parameters": {
+          "closing_speed_mps": 8.0,
+          "marker_offset_m": 3.0
+        }
+      },
+      "case_sha256": "238788a970f70f47bcaca57d915e930a3481f69998d456eadde0fa0435173425",
+      "operation": "single removal from optional_events",
+      "complexity": [
+        0,
+        0,
+        100,
+        0.933333333333
+      ],
+      "call_ids": [
+        4,
+        5,
+        6
+      ],
+      "cached": true,
+      "final": false,
+      "outcome": "CHANGED"
+    },
+    {
+      "case": {
+        "family": "lead_brake",
+        "execution_seed": 42,
+        "required_actors": [
+          "ego",
+          "lead_0"
+        ],
+        "optional_actors": [],
+        "optional_events": [
+          "merge_cue"
+        ],
+        "horizon_ticks": 38,
+        "parameters": {
+          "closing_speed_mps": 8.0,
+          "marker_offset_m": 3.0
+        }
+      },
+      "case_sha256": "20a577767ca8010479f4bc92c2bdf0840d8fbb3fda474dc1bed74d7db28b9d9e",
+      "operation": "reduce horizon",
+      "complexity": [
+        0,
+        1,
+        38,
+        0.933333333333
+      ],
+      "call_ids": [
+        16,
+        17,
+        18
+      ],
+      "cached": false,
+      "final": false,
+      "outcome": "PRESERVED"
+    },
+    {
+      "case": {
+        "family": "lead_brake",
+        "execution_seed": 42,
+        "required_actors": [
+          "ego",
+          "lead_0"
+        ],
+        "optional_actors": [],
+        "optional_events": [
+          "merge_cue"
+        ],
+        "horizon_ticks": 38,
+        "parameters": {
+          "closing_speed_mps": 6,
+          "marker_offset_m": 3.0
+        }
+      },
+      "case_sha256": "06fbd7c6cc2a4eb419bef386f9da0ff171da720d8e120be81688416d9d3b7dc6",
+      "operation": "simplify closing_speed_mps",
+      "complexity": [
+        0,
+        1,
+        38,
+        0.6
+      ],
+      "call_ids": [
+        19,
+        20,
+        21
+      ],
+      "cached": false,
+      "final": false,
+      "outcome": "CHANGED"
+    },
+    {
+      "case": {
+        "family": "lead_brake",
+        "execution_seed": 42,
+        "required_actors": [
+          "ego",
+          "lead_0"
+        ],
+        "optional_actors": [],
+        "optional_events": [
+          "merge_cue"
+        ],
+        "horizon_ticks": 38,
+        "parameters": {
+          "closing_speed_mps": 7.0,
+          "marker_offset_m": 3.0
+        }
+      },
+      "case_sha256": "e37c206dd63d867e7d3d97260467484b3ad1fda664dee506dbc88ea631e97678",
+      "operation": "simplify closing_speed_mps",
+      "complexity": [
+        0,
+        1,
+        38,
+        0.766666666667
+      ],
+      "call_ids": [
+        22,
+        23,
+        24
+      ],
+      "cached": false,
+      "final": false,
+      "outcome": "CHANGED"
+    },
+    {
+      "case": {
+        "family": "lead_brake",
+        "execution_seed": 42,
+        "required_actors": [
+          "ego",
+          "lead_0"
+        ],
+        "optional_actors": [],
+        "optional_events": [
+          "merge_cue"
+        ],
+        "horizon_ticks": 38,
+        "parameters": {
+          "closing_speed_mps": 8.0,
+          "marker_offset_m": 0
+        }
+      },
+      "case_sha256": "9fe6f5f0bee3f3adb77a532fceb54aef62055e908aee3b7be0d2084fac23f568",
+      "operation": "simplify marker_offset_m",
+      "complexity": [
+        0,
+        1,
+        38,
+        0.333333333333
+      ],
+      "call_ids": [
+        25,
+        26,
+        27
+      ],
+      "cached": false,
+      "final": false,
+      "outcome": "PRESERVED"
+    },
+    {
+      "case": {
+        "family": "lead_brake",
+        "execution_seed": 42,
+        "required_actors": [
+          "ego",
+          "lead_0"
+        ],
+        "optional_actors": [],
+        "optional_events": [],
+        "horizon_ticks": 38,
+        "parameters": {
+          "closing_speed_mps": 8.0,
+          "marker_offset_m": 0
+        }
+      },
+      "case_sha256": "7f5cba0315260258b85897d815403c348fc5d8a1db144a2861fe2b2026b3366b",
+      "operation": "final single removal from optional_events",
+      "complexity": [
+        0,
+        0,
+        38,
+        0.333333333333
+      ],
+      "call_ids": [
+        28,
+        29,
+        30
+      ],
+      "cached": false,
+      "final": false,
+      "outcome": "CHANGED"
+    },
+    {
+      "case": {
+        "family": "lead_brake",
+        "execution_seed": 42,
+        "required_actors": [
+          "ego",
+          "lead_0"
+        ],
+        "optional_actors": [],
+        "optional_events": [
+          "merge_cue"
+        ],
+        "horizon_ticks": 38,
+        "parameters": {
+          "closing_speed_mps": 8.0,
+          "marker_offset_m": 0
+        }
+      },
+      "case_sha256": "9fe6f5f0bee3f3adb77a532fceb54aef62055e908aee3b7be0d2084fac23f568",
+      "operation": "fresh final confirmation",
+      "complexity": [
+        0,
+        1,
+        38,
+        0.333333333333
+      ],
+      "call_ids": [
+        31,
+        32,
+        33,
+        34,
+        35
+      ],
+      "cached": false,
+      "final": true,
+      "outcome": "PRESERVED"
+    }
+  ],
+  "calls": [
+    {
+      "id": 1,
+      "case_sha256": "bdfcdf42589096b92097880b44200795fe0ff26e7f0d2eb5173bd23b01252801",
+      "observation": {
+        "evidence_status": "COMPLETE",
+        "events": [
+          {
+            "signature": {
+              "family": "lead_brake",
+              "category": "collision",
+              "roles": [
+                "ego",
+                "lead_0"
+              ],
+              "mechanism": "same-lane rear contact"
+            },
+            "tick": 30
+          }
+        ],
+        "fixture": "analytic"
+      },
+      "outcome": "PRESERVED",
+      "wall_seconds": 0.0
+    },
+    {
+      "id": 2,
+      "case_sha256": "bdfcdf42589096b92097880b44200795fe0ff26e7f0d2eb5173bd23b01252801",
+      "observation": {
+        "evidence_status": "COMPLETE",
+        "events": [
+          {
+            "signature": {
+              "family": "lead_brake",
+              "category": "collision",
+              "roles": [
+                "ego",
+                "lead_0"
+              ],
+              "mechanism": "same-lane rear contact"
+            },
+            "tick": 30
+          }
+        ],
+        "fixture": "analytic"
+      },
+      "outcome": "PRESERVED",
+      "wall_seconds": 0.0
+    },
+    {
+      "id": 3,
+      "case_sha256": "bdfcdf42589096b92097880b44200795fe0ff26e7f0d2eb5173bd23b01252801",
+      "observation": {
+        "evidence_status": "COMPLETE",
+        "events": [
+          {
+            "signature": {
+              "family": "lead_brake",
+              "category": "collision",
+              "roles": [
+                "ego",
+                "lead_0"
+              ],
+              "mechanism": "same-lane rear contact"
+            },
+            "tick": 30
+          }
+        ],
+        "fixture": "analytic"
+      },
+      "outcome": "PRESERVED",
+      "wall_seconds": 0.0
+    },
+    {
+      "id": 4,
+      "case_sha256": "238788a970f70f47bcaca57d915e930a3481f69998d456eadde0fa0435173425",
+      "observation": {
+        "evidence_status": "COMPLETE",
+        "events": [
+          {
+            "signature": {
+              "family": "lead_brake",
+              "category": "collision",
+              "roles": [
+                "ego",
+                "guardrail"
+              ],
+              "mechanism": "roadside contact"
+            },
+            "tick": 30
+          }
+        ],
+        "fixture": "analytic"
+      },
+      "outcome": "CHANGED",
+      "wall_seconds": 0.0
+    },
+    {
+      "id": 5,
+      "case_sha256": "238788a970f70f47bcaca57d915e930a3481f69998d456eadde0fa0435173425",
+      "observation": {
+        "evidence_status": "COMPLETE",
+        "events": [
+          {
+            "signature": {
+              "family": "lead_brake",
+              "category": "collision",
+              "roles": [
+                "ego",
+                "guardrail"
+              ],
+              "mechanism": "roadside contact"
+            },
+            "tick": 30
+          }
+        ],
+        "fixture": "analytic"
+      },
+      "outcome": "CHANGED",
+      "wall_seconds": 0.0
+    },
+    {
+      "id": 6,
+      "case_sha256": "238788a970f70f47bcaca57d915e930a3481f69998d456eadde0fa0435173425",
+      "observation": {
+        "evidence_status": "COMPLETE",
+        "events": [
+          {
+            "signature": {
+              "family": "lead_brake",
+              "category": "collision",
+              "roles": [
+                "ego",
+                "guardrail"
+              ],
+              "mechanism": "roadside contact"
+            },
+            "tick": 30
+          }
+        ],
+        "fixture": "analytic"
+      },
+      "outcome": "CHANGED",
+      "wall_seconds": 0.0
+    },
+    {
+      "id": 7,
+      "case_sha256": "311612ba2993b706dd3e09d279cee189541e6546140be0c12d5c7e5b6f48e02d",
+      "observation": {
+        "evidence_status": "COMPLETE",
+        "events": [
+          {
+            "signature": {
+              "family": "lead_brake",
+              "category": "collision",
+              "roles": [
+                "ego",
+                "lead_0"
+              ],
+              "mechanism": "same-lane rear contact"
+            },
+            "tick": 30
+          }
+        ],
+        "fixture": "analytic"
+      },
+      "outcome": "PRESERVED",
+      "wall_seconds": 0.0
+    },
+    {
+      "id": 8,
+      "case_sha256": "311612ba2993b706dd3e09d279cee189541e6546140be0c12d5c7e5b6f48e02d",
+      "observation": {
+        "evidence_status": "COMPLETE",
+        "events": [
+          {
+            "signature": {
+              "family": "lead_brake",
+              "category": "collision",
+              "roles": [
+                "ego",
+                "lead_0"
+              ],
+              "mechanism": "same-lane rear contact"
+            },
+            "tick": 30
+          }
+        ],
+        "fixture": "analytic"
+      },
+      "outcome": "PRESERVED",
+      "wall_seconds": 0.0
+    },
+    {
+      "id": 9,
+      "case_sha256": "311612ba2993b706dd3e09d279cee189541e6546140be0c12d5c7e5b6f48e02d",
+      "observation": {
+        "evidence_status": "COMPLETE",
+        "events": [
+          {
+            "signature": {
+              "family": "lead_brake",
+              "category": "collision",
+              "roles": [
+                "ego",
+                "lead_0"
+              ],
+              "mechanism": "same-lane rear contact"
+            },
+            "tick": 30
+          }
+        ],
+        "fixture": "analytic"
+      },
+      "outcome": "PRESERVED",
+      "wall_seconds": 0.0
+    },
+    {
+      "id": 10,
+      "case_sha256": "89376bd8e28ffd8a74e0ba22f4f84fb402137461f4e27a7f4ee18d625726f713",
+      "observation": {
+        "evidence_status": "COMPLETE",
+        "events": [
+          {
+            "signature": {
+              "family": "lead_brake",
+              "category": "collision",
+              "roles": [
+                "ego",
+                "guardrail"
+              ],
+              "mechanism": "roadside contact"
+            },
+            "tick": 30
+          }
+        ],
+        "fixture": "analytic"
+      },
+      "outcome": "CHANGED",
+      "wall_seconds": 0.0
+    },
+    {
+      "id": 11,
+      "case_sha256": "89376bd8e28ffd8a74e0ba22f4f84fb402137461f4e27a7f4ee18d625726f713",
+      "observation": {
+        "evidence_status": "COMPLETE",
+        "events": [
+          {
+            "signature": {
+              "family": "lead_brake",
+              "category": "collision",
+              "roles": [
+                "ego",
+                "guardrail"
+              ],
+              "mechanism": "roadside contact"
+            },
+            "tick": 30
+          }
+        ],
+        "fixture": "analytic"
+      },
+      "outcome": "CHANGED",
+      "wall_seconds": 0.0
+    },
+    {
+      "id": 12,
+      "case_sha256": "89376bd8e28ffd8a74e0ba22f4f84fb402137461f4e27a7f4ee18d625726f713",
+      "observation": {
+        "evidence_status": "COMPLETE",
+        "events": [
+          {
+            "signature": {
+              "family": "lead_brake",
+              "category": "collision",
+              "roles": [
+                "ego",
+                "guardrail"
+              ],
+              "mechanism": "roadside contact"
+            },
+            "tick": 30
+          }
+        ],
+        "fixture": "analytic"
+      },
+      "outcome": "CHANGED",
+      "wall_seconds": 0.0
+    },
+    {
+      "id": 13,
+      "case_sha256": "b21023b22c22f30b40652edffb776f27ba9ea322594d081150853b30dee10828",
+      "observation": {
+        "evidence_status": "COMPLETE",
+        "events": [
+          {
+            "signature": {
+              "family": "lead_brake",
+              "category": "collision",
+              "roles": [
+                "ego",
+                "lead_0"
+              ],
+              "mechanism": "same-lane rear contact"
+            },
+            "tick": 30
+          }
+        ],
+        "fixture": "analytic"
+      },
+      "outcome": "PRESERVED",
+      "wall_seconds": 0.0
+    },
+    {
+      "id": 14,
+      "case_sha256": "b21023b22c22f30b40652edffb776f27ba9ea322594d081150853b30dee10828",
+      "observation": {
+        "evidence_status": "COMPLETE",
+        "events": [
+          {
+            "signature": {
+              "family": "lead_brake",
+              "category": "collision",
+              "roles": [
+                "ego",
+                "lead_0"
+              ],
+              "mechanism": "same-lane rear contact"
+            },
+            "tick": 30
+          }
+        ],
+        "fixture": "analytic"
+      },
+      "outcome": "PRESERVED",
+      "wall_seconds": 0.0
+    },
+    {
+      "id": 15,
+      "case_sha256": "b21023b22c22f30b40652edffb776f27ba9ea322594d081150853b30dee10828",
+      "observation": {
+        "evidence_status": "COMPLETE",
+        "events": [
+          {
+            "signature": {
+              "family": "lead_brake",
+              "category": "collision",
+              "roles": [
+                "ego",
+                "lead_0"
+              ],
+              "mechanism": "same-lane rear contact"
+            },
+            "tick": 30
+          }
+        ],
+        "fixture": "analytic"
+      },
+      "outcome": "PRESERVED",
+      "wall_seconds": 0.0
+    },
+    {
+      "id": 16,
+      "case_sha256": "20a577767ca8010479f4bc92c2bdf0840d8fbb3fda474dc1bed74d7db28b9d9e",
+      "observation": {
+        "evidence_status": "COMPLETE",
+        "events": [
+          {
+            "signature": {
+              "family": "lead_brake",
+              "category": "collision",
+              "roles": [
+                "ego",
+                "lead_0"
+              ],
+              "mechanism": "same-lane rear contact"
+            },
+            "tick": 30
+          }
+        ],
+        "fixture": "analytic"
+      },
+      "outcome": "PRESERVED",
+      "wall_seconds": 0.0
+    },
+    {
+      "id": 17,
+      "case_sha256": "20a577767ca8010479f4bc92c2bdf0840d8fbb3fda474dc1bed74d7db28b9d9e",
+      "observation": {
+        "evidence_status": "COMPLETE",
+        "events": [
+          {
+            "signature": {
+              "family": "lead_brake",
+              "category": "collision",
+              "roles": [
+                "ego",
+                "lead_0"
+              ],
+              "mechanism": "same-lane rear contact"
+            },
+            "tick": 30
+          }
+        ],
+        "fixture": "analytic"
+      },
+      "outcome": "PRESERVED",
+      "wall_seconds": 0.0
+    },
+    {
+      "id": 18,
+      "case_sha256": "20a577767ca8010479f4bc92c2bdf0840d8fbb3fda474dc1bed74d7db28b9d9e",
+      "observation": {
+        "evidence_status": "COMPLETE",
+        "events": [
+          {
+            "signature": {
+              "family": "lead_brake",
+              "category": "collision",
+              "roles": [
+                "ego",
+                "lead_0"
+              ],
+              "mechanism": "same-lane rear contact"
+            },
+            "tick": 30
+          }
+        ],
+        "fixture": "analytic"
+      },
+      "outcome": "PRESERVED",
+      "wall_seconds": 0.0
+    },
+    {
+      "id": 19,
+      "case_sha256": "06fbd7c6cc2a4eb419bef386f9da0ff171da720d8e120be81688416d9d3b7dc6",
+      "observation": {
+        "evidence_status": "COMPLETE",
+        "events": [],
+        "fixture": "analytic"
+      },
+      "outcome": "CHANGED",
+      "wall_seconds": 0.0
+    },
+    {
+      "id": 20,
+      "case_sha256": "06fbd7c6cc2a4eb419bef386f9da0ff171da720d8e120be81688416d9d3b7dc6",
+      "observation": {
+        "evidence_status": "COMPLETE",
+        "events": [],
+        "fixture": "analytic"
+      },
+      "outcome": "CHANGED",
+      "wall_seconds": 0.0
+    },
+    {
+      "id": 21,
+      "case_sha256": "06fbd7c6cc2a4eb419bef386f9da0ff171da720d8e120be81688416d9d3b7dc6",
+      "observation": {
+        "evidence_status": "COMPLETE",
+        "events": [],
+        "fixture": "analytic"
+      },
+      "outcome": "CHANGED",
+      "wall_seconds": 0.0
+    },
+    {
+      "id": 22,
+      "case_sha256": "e37c206dd63d867e7d3d97260467484b3ad1fda664dee506dbc88ea631e97678",
+      "observation": {
+        "evidence_status": "COMPLETE",
+        "events": [
+          {
+            "signature": {
+              "family": "lead_brake",
+              "category": "collision",
+              "roles": [
+                "ego",
+                "lead_0"
+              ],
+              "mechanism": "same-lane rear contact"
+            },
+            "tick": 35
+          }
+        ],
+        "fixture": "analytic"
+      },
+      "outcome": "CHANGED",
+      "wall_seconds": 0.0
+    },
+    {
+      "id": 23,
+      "case_sha256": "e37c206dd63d867e7d3d97260467484b3ad1fda664dee506dbc88ea631e97678",
+      "observation": {
+        "evidence_status": "COMPLETE",
+        "events": [
+          {
+            "signature": {
+              "family": "lead_brake",
+              "category": "collision",
+              "roles": [
+                "ego",
+                "lead_0"
+              ],
+              "mechanism": "same-lane rear contact"
+            },
+            "tick": 35
+          }
+        ],
+        "fixture": "analytic"
+      },
+      "outcome": "CHANGED",
+      "wall_seconds": 0.0
+    },
+    {
+      "id": 24,
+      "case_sha256": "e37c206dd63d867e7d3d97260467484b3ad1fda664dee506dbc88ea631e97678",
+      "observation": {
+        "evidence_status": "COMPLETE",
+        "events": [
+          {
+            "signature": {
+              "family": "lead_brake",
+              "category": "collision",
+              "roles": [
+                "ego",
+                "lead_0"
+              ],
+              "mechanism": "same-lane rear contact"
+            },
+            "tick": 35
+          }
+        ],
+        "fixture": "analytic"
+      },
+      "outcome": "CHANGED",
+      "wall_seconds": 0.0
+    },
+    {
+      "id": 25,
+      "case_sha256": "9fe6f5f0bee3f3adb77a532fceb54aef62055e908aee3b7be0d2084fac23f568",
+      "observation": {
+        "evidence_status": "COMPLETE",
+        "events": [
+          {
+            "signature": {
+              "family": "lead_brake",
+              "category": "collision",
+              "roles": [
+                "ego",
+                "lead_0"
+              ],
+              "mechanism": "same-lane rear contact"
+            },
+            "tick": 30
+          }
+        ],
+        "fixture": "analytic"
+      },
+      "outcome": "PRESERVED",
+      "wall_seconds": 0.0
+    },
+    {
+      "id": 26,
+      "case_sha256": "9fe6f5f0bee3f3adb77a532fceb54aef62055e908aee3b7be0d2084fac23f568",
+      "observation": {
+        "evidence_status": "COMPLETE",
+        "events": [
+          {
+            "signature": {
+              "family": "lead_brake",
+              "category": "collision",
+              "roles": [
+                "ego",
+                "lead_0"
+              ],
+              "mechanism": "same-lane rear contact"
+            },
+            "tick": 30
+          }
+        ],
+        "fixture": "analytic"
+      },
+      "outcome": "PRESERVED",
+      "wall_seconds": 0.0
+    },
+    {
+      "id": 27,
+      "case_sha256": "9fe6f5f0bee3f3adb77a532fceb54aef62055e908aee3b7be0d2084fac23f568",
+      "observation": {
+        "evidence_status": "COMPLETE",
+        "events": [
+          {
+            "signature": {
+              "family": "lead_brake",
+              "category": "collision",
+              "roles": [
+                "ego",
+                "lead_0"
+              ],
+              "mechanism": "same-lane rear contact"
+            },
+            "tick": 30
+          }
+        ],
+        "fixture": "analytic"
+      },
+      "outcome": "PRESERVED",
+      "wall_seconds": 0.0
+    },
+    {
+      "id": 28,
+      "case_sha256": "7f5cba0315260258b85897d815403c348fc5d8a1db144a2861fe2b2026b3366b",
+      "observation": {
+        "evidence_status": "COMPLETE",
+        "events": [
+          {
+            "signature": {
+              "family": "lead_brake",
+              "category": "collision",
+              "roles": [
+                "ego",
+                "guardrail"
+              ],
+              "mechanism": "roadside contact"
+            },
+            "tick": 30
+          }
+        ],
+        "fixture": "analytic"
+      },
+      "outcome": "CHANGED",
+      "wall_seconds": 0.0
+    },
+    {
+      "id": 29,
+      "case_sha256": "7f5cba0315260258b85897d815403c348fc5d8a1db144a2861fe2b2026b3366b",
+      "observation": {
+        "evidence_status": "COMPLETE",
+        "events": [
+          {
+            "signature": {
+              "family": "lead_brake",
+              "category": "collision",
+              "roles": [
+                "ego",
+                "guardrail"
+              ],
+              "mechanism": "roadside contact"
+            },
+            "tick": 30
+          }
+        ],
+        "fixture": "analytic"
+      },
+      "outcome": "CHANGED",
+      "wall_seconds": 0.0
+    },
+    {
+      "id": 30,
+      "case_sha256": "7f5cba0315260258b85897d815403c348fc5d8a1db144a2861fe2b2026b3366b",
+      "observation": {
+        "evidence_status": "COMPLETE",
+        "events": [
+          {
+            "signature": {
+              "family": "lead_brake",
+              "category": "collision",
+              "roles": [
+                "ego",
+                "guardrail"
+              ],
+              "mechanism": "roadside contact"
+            },
+            "tick": 30
+          }
+        ],
+        "fixture": "analytic"
+      },
+      "outcome": "CHANGED",
+      "wall_seconds": 0.0
+    },
+    {
+      "id": 31,
+      "case_sha256": "9fe6f5f0bee3f3adb77a532fceb54aef62055e908aee3b7be0d2084fac23f568",
+      "observation": {
+        "evidence_status": "COMPLETE",
+        "events": [
+          {
+            "signature": {
+              "family": "lead_brake",
+              "category": "collision",
+              "roles": [
+                "ego",
+                "lead_0"
+              ],
+              "mechanism": "same-lane rear contact"
+            },
+            "tick": 30
+          }
+        ],
+        "fixture": "analytic"
+      },
+      "outcome": "PRESERVED",
+      "wall_seconds": 0.0
+    },
+    {
+      "id": 32,
+      "case_sha256": "9fe6f5f0bee3f3adb77a532fceb54aef62055e908aee3b7be0d2084fac23f568",
+      "observation": {
+        "evidence_status": "COMPLETE",
+        "events": [
+          {
+            "signature": {
+              "family": "lead_brake",
+              "category": "collision",
+              "roles": [
+                "ego",
+                "lead_0"
+              ],
+              "mechanism": "same-lane rear contact"
+            },
+            "tick": 30
+          }
+        ],
+        "fixture": "analytic"
+      },
+      "outcome": "PRESERVED",
+      "wall_seconds": 0.0
+    },
+    {
+      "id": 33,
+      "case_sha256": "9fe6f5f0bee3f3adb77a532fceb54aef62055e908aee3b7be0d2084fac23f568",
+      "observation": {
+        "evidence_status": "COMPLETE",
+        "events": [
+          {
+            "signature": {
+              "family": "lead_brake",
+              "category": "collision",
+              "roles": [
+                "ego",
+                "lead_0"
+              ],
+              "mechanism": "same-lane rear contact"
+            },
+            "tick": 30
+          }
+        ],
+        "fixture": "analytic"
+      },
+      "outcome": "PRESERVED",
+      "wall_seconds": 0.0
+    },
+    {
+      "id": 34,
+      "case_sha256": "9fe6f5f0bee3f3adb77a532fceb54aef62055e908aee3b7be0d2084fac23f568",
+      "observation": {
+        "evidence_status": "COMPLETE",
+        "events": [
+          {
+            "signature": {
+              "family": "lead_brake",
+              "category": "collision",
+              "roles": [
+                "ego",
+                "lead_0"
+              ],
+              "mechanism": "same-lane rear contact"
+            },
+            "tick": 30
+          }
+        ],
+        "fixture": "analytic"
+      },
+      "outcome": "PRESERVED",
+      "wall_seconds": 0.0
+    },
+    {
+      "id": 35,
+      "case_sha256": "9fe6f5f0bee3f3adb77a532fceb54aef62055e908aee3b7be0d2084fac23f568",
+      "observation": {
+        "evidence_status": "COMPLETE",
+        "events": [
+          {
+            "signature": {
+              "family": "lead_brake",
+              "category": "collision",
+              "roles": [
+                "ego",
+                "lead_0"
+              ],
+              "mechanism": "same-lane rear contact"
+            },
+            "tick": 30
+          }
+        ],
+        "fixture": "analytic"
+      },
+      "outcome": "PRESERVED",
+      "wall_seconds": 0.0
+    }
+  ],
+  "budget_limited": false,
+  "status": "CONFIRMED_REDUCTION",
+  "structural_one_minimal": true,
+  "bundle_sha256": "0229bb0c1783460ea0e0a584b94d8f7a8fee9fdc5798643292a607b3b6be5ebe"
+}
